@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyroNet API</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview">
+        <img src="logo.png" alt="PyroNet" />
+        <span class="brand-title">PyroNet</span>
+      </a>
+      <nav class="topbar-links" aria-label="Top navigation">
+        <a href="https://github.com/WorldOfPyroNet/PyroNet" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/WorldOfPyroNet/PyroNet/tree/main/examples" target="_blank" rel="noopener">Examples</a>
+        <a href="https://github.com/WorldOfPyroNet/PyroNet/blob/main/LICENSE" target="_blank" rel="noopener">LGPL-3.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-wrap" id="toc-wrap">
+        <svg class="toc-svg" id="toc-svg" aria-hidden="true">
+          <path class="toc-rail" id="toc-rail" d="" />
+          <path class="toc-active-bar" id="toc-active" d="" />
+        </svg>
+        <ul id="toc-list">
+          <li>
+            <a href="#overview">Overview</a>
+            <ul>
+              <li><a href="#installation">Installation</a></li>
+              <li><a href="#string-session">String session</a></li>
+            </ul>
+          </li>
+          <li><a href="#authorizing">Authorizing your client</a></li>
+          <li><a href="#logging">Logging</a></li>
+          <li><a href="#filters">Filters &amp; handlers</a></li>
+          <li>
+            <a href="#sample-bots">Sample bots</a>
+            <ul>
+              <li><a href="#echo-bot">Echo bot</a></li>
+              <li><a href="#command-bot">Command bot</a></li>
+              <li><a href="#callback-bot">Callback queries</a></li>
+              <li><a href="#media-bot">Media uploads</a></li>
+              <li><a href="#calls-bot">Group &amp; P2P calls</a></li>
+            </ul>
+          </li>
+          <li><a href="#available-types">Available types</a></li>
+          <li><a href="#available-methods">Available methods</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="overview" class="doc-section">
+        <h2>PyroNet</h2>
+        <p>
+          PyroNet is a .NET 8 client library for Telegram's MTProto 2.0 API with no external runtime dependencies.
+          It supports bot and user accounts, 2FA SRP login, composable message filters, media uploads, string sessions,
+          opt-in structured logging, and call signaling.
+        </p>
+
+        <h3 id="installation">Installation</h3>
+        <p>Install from NuGet:</p>
+        <pre><code>dotnet add package PyroNet</code></pre>
+        <p>Or pack and install locally from source:</p>
+        <pre><code>dotnet pack PyroNet/PyroNet.csproj -c Release -o nupkg
+dotnet add package PyroNet --source ./nupkg</code></pre>
+
+        <h3 id="string-session">String session</h3>
+        <p>
+          Export your session as a portable string instead of storing a session file on disk.
+        </p>
+        <p>Run the CLI generator (supports OTP and 2FA passwords):</p>
+        <pre><code>dotnet run --project examples/StringSessionGenerator/StringSessionGenerator.csproj</code></pre>
+        <p>Or export and reuse a session string in code:</p>
+        <pre><code>string sessionString = client.ExportSessionString();
+
+await using var client = new PyroNetClient(new PyroNetOptions(
+    SessionName: "memory",
+    ApiId: 123456,
+    ApiHash: "your_api_hash",
+    SessionString: sessionString));</code></pre>
+      </section>
+
+      <section id="authorizing" class="doc-section">
+        <h2>Authorizing your client</h2>
+        <p>
+          Get your <code>api_id</code> and <code>api_hash</code> from <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a>.
+          Pass <code>BotToken</code> for a bot, or use <code>SendCodeAsync</code>, <code>SignInAsync</code>, and <code>CheckPasswordAsync</code> for a user account (including 2FA).
+        </p>
+        <pre><code>await using var client = new PyroNetClient(new PyroNetOptions(
+    SessionName: "my_user",
+    ApiId: 123456,
+    ApiHash: "your_api_hash",
+    PhoneNumber: "+1234567890"));
+
+await client.StartAsync();
+var sentBytes = await client.SendCodeAsync("+1234567890");
+var sent = (AuthSentCode)TLRegistry.Read(new TLReader(sentBytes));
+
+try
+{
+    await client.SignInAsync("+1234567890", sent.PhoneCodeHash, "12345");
+}
+catch (RpcException ex) when (ex.ErrorMessage == "SESSION_PASSWORD_NEEDED")
+{
+    await client.CheckPasswordAsync("your_2fa_password");
+}</code></pre>
+      </section>
+
+      <section id="logging" class="doc-section">
+        <h2>Logging</h2>
+        <p>
+          Internal MTProto, crypto, RPC, and handler logs are opt-in. Enable console logging globally, pass a custom
+          <code>SetLogCallback</code> sink, or enable it per client via <code>PyroNetOptions</code>.
+        </p>
+        <pre><code>PyroNetClient.EnableConsoleLogging(PyroNetLogLevel.Debug);
+
+// Or attach a custom callback:
+PyroNetClient.SetLogCallback(log =>
+    Console.WriteLine($"[{log.Timestamp:HH:mm:ss}] [{log.Level}] [{log.Category}] {log.Message}"),
+    PyroNetLogLevel.Info);
+
+// Or enable in PyroNetOptions:
+var options = new PyroNetOptions(
+    SessionName: "my_bot",
+    ApiId: 123456,
+    ApiHash: "your_api_hash",
+    BotToken: "your_bot_token",
+    EnableLogging: true,
+    LogLevel: PyroNetLogLevel.Debug);</code></pre>
+      </section>
+
+      <section id="filters" class="doc-section">
+        <h2>Filters &amp; handlers</h2>
+        <p>
+          Use <code>AddMessageHandler</code> and combine filters with <code>&amp;</code>, <code>|</code>, and <code>!</code>.
+        </p>
+        <pre><code>client.AddMessageHandler(
+    Filter.Command("ping") &amp; (Filter.Private | Filter.Group) &amp; !Filter.Outgoing,
+    async (c, msg) => await msg.ReplyAsync(c, "Pong!"));</code></pre>
+      </section>
+
+      <section id="sample-bots" class="doc-section">
+        <h2>Sample bots</h2>
+        <p>
+          Complete runnable projects are in <code>examples/</code>.
+        </p>
+
+        <h3 id="echo-bot">Echo bot</h3>
+        <p>Replies to private text messages with the same text.</p>
+        <pre><code>client.AddMessageHandler(
+    Filter.Text &amp; Filter.Private &amp; !Filter.Outgoing,
+    async (c, msg) => await msg.ReplyAsync(c, msg.Text));</code></pre>
+
+        <h3 id="command-bot">Command bot</h3>
+        <p>Handles commands like <code>/start</code> and <code>/help</code>.</p>
+        <pre><code>client.AddMessageHandler(Filter.Command(["start", "help"]), async (c, msg) =>
+{
+    var me = await c.GetMeAsync();
+    await msg.ReplyAsync(c, $"Ready: {me.GetType().Name}");
+});</code></pre>
+
+        <h3 id="callback-bot">Callback queries</h3>
+        <p>Responds to inline keyboard button clicks.</p>
+        <pre><code>client.OnCallbackQuery += async update =>
+{
+    await client.AnswerCallbackAsync(update.Query.Id, update.Query.Data, showAlert: true);
+};</code></pre>
+
+        <h3 id="media-bot">Media uploads</h3>
+        <p>Uploads photos and files from a stream.</p>
+        <pre><code>await using var fs = File.OpenRead("sample.jpg");
+await client.SendPhotoAsync(chatId, fs, "sample.jpg", caption: "Uploaded via PyroNet");</code></pre>
+
+        <h3 id="calls-bot">Group &amp; P2P calls</h3>
+        <p>
+          Creates and joins group calls, or pairs with <strong>NTgCalls</strong> .NET bindings in
+          <code>examples/UserbotCalls</code> for YouTube audio and video streaming.
+        </p>
+        <pre><code>await client.CreateGroupCallAsync(chatId, title: "Voice Chat");
+await client.JoinGroupCallAsync(groupCall, joinAsChatId: myId, webrtcParamsJson, muted: false, videoStopped: true);
+await client.LeaveGroupCallAsync(groupCall);</code></pre>
+      </section>
+
+      <section id="available-types" class="doc-section">
+        <h2>Available types</h2>
+        <p>Data types in <code>PyroNet.TL.Schema</code>.</p>
+        <div class="explorer-bar">
+          <input id="types-search" type="search" placeholder="Search types..." autocomplete="off" />
+        </div>
+        <div id="types-list"></div>
+        <div class="pager">
+          <button id="types-prev" type="button">Previous</button>
+          <span id="types-page" class="meta-line" style="margin:0;"></span>
+          <button id="types-next" type="button">Next</button>
+        </div>
+      </section>
+
+      <section id="available-methods" class="doc-section">
+        <h2>Available methods</h2>
+        <p>RPC methods under <code>client.Api</code>.</p>
+        <div class="explorer-bar">
+          <select id="ns-filter"><option value="">All namespaces</option></select>
+          <input id="funcs-search" type="search" placeholder="Search methods..." autocomplete="off" />
+        </div>
+        <div id="funcs-list"></div>
+        <div class="pager">
+          <button id="funcs-prev" type="button">Previous</button>
+          <span id="funcs-page" class="meta-line" style="margin:0;"></span>
+          <button id="funcs-next" type="button">Next</button>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <span>PyroNet &middot; Licensed under <a href="https://github.com/WorldOfPyroNet/PyroNet/blob/main/LICENSE" target="_blank" rel="noopener">LGPL-3.0</a></span>
+        <span>Author: <a href="https://github.com/PODILI-SANTHOSH" target="_blank" rel="noopener">Podili Santhosh</a> &middot; Inspired by <a href="https://github.com/pyrogram/pyrogram" target="_blank" rel="noopener">Pyrogram</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

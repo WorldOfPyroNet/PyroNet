@@ -1,0 +1,15 @@
+bin/
+obj/
+out/
+nupkg/
+*.user
+*.suo
+*.cache
+*.nupkg
+*.snupkg
+*.pyronet.json
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

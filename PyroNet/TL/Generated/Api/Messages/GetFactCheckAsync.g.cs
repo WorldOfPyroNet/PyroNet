@@ -1,0 +1,17 @@
+using PyroNet;
+using PyroNet.TL;
+
+namespace PyroNet.TL.Schema;
+
+public sealed partial class MessagesApi
+{
+    public Task<List<IFactCheck>> GetFactCheckAsync(IInputPeer peer, List<int> msgId, CancellationToken ct = default)
+    {
+        var req = new MessagesGetFactCheckFunc
+        {
+            Peer = peer,
+            MsgId = msgId,
+        };
+        return _client.CallAsync(req, ct);
+    }
+}

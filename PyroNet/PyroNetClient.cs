@@ -1,0 +1,705 @@
+using System.Buffers.Binary;
+using System.Collections.Concurrent;
+using System.IO.Compression;
+using System.Security.Cryptography;
+using PyroNet.Crypto;
+using PyroNet.Filters;
+using PyroNet.Session;
+using PyroNet.TL;
+using PyroNet.Transport;
+
+namespace PyroNet;
+
+public sealed class RpcException(int errorCode, string errorMessage)
+    : Exception($"Telegram RPC error {errorCode}: {errorMessage}")
+{
+    public int ErrorCode { get; } = errorCode;
+    public string ErrorMessage { get; } = errorMessage;
+}
+
+public sealed record PyroNetOptions(
+    string SessionName,
+    int ApiId,
+    string ApiHash,
+    string? BotToken = null,
+    string? PhoneNumber = null,
+    string? SessionString = null,
+    string DeviceModel = "PyroNet .NET",
+    string SystemVersion = "1.0",
+    string AppVersion = "1.0.0",
+    bool EnableLogging = false,
+    PyroNetLogLevel LogLevel = PyroNetLogLevel.Info);
+
+/// <summary>
+/// Pyrogram-style Telegram MTProto 2.0 client for .NET (supports Bot &amp; User sessions and real-time updates).
+/// </summary>
+public sealed partial class PyroNetClient : IAsyncDisposable
+{
+    private static readonly Dictionary<int, string> DcAddresses = new()
+    {
+        [1] = "149.154.175.50",
+        [2] = "149.154.167.50",
+        [3] = "149.154.175.100",
+        [4] = "149.154.167.91",
+        [5] = "149.154.171.5",
+    };
+
+    private readonly PyroNetOptions _options;
+    private readonly FileSessionStore _sessionStore;
+    private TcpAbridgedTransport _transport = new();
+    private readonly ConcurrentDictionary<long, TaskCompletionSource<byte[]>> _pendingRpcs = new();
+    private readonly List<(Filter Filter, Func<PyroNetClient, PyroNet.TL.Message, Task> Handler)> _messageHandlers = [];
+    private readonly SemaphoreSlim _sendLock = new(1, 1);
+    private MtProtoSession _session = new();
+    private CancellationTokenSource? _cts;
+    private Task? _recvLoop;
+    private Task? _pingLoop;
+    private long _sessionId;
+    private long _lastMsgId;
+    private bool _connectionInitialized;
+
+    public PyroNet.TL.Schema.PyroNetApi Api { get; }
+
+    public event Func<ITLObject, Task>? OnRawUpdate;
+    public event Func<NewMessageUpdate, Task>? OnMessage;
+    public event Func<CallbackQueryUpdate, Task>? OnCallbackQuery;
+    public event Func<GroupCallUpdate, Task>? OnGroupCallUpdate;
+    public event Func<PhoneCallRequestedUpdate, Task>? OnPhoneCallRequested;
+    public event Func<PhoneCallAcceptedUpdate, Task>? OnPhoneCallAccepted;
+    public event Func<PhoneCallSignalingUpdate, Task>? OnPhoneCallSignaling;
+    public event Func<PhoneCallDiscardedUpdate, Task>? OnPhoneCallDiscarded;
+
+    public PyroNetClient(PyroNetOptions options)
+    {
+        _options = options;
+        _sessionStore = new FileSessionStore(options.SessionName);
+        _sessionId = RandomInt64();
+        Api = new PyroNet.TL.Schema.PyroNetApi(this);
+        if (options.EnableLogging && _logCallback is null)
+        {
+            EnableConsoleLogging(options.LogLevel);
+        }
+    }
+
+    public void AddMessageHandler(Filter filter, Func<PyroNetClient, PyroNet.TL.Message, Task> handler)
+        => _messageHandlers.Add((filter, handler));
+
+    /// <summary>
+    /// Exports the active session (DC, server address, and 256-byte auth key) as a portable URL-safe Base64 string.
+    /// </summary>
+    public string ExportSessionString() => StringSession.Export(_session);
+
+    /// <summary>
+    /// Connects to Telegram, generates or loads the MTProto auth key, authenticates if a bot token is provided,
+    /// and starts the background receive and keepalive loops.
+    /// </summary>
+    public async Task StartAsync(CancellationToken ct = default)
+    {
+        _session = !string.IsNullOrWhiteSpace(_options.SessionString)
+            ? StringSession.Import(_options.SessionString)
+            : await _sessionStore.LoadAsync(ct);
+        Log(PyroNetLogLevel.Info, "Transport", $"Connecting to DC {_session.DcId} ({_session.ServerAddress}:{_session.Port})");
+        await _transport.ConnectAsync(_session.ServerAddress, _session.Port, ct);
+
+        if (_session.AuthKey.Length != 256)
+        {
+            Log(PyroNetLogLevel.Info, "Crypto", $"Generating new DH auth key for DC {_session.DcId}...");
+            var dh = await AuthKeyGenerator.GenerateAsync(_transport, ct: ct);
+            _session.AuthKey = dh.AuthKey;
+            _session.AuthKeyId = dh.AuthKeyId;
+            _session.Salt = dh.ServerSalt;
+            await _sessionStore.SaveAsync(_session, ct);
+            Log(PyroNetLogLevel.Info, "Crypto", $"Auth key generated (id=0x{_session.AuthKeyId:x16})");
+        }
+        else
+        {
+            Log(PyroNetLogLevel.Debug, "Crypto", $"Reusing session auth key (id=0x{_session.AuthKeyId:x16})");
+        }
+
+        _cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        _recvLoop = Task.Run(() => ReceiveLoopAsync(_cts.Token), _cts.Token);
+
+        if (!string.IsNullOrEmpty(_options.BotToken))
+        {
+            try
+            {
+                await InvokeAsync(new AuthImportBotAuthorization(_options.ApiId, _options.ApiHash, _options.BotToken), ct);
+            }
+            catch (RpcException ex) when (ex.ErrorCode == 303 && TryParseMigrateDc(ex.ErrorMessage, out var targetDc))
+            {
+                await SwitchDcAsync(targetDc, ct);
+                await InvokeAsync(new AuthImportBotAuthorization(_options.ApiId, _options.ApiHash, _options.BotToken), ct);
+            }
+        }
+
+        await _sessionStore.SaveAsync(_session, ct);
+        _pingLoop = Task.Run(() => PingLoopAsync(_cts.Token), _cts.Token);
+
+        try
+        {
+            await Api.Updates.GetStateAsync(ct);
+        }
+        catch
+        {
+        }
+
+        Log(PyroNetLogLevel.Info, "Session", $"Connected and ready on DC {_session.DcId} (sessionId=0x{_sessionId:x16})");
+        Console.WriteLine($"PyroNet installed successfully (DC {_session.DcId}).");
+    }
+
+    private static bool TryParseMigrateDc(string errorMessage, out int dcId)
+    {
+        dcId = 0;
+        var idx = errorMessage.LastIndexOf('_');
+        return idx >= 0 && int.TryParse(errorMessage[(idx + 1)..], out dcId);
+    }
+
+    public async Task SwitchDcAsync(int dcId, CancellationToken ct = default)
+    {
+        if (!DcAddresses.TryGetValue(dcId, out var addr))
+            throw new NotSupportedException($"Unknown Telegram DC: {dcId}");
+
+        Log(PyroNetLogLevel.Info, "Transport", $"Migrating from DC {_session.DcId} to DC {dcId} ({addr}:443)");
+
+        if (_cts is not null)
+        {
+            await _cts.CancelAsync();
+            if (_recvLoop is not null)
+            {
+                try { await _recvLoop; } catch (OperationCanceledException) { }
+            }
+            _cts.Dispose();
+        }
+        await _transport.DisposeAsync();
+        _transport = new TcpAbridgedTransport();
+
+        _session.DcId = dcId;
+        _session.ServerAddress = addr;
+        _session.Port = 443;
+        _session.AuthKey = [];
+        _session.AuthKeyId = 0;
+        _session.Salt = 0;
+        _session.SeqNo = 0;
+        _connectionInitialized = false;
+        _pendingRpcs.Clear();
+
+        await _transport.ConnectAsync(_session.ServerAddress, _session.Port, ct);
+        var dh = await AuthKeyGenerator.GenerateAsync(_transport, ct: ct);
+        _session.AuthKey = dh.AuthKey;
+        _session.AuthKeyId = dh.AuthKeyId;
+        _session.Salt = dh.ServerSalt;
+        await _sessionStore.SaveAsync(_session, ct);
+
+        _cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        _recvLoop = Task.Run(() => ReceiveLoopAsync(_cts.Token), _cts.Token);
+    }
+
+    /// <summary>
+    /// Requests a login verification code for <paramref name="phoneNumber"/>, automatically migrating DCs on 303 errors.
+    /// </summary>
+    public async Task<byte[]> SendCodeAsync(string phoneNumber, CancellationToken ct = default)
+    {
+        var req = new PyroNet.TL.Schema.AuthSendCodeFunc
+        {
+            PhoneNumber = phoneNumber,
+            ApiId = _options.ApiId,
+            ApiHash = _options.ApiHash,
+            Settings = new PyroNet.TL.Schema.CodeSettings(),
+        };
+        try
+        {
+            return await InvokeAsync(req, ct);
+        }
+        catch (RpcException ex) when (ex.ErrorCode == 303 && TryParseMigrateDc(ex.ErrorMessage, out var targetDc))
+        {
+            await SwitchDcAsync(targetDc, ct);
+            return await InvokeAsync(req, ct);
+        }
+    }
+
+    /// <summary>
+    /// Completes phone login with the OTP <paramref name="code"/> and <paramref name="phoneCodeHash"/> from <see cref="SendCodeAsync"/>.
+    /// </summary>
+    public async Task<byte[]> SignInAsync(string phoneNumber, string phoneCodeHash, string code, CancellationToken ct = default)
+    {
+        var res = await InvokeAsync(new PyroNet.TL.Schema.AuthSignInFunc
+        {
+            PhoneNumber = phoneNumber,
+            PhoneCodeHash = phoneCodeHash,
+            PhoneCode = code,
+        }, ct);
+        Console.WriteLine("PyroNet signed in successfully.");
+        return res;
+    }
+
+    /// <summary>
+    /// Verifies the account's Two-Step Verification (2FA) password using Telegram SRP-6a.
+    /// </summary>
+    public async Task<byte[]> CheckPasswordAsync(string password, CancellationToken ct = default)
+    {
+        var pwdBytes = await InvokeAsync(new PyroNet.TL.Schema.AccountGetPasswordFunc(), ct);
+        var accountPassword = PyroNet.TL.Schema.TLRegistry.Read(new TLReader(pwdBytes)) as PyroNet.TL.Schema.AccountPassword
+            ?? throw new InvalidOperationException("Unexpected response from account.getPassword.");
+        var srp = SrpHelper.ComputeCheck(accountPassword, password);
+        var res = await InvokeAsync(new PyroNet.TL.Schema.AuthCheckPasswordFunc { Password = srp }, ct);
+        Console.WriteLine("PyroNet signed in with 2FA successfully.");
+        return res;
+    }
+
+    public Task EditMessageAsync(ITLObject peer, int messageId, string text, CancellationToken ct = default)
+        => InvokeAsync(new MessagesEditMessage(peer, messageId, text), ct);
+
+    public Task DeleteMessagesAsync(int[] messageIds, bool revoke = true, CancellationToken ct = default)
+        => InvokeAsync(new MessagesDeleteMessages(messageIds, revoke), ct);
+
+    public Task AnswerCallbackQueryAsync(long queryId, string? text = null, bool showAlert = false, CancellationToken ct = default)
+        => InvokeAsync(new MessagesAnswerCallbackQuery(queryId, text, showAlert), ct);
+
+    public async Task<byte[]> InvokeAsync<TResponse>(ITLMethod<TResponse> method, CancellationToken ct = default)
+    {
+        var writer = new TLWriter();
+        if (!_connectionInitialized)
+        {
+            _connectionInitialized = true;
+            var init = new PyroNet.TL.Schema.InitConnectionFunc
+            {
+                ApiId = _options.ApiId,
+                DeviceModel = _options.DeviceModel,
+                SystemVersion = _options.SystemVersion,
+                AppVersion = _options.AppVersion,
+                SystemLangCode = "en",
+                LangPack = "",
+                LangCode = "en",
+                Query = method,
+            };
+            writer.WriteUInt32(0xda9b0d0du);
+            writer.WriteInt32(PyroNet.TL.Schema.SchemaLayer.Current);
+            init.Write(writer);
+        }
+        else
+        {
+            method.Write(writer);
+        }
+        var body = writer.ToArray();
+
+        var msgId = NextMessageId();
+        var tcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pendingRpcs[msgId] = tcs;
+
+        using var reg = ct.Register(() => tcs.TrySetCanceled(ct));
+        Log(PyroNetLogLevel.Debug, "RPC", $"-> {method.GetType().Name} (msgId={msgId})");
+        await SendEncryptedAsync(msgId, body, contentRelated: true, ct);
+        return await tcs.Task;
+    }
+
+    public async Task<TResponse> CallAsync<TResponse>(ITLMethod<TResponse> method, CancellationToken ct = default)
+    {
+        var raw = await InvokeAsync(method, ct);
+        var reader = new TLReader(raw);
+        object result = typeof(TResponse) switch
+        {
+            var t when t == typeof(int) => reader.ReadInt32(),
+            var t when t == typeof(long) => reader.ReadInt64(),
+            var t when t == typeof(double) => reader.ReadDouble(),
+            var t when t == typeof(string) => reader.ReadString(),
+            var t when t == typeof(byte[]) => reader.ReadBytes(),
+            var t when t == typeof(bool) => reader.ReadBool(),
+            _ => PyroNet.TL.Schema.TLRegistry.Read(reader),
+        };
+        return (TResponse)result;
+    }
+
+    public Task SendMessageAsync(ITLObject peer, string text, CancellationToken ct = default)
+        => InvokeAsync(new MessagesSendMessage(peer, text, RandomInt64()), ct);
+
+    private static long RandomInt64()
+    {
+        Span<byte> buf = stackalloc byte[8];
+        RandomNumberGenerator.Fill(buf);
+        return BinaryPrimitives.ReadInt64LittleEndian(buf) & long.MaxValue;
+    }
+
+    private async Task SendEncryptedAsync(long msgId, byte[] body, bool contentRelated, CancellationToken ct)
+    {
+        if (_session.AuthKey.Length != 256)
+            throw new InvalidOperationException("MTProto auth_key is not initialized. Complete DH key exchange or load a valid .pyronet.json session.");
+
+        await _sendLock.WaitAsync(ct);
+        try
+        {
+            var seqNo = _session.SeqNo * 2 + (contentRelated ? 1 : 0);
+            if (contentRelated) _session.SeqNo++;
+
+            var inner = new TLWriter();
+            inner.WriteInt64(_session.Salt);
+            inner.WriteInt64(_sessionId);
+            inner.WriteInt64(msgId);
+            inner.WriteInt32(seqNo);
+            inner.WriteInt32(body.Length);
+            inner.WriteRaw(body);
+
+            var raw = inner.ToArray();
+            var padLen = (16 - (raw.Length % 16)) % 16;
+            if (padLen < 12) padLen += 16;
+            var padded = new byte[raw.Length + padLen];
+            raw.CopyTo(padded, 0);
+            RandomNumberGenerator.Fill(padded.AsSpan(raw.Length));
+
+            var msgKey = MtProtoCrypto.ComputeMsgKey(_session.AuthKey, padded, x: 0);
+            var (aesKey, aesIv) = MtProtoCrypto.DeriveKeys(_session.AuthKey, msgKey, x: 0);
+            var encrypted = MtProtoCrypto.AesIgeEncrypt(padded, aesKey, aesIv);
+
+            var packet = new byte[8 + 16 + encrypted.Length];
+            BinaryPrimitives.WriteInt64LittleEndian(packet.AsSpan(0, 8), _session.AuthKeyId);
+            msgKey.CopyTo(packet.AsSpan(8, 16));
+            encrypted.CopyTo(packet.AsSpan(24));
+
+            await _transport.SendPacketAsync(packet, ct);
+        }
+        finally
+        {
+            _sendLock.Release();
+        }
+    }
+
+    private async Task ReceiveLoopAsync(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            var packet = await _transport.ReceivePacketAsync(ct);
+            if (packet.Length < 24 || _session.AuthKey.Length != 256) continue;
+
+            var plaintext = DecryptPacket(packet);
+            var reader = new TLReader(plaintext);
+            _ = reader.ReadInt64(); // salt
+            _ = reader.ReadInt64(); // session_id
+            var msgId = reader.ReadInt64();
+            _ = reader.ReadInt32(); // seq_no
+            var len = reader.ReadInt32();
+            var payload = reader.ReadRaw(len);
+
+            if (_pendingRpcs.TryRemove(msgId, out var tcs))
+            {
+                tcs.TrySetResult(payload);
+            }
+            else
+            {
+                _ = Task.Run(() => DispatchPayloadAsync(payload), ct);
+            }
+        }
+    }
+
+    private byte[] DecryptPacket(byte[] packet)
+    {
+        var msgKey = packet.AsSpan(8, 16);
+        var (aesKey, aesIv) = MtProtoCrypto.DeriveKeys(_session.AuthKey, msgKey, x: 8);
+        return MtProtoCrypto.AesIgeDecrypt(packet.AsSpan(24), aesKey, aesIv);
+    }
+
+    private static byte[] Gunzip(byte[] compressed)
+    {
+        using var input = new MemoryStream(compressed);
+        using var gzip = new GZipStream(input, CompressionMode.Decompress);
+        using var output = new MemoryStream();
+        gzip.CopyTo(output);
+        return output.ToArray();
+    }
+
+    private async Task DispatchPayloadAsync(byte[] payload)
+    {
+        if (payload.Length < 4) return;
+        var constructor = BinaryPrimitives.ReadUInt32LittleEndian(payload.AsSpan(0, 4));
+
+        if (constructor == 0x3072cfa1u) // gzip_packed
+        {
+            var r = new TLReader(payload);
+            _ = r.ReadUInt32();
+            await DispatchPayloadAsync(Gunzip(r.ReadBytes()));
+            return;
+        }
+
+        if (constructor == 0x73f1f8dcu) // msg_container
+        {
+            var r = new TLReader(payload);
+            _ = r.ReadUInt32();
+            var count = r.ReadInt32();
+            for (var i = 0; i < count; i++)
+            {
+                _ = r.ReadInt64(); // msg_id
+                _ = r.ReadInt32(); // seqno
+                var bytes = r.ReadInt32();
+                await DispatchPayloadAsync(r.ReadRaw(bytes));
+            }
+            return;
+        }
+
+        if (constructor == 0xa7eff811u || constructor == 0xedab447bu) // bad_msg_notification / bad_server_salt
+        {
+            var r = new TLReader(payload);
+            _ = r.ReadUInt32();
+            var badMsgId = r.ReadInt64();
+            _ = r.ReadInt32(); // seqno
+            var errorCode = r.ReadInt32();
+            if (constructor == 0xedab447bu)
+            {
+                _session.Salt = r.ReadInt64();
+            }
+            if (_pendingRpcs.TryRemove(badMsgId, out var tcs))
+            {
+                tcs.TrySetException(new InvalidOperationException($"MTProto bad_msg_notification (code {errorCode})"));
+            }
+            return;
+        }
+
+        if (constructor == 0xf35c6d01u) // rpc_result
+        {
+            var r = new TLReader(payload);
+            _ = r.ReadUInt32();
+            var reqMsgId = r.ReadInt64();
+            var inner = r.ReadRaw(r.Remaining);
+
+            if (inner.Length >= 4 && BinaryPrimitives.ReadUInt32LittleEndian(inner.AsSpan(0, 4)) == 0x3072cfa1u)
+            {
+                var gz = new TLReader(inner);
+                _ = gz.ReadUInt32();
+                inner = Gunzip(gz.ReadBytes());
+            }
+
+            if (_pendingRpcs.TryRemove(reqMsgId, out var tcs))
+            {
+                if (inner.Length >= 4 && BinaryPrimitives.ReadUInt32LittleEndian(inner.AsSpan(0, 4)) == 0x2144ca19u)
+                {
+                    var err = new TLReader(inner);
+                    _ = err.ReadUInt32();
+                    var code = err.ReadInt32();
+                    var msg = err.ReadString();
+                    tcs.TrySetException(new RpcException(code, msg));
+                }
+                else
+                {
+                    tcs.TrySetResult(inner);
+                }
+            }
+            return;
+        }
+
+        await DispatchUpdateAsync(payload);
+    }
+
+    private async Task PingLoopAsync(CancellationToken ct)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(30));
+        while (await timer.WaitForNextTickAsync(ct))
+        {
+            try
+            {
+                await InvokeAsync(new PyroNet.TL.Schema.PingFunc { PingId = RandomInt64() }, ct);
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+            catch
+            {
+            }
+        }
+    }
+
+    private async Task DispatchUpdateAsync(byte[] payload)
+    {
+        if (payload.Length < 4) return;
+        var constructor = BinaryPrimitives.ReadUInt32LittleEndian(payload.AsSpan(0, 4));
+        if (constructor == 0x8e5c0a42u && OnPhoneCallSignaling is not null)
+        {
+            var r = new TLReader(payload);
+            _ = r.ReadUInt32();
+            var callId = r.ReadInt64();
+            var data = r.ReadBytes();
+            await OnPhoneCallSignaling(new PhoneCallSignalingUpdate(callId, data));
+            return;
+        }
+
+        try
+        {
+            var obj = PyroNet.TL.Schema.TLRegistry.Read(new TLReader(payload));
+            await HandleDecodedUpdateAsync(obj);
+            if (OnRawUpdate is not null)
+            {
+                await OnRawUpdate(obj);
+            }
+        }
+        catch (NotSupportedException)
+        {
+        }
+    }
+
+    private async Task HandleDecodedUpdateAsync(ITLObject obj)
+    {
+        switch (obj)
+        {
+            case PyroNet.TL.Schema.Updates u:
+                CacheSchemaPeers(u.Users, u.Chats);
+                foreach (var item in u.UpdatesValue) await HandleSingleUpdateAsync(item);
+                break;
+            case PyroNet.TL.Schema.UpdatesCombined uc:
+                CacheSchemaPeers(uc.Users, uc.Chats);
+                foreach (var item in uc.Updates) await HandleSingleUpdateAsync(item);
+                break;
+            case PyroNet.TL.Schema.UpdateShort us:
+                await HandleSingleUpdateAsync(us.Update);
+                break;
+            case PyroNet.TL.Schema.UpdateShortMessage sm:
+                await DispatchManagedMessageAsync(new PyroNet.TL.Message(
+                    sm.Id,
+                    new PyroNet.TL.Chat(sm.UserId, PyroNet.TL.ChatType.Private, string.Empty),
+                    new PyroNet.TL.User(sm.UserId, 0, string.Empty),
+                    sm.Message,
+                    DateTimeOffset.FromUnixTimeSeconds(sm.Date),
+                    IsOutgoing: sm.Out));
+                break;
+            case PyroNet.TL.Schema.UpdateShortChatMessage scm:
+                await DispatchManagedMessageAsync(new PyroNet.TL.Message(
+                    scm.Id,
+                    new PyroNet.TL.Chat(-scm.ChatId, PyroNet.TL.ChatType.Group, string.Empty),
+                    new PyroNet.TL.User(scm.FromId, 0, string.Empty),
+                    scm.Message,
+                    DateTimeOffset.FromUnixTimeSeconds(scm.Date),
+                    IsOutgoing: scm.Out));
+                break;
+            case PyroNet.TL.Schema.IUpdate single:
+                await HandleSingleUpdateAsync(single);
+                break;
+        }
+    }
+
+    private async Task HandleSingleUpdateAsync(PyroNet.TL.Schema.IUpdate update)
+    {
+        switch (update)
+        {
+            case PyroNet.TL.Schema.UpdateNewMessage unm when unm.Message is PyroNet.TL.Schema.Message m:
+                await DispatchSchemaMessageAsync(m);
+                break;
+            case PyroNet.TL.Schema.UpdateNewChannelMessage uncm when uncm.Message is PyroNet.TL.Schema.Message m:
+                await DispatchSchemaMessageAsync(m);
+                break;
+            case PyroNet.TL.Schema.UpdateBotCallbackQuery cb when OnCallbackQuery is not null:
+                var peerId = PeerToChatId(cb.Peer);
+                var dataStr = cb.Data is not null ? System.Text.Encoding.UTF8.GetString(cb.Data) : string.Empty;
+                var query = new PyroNet.TL.CallbackQuery(
+                    cb.QueryId,
+                    new PyroNet.TL.User(cb.UserId, 0, string.Empty),
+                    new PyroNet.TL.Message(cb.MsgId, new PyroNet.TL.Chat(peerId, PyroNet.TL.ChatType.Private, string.Empty), null, string.Empty, DateTimeOffset.UtcNow),
+                    dataStr);
+                await OnCallbackQuery(new CallbackQueryUpdate(query));
+                break;
+            case PyroNet.TL.Schema.UpdatePhoneCallSignalingData sig when OnPhoneCallSignaling is not null:
+                await OnPhoneCallSignaling(new PhoneCallSignalingUpdate(sig.PhoneCallId, sig.Data));
+                break;
+        }
+    }
+
+    private Task DispatchSchemaMessageAsync(PyroNet.TL.Schema.Message m)
+    {
+        var (chatId, chatType) = m.PeerId switch
+        {
+            PyroNet.TL.Schema.PeerUser pu => (pu.UserId, PyroNet.TL.ChatType.Private),
+            PyroNet.TL.Schema.PeerChat pc => (-pc.ChatId, PyroNet.TL.ChatType.Group),
+            PyroNet.TL.Schema.PeerChannel pch => (-1000000000000 - pch.ChannelId, PyroNet.TL.ChatType.Supergroup),
+            _ => (0L, PyroNet.TL.ChatType.Private),
+        };
+
+        var fromId = m.FromId switch
+        {
+            PyroNet.TL.Schema.PeerUser pu => pu.UserId,
+            _ => chatId > 0 ? chatId : 0L,
+        };
+
+        int? replyId = m.ReplyTo is PyroNet.TL.Schema.MessageReplyHeader hdr ? hdr.ReplyToMsgId : null;
+
+        var msg = new PyroNet.TL.Message(
+            m.Id,
+            new PyroNet.TL.Chat(chatId, chatType, string.Empty),
+            fromId != 0 ? new PyroNet.TL.User(fromId, 0, string.Empty) : null,
+            m.MessageValue,
+            DateTimeOffset.FromUnixTimeSeconds(m.Date),
+            ReplyToMessageId: replyId,
+            IsOutgoing: m.Out,
+            HasMedia: m.Media is not null);
+
+        return DispatchManagedMessageAsync(msg);
+    }
+
+    private async Task DispatchManagedMessageAsync(PyroNet.TL.Message msg)
+    {
+        foreach (var (filter, handler) in _messageHandlers)
+        {
+            if (filter.Matches(msg))
+            {
+                try
+                {
+                    await handler(this, msg);
+                }
+                catch (Exception ex)
+                {
+                    Log(PyroNetLogLevel.Error, "Handler", $"Handler error: {ex.Message}");
+                    Console.Error.WriteLine($"[PyroNet handler error] {ex.Message}");
+                }
+            }
+        }
+        if (OnMessage is not null)
+        {
+            await OnMessage(new NewMessageUpdate(msg.Chat.Id, msg.FromUser?.Id ?? 0, msg.Text));
+        }
+    }
+
+    private void CacheSchemaPeers(IEnumerable<PyroNet.TL.Schema.IUser> users, IEnumerable<PyroNet.TL.Schema.IChat> chats)
+    {
+        foreach (var u in users)
+        {
+            if (u is PyroNet.TL.Schema.User user && user.AccessHash.HasValue)
+                CacheUserAccessHash(user.Id, user.AccessHash.Value);
+        }
+        foreach (var c in chats)
+        {
+            if (c is PyroNet.TL.Schema.Channel ch && ch.AccessHash.HasValue)
+                CacheChannelAccessHash(ch.Id, ch.AccessHash.Value);
+        }
+    }
+
+    private static long PeerToChatId(PyroNet.TL.Schema.IPeer peer) => peer switch
+    {
+        PyroNet.TL.Schema.PeerUser pu => pu.UserId,
+        PyroNet.TL.Schema.PeerChat pc => -pc.ChatId,
+        PyroNet.TL.Schema.PeerChannel pch => -1000000000000 - pch.ChannelId,
+        _ => 0L,
+    };
+
+    private long NextMessageId()
+    {
+        var msgId = (DateTimeOffset.UtcNow.ToUnixTimeSeconds() << 32) | ((long)DateTimeOffset.UtcNow.Millisecond << 22);
+        msgId &= ~3L;
+        if (msgId <= _lastMsgId) msgId = _lastMsgId + 4;
+        _lastMsgId = msgId;
+        return msgId;
+    }
+
+    public async Task StopAsync()
+    {
+        if (_cts is not null)
+        {
+            await _cts.CancelAsync();
+            if (_recvLoop is not null)
+            {
+                try { await _recvLoop; } catch (OperationCanceledException) { }
+            }
+        }
+        await _sessionStore.SaveAsync(_session);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await StopAsync();
+        await _transport.DisposeAsync();
+        _cts?.Dispose();
+    }
+}
