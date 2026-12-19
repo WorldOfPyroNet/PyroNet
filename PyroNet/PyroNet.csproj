@@ -7,7 +7,7 @@
     <RootNamespace>PyroNet</RootNamespace>
     <AssemblyName>PyroNet</AssemblyName>
     <PackageId>PyroNet</PackageId>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Authors>Podili Santhosh</Authors>
     <Description>A modern, lightweight Telegram MTProto 2.0 client library for .NET inspired by Pyrogram, featuring composable filters, bot/user auth, and call signaling support.</Description>
     <PackageTags>telegram;mtproto;bot;userbot;pyrogram;dotnet;calls</PackageTags>
