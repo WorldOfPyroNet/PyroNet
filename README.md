@@ -12,7 +12,7 @@
   <a href="https://github.com/WorldOfPyroNet/PyroNet/actions/workflows/build.yml">
     <img src="https://github.com/WorldOfPyroNet/PyroNet/actions/workflows/build.yml/badge.svg" alt="Build &amp; Pack NuGet" />
   </a>
-  <a href="https://worldofpyronet.github.io/PyroNet/">
+  <a href="https://podili-santhosh.github.io/PyroNet/">
     <img src="https://img.shields.io/badge/docs-online-0088cc" alt="Docs" />
   </a>
   <img src="https://img.shields.io/badge/.NET-8.0-512BD4" alt=".NET 8.0" />
@@ -25,7 +25,7 @@
 
 PyroNet implements Telegram's MTProto 2.0 protocol in C# (.NET 8) with no external runtime dependencies. It supports both bot accounts and user accounts, composable message filters, media uploads, string sessions, and call signaling.
 
-Full documentation: https://worldofpyronet.github.io/PyroNet/
+Full documentation: https://podili-santhosh.github.io/PyroNet/
 
 ## Features
 
