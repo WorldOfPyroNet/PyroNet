@@ -1,0 +1,56 @@
+name: Update TL Schema & Regenerate
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'schemas/*.tl'
+      - 'tools/tlgen.py'
+
+permissions:
+  contents: write
+
+jobs:
+  update-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest Telegram TL schemas
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/telegramdesktop/tdesktop/dev/Telegram/SourceFiles/mtproto/scheme/api.tl" -o schemas/api.tl
+          curl -fsSL "https://raw.githubusercontent.com/telegramdesktop/tdesktop/dev/Telegram/SourceFiles/mtproto/scheme/mtproto.tl" -o schemas/mtproto.tl
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Regenerate C# TL types, methods, and docs schema
+        run: python3 tools/tlgen.py
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Verify build
+        run: |
+          dotnet restore PyroNet.sln
+          dotnet build PyroNet.sln -c Release --no-restore
+
+      - name: Commit & push if schema changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schemas/ PyroNet/TL/Generated/ docs/data/schema.json
+          if git diff --cached --quiet; then
+            echo "No schema changes."
+            exit 0
+          fi
+          LAYER=$(grep -oP 'Current\s*=\s*\K\d+' PyroNet/TL/Generated/LayerInfo.g.cs || echo "latest")
+          git commit -m "Update Telegram TL schema to Layer ${LAYER}"
+          git push
