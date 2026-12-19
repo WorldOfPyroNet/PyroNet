@@ -1,4 +1,4 @@
-![PyroNet](https://raw.githubusercontent.com/WorldOfPyroNet/PyroNet/main/assets/logo.png)
+![PyroNet](https://raw.githubusercontent.com/WorldOfPyroNet/PyroNet/main/assets/logo_sm.png)
 
 # PyroNet
 
