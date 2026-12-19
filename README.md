@@ -1,25 +1,13 @@
-<p align="center">
-  <img src="assets/logo.png" width="128" alt="PyroNet" />
-</p>
+![PyroNet](https://raw.githubusercontent.com/WorldOfPyroNet/PyroNet/main/assets/logo.png)
 
-<h1 align="center">PyroNet</h1>
+# PyroNet
 
-<p align="center">
-  Telegram MTProto 2.0 client library for .NET 8.
-</p>
+Telegram MTProto 2.0 client library for .NET 8.
 
-<p align="center">
-  <a href="https://github.com/WorldOfPyroNet/PyroNet/actions/workflows/build.yml">
-    <img src="https://github.com/WorldOfPyroNet/PyroNet/actions/workflows/build.yml/badge.svg" alt="Build &amp; Pack NuGet" />
-  </a>
-  <a href="https://podili-santhosh.github.io/PyroNet/">
-    <img src="https://img.shields.io/badge/docs-online-0088cc" alt="Docs" />
-  </a>
-  <img src="https://img.shields.io/badge/.NET-8.0-512BD4" alt=".NET 8.0" />
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-LGPL--3.0-blue.svg" alt="License: LGPL-3.0" />
-  </a>
-</p>
+[![Build & Publish NuGet](https://github.com/WorldOfPyroNet/PyroNet/actions/workflows/build.yml/badge.svg)](https://github.com/WorldOfPyroNet/PyroNet/actions/workflows/build.yml)
+[![Docs](https://img.shields.io/badge/docs-online-0088cc)](https://worldofpyronet.github.io/PyroNet/)
+![.NET 8.0](https://img.shields.io/badge/.NET-8.0-512BD4)
+[![License: LGPL-3.0](https://img.shields.io/badge/License-LGPL--3.0-blue.svg)](https://github.com/WorldOfPyroNet/PyroNet/blob/main/LICENSE)
 
 ---
 
@@ -60,7 +48,7 @@ dotnet add package PyroNet --source ./nupkg
 Or clone and build from source:
 
 ```bash
-git clone https://github.com/WorldOfPyroNet/PyroNet.git
+git clone https://github.com/PODILI-SANTHOSH/PyroNet.git
 cd PyroNet
 dotnet build PyroNet.sln -c Release
 ```
@@ -167,7 +155,7 @@ Runnable sample projects are in [examples/](examples/):
 - [RichMediaBot](examples/RichMediaBot)
 - [GroupCallBot](examples/GroupCallBot)
 - [StringSessionGenerator](examples/StringSessionGenerator)
-- [UserbotCalls](examples/UserbotCalls) â€” YouTube audio/video group call streaming using NTgCalls .NET bindings (`.play`, `.vplay`, `.pause`, `.resume`, `.mute`, `.unmute`, `.leave`)
+- [UserbotCalls](examples/UserbotCalls) — YouTube audio/video group call streaming using NTgCalls .NET bindings (`.play`, `.vplay`, `.pause`, `.resume`, `.mute`, `.unmute`, `.leave`)
 
 ## Building the NuGet Package
 
