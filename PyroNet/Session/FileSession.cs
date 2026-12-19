@@ -1,0 +1,48 @@
+using System.Text.Json;
+
+namespace PyroNet.Session;
+
+/// <summary>
+/// Holds the MTProto DC endpoint, 256-byte authorization key, and update state.
+/// </summary>
+public sealed class MtProtoSession
+{
+    public int DcId { get; set; } = 2;
+    public string ServerAddress { get; set; } = "149.154.167.50";
+    public int Port { get; set; } = 443;
+    public byte[] AuthKey { get; set; } = [];
+    public long AuthKeyId { get; set; }
+    public long Salt { get; set; }
+    public int SeqNo { get; set; }
+    public int Pts { get; set; }
+    public int Qts { get; set; }
+    public int Date { get; set; }
+    public int Seq { get; set; }
+}
+
+/// <summary>
+/// Persists <see cref="MtProtoSession"/> data to a local <c>.pyronet.json</c> file.
+/// </summary>
+public sealed class FileSessionStore
+{
+    private readonly string _path;
+
+    public FileSessionStore(string sessionName)
+    {
+        _path = Path.GetFullPath($"{sessionName}.pyronet.json");
+    }
+
+    public async Task<MtProtoSession> LoadAsync(CancellationToken ct = default)
+    {
+        if (!File.Exists(_path)) return new MtProtoSession();
+        await using var fs = File.OpenRead(_path);
+        return await JsonSerializer.DeserializeAsync<MtProtoSession>(fs, cancellationToken: ct)
+               ?? new MtProtoSession();
+    }
+
+    public async Task SaveAsync(MtProtoSession session, CancellationToken ct = default)
+    {
+        await using var fs = File.Create(_path);
+        await JsonSerializer.SerializeAsync(fs, session, new JsonSerializerOptions { WriteIndented = true }, ct);
+    }
+}

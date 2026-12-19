@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PyroNet</RootNamespace>
+    <AssemblyName>PyroNet</AssemblyName>
+    <PackageId>PyroNet</PackageId>
+    <Version>1.0.1</Version>
+    <Authors>Podili Santhosh</Authors>
+    <Description>A modern, lightweight Telegram MTProto 2.0 client library for .NET inspired by Pyrogram, featuring composable filters, bot/user auth, and call signaling support.</Description>
+    <PackageTags>telegram;mtproto;bot;userbot;pyrogram;dotnet;calls</PackageTags>
+    <PackageLicenseExpression>LGPL-3.0-or-later</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/WorldOfPyroNet/PyroNet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/WorldOfPyroNet/PyroNet</PackageProjectUrl>
+    <PackageReadmeFile>NUGET_README.md</PackageReadmeFile>
+    <PackageIcon>logo.png</PackageIcon>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS8669</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PyroNet.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="NUGET_README.md" Pack="true" PackagePath="\" />
+    <None Include="..\assets\logo.png" Pack="true" PackagePath="\" Condition="Exists('..\assets\logo.png')" />
+  </ItemGroup>
+
+</Project>

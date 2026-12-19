@@ -1,0 +1,184 @@
+<div align="center">
+  <img src="assets/logo_sm.png" width="128" alt="PyroNet" />
+  <h1>PyroNet</h1>
+  <p>Telegram MTProto 2.0 client library for .NET 8.</p>
+  <p>
+    <a href="https://github.com/WorldOfPyroNet/PyroNet/actions/workflows/build.yml"><img src="https://github.com/WorldOfPyroNet/PyroNet/actions/workflows/build.yml/badge.svg" alt="Build &amp; Publish NuGet" /></a>
+    <a href="https://worldofpyronet.github.io/PyroNet/"><img src="https://img.shields.io/badge/docs-online-0088cc" alt="Docs" /></a>
+    <img src="https://img.shields.io/badge/.NET-8.0-512BD4" alt=".NET 8.0" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-LGPL--3.0-blue.svg" alt="License: LGPL-3.0" /></a>
+  </p>
+</div>
+
+---
+
+PyroNet implements Telegram's MTProto 2.0 protocol in C# (.NET 8) with no external runtime dependencies. It supports both bot accounts and user accounts, composable message filters, media uploads, string sessions, and call signaling.
+
+Full documentation: https://worldofpyronet.github.io/PyroNet/
+
+## Features
+
+- TCP Abridged transport with AES-256-IGE encryption and Diffie-Hellman key exchange
+- Automatic data center migration (`USER_MIGRATE_X`, `PHONE_MIGRATE_X`)
+- Bot token sign-in, user phone code sign-in, and Two-Step Verification (2FA SRP)
+- Portable `StringSession` export/import and local JSON session storage
+- Opt-in structured logging (`EnableConsoleLogging` / `SetLogCallback`)
+- Composable message filters (`&`, `|`, `!`)
+- Strongly typed Telegram TL types and RPC methods
+
+## Requirements
+
+- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or newer
+- An `api_id` and `api_hash` from [my.telegram.org](https://my.telegram.org)
+
+## Installation
+
+Install from NuGet.org (once published):
+
+```bash
+dotnet add package PyroNet
+```
+
+Or install from a local `.nupkg` package:
+
+```bash
+dotnet pack PyroNet/PyroNet.csproj -c Release -o nupkg
+dotnet add package PyroNet --source ./nupkg
+```
+
+Or clone and build from source:
+
+```bash
+git clone https://github.com/WorldOfPyroNet/PyroNet.git
+cd PyroNet
+dotnet build PyroNet.sln -c Release
+```
+
+## Quick Start
+
+### Bot
+
+```csharp
+using PyroNet;
+using PyroNet.Filters;
+
+await using var client = new PyroNetClient(new PyroNetOptions(
+    SessionName: "my_bot",
+    ApiId: 123456,
+    ApiHash: "your_api_hash",
+    BotToken: "your_bot_token"));
+
+client.AddMessageHandler(
+    Filter.Command("start") & Filter.Private,
+    async (c, msg) =>
+    {
+        await msg.ReplyAsync(c, "Hello!");
+    });
+
+await client.StartAsync();
+Console.ReadLine();
+```
+
+### User Account
+
+```csharp
+await using var client = new PyroNetClient(new PyroNetOptions(
+    SessionName: "my_user",
+    ApiId: 123456,
+    ApiHash: "your_api_hash",
+    PhoneNumber: "+1234567890"));
+
+await client.StartAsync();
+var sentBytes = await client.SendCodeAsync("+1234567890");
+// Extract phoneCodeHash from AuthSentCode, then sign in:
+await client.SignInAsync("+1234567890", phoneCodeHash, "12345");
+// If 2FA is enabled (SESSION_PASSWORD_NEEDED):
+await client.CheckPasswordAsync("your_2fa_password");
+```
+
+### Logging
+
+Logging is off by default and can be enabled globally or per client:
+
+```csharp
+PyroNetClient.EnableConsoleLogging(PyroNetLogLevel.Debug);
+
+// Or attach a custom callback:
+PyroNetClient.SetLogCallback(log =>
+    Console.WriteLine($"[{log.Level}] {log.Category}: {log.Message}"));
+```
+
+### String Session
+
+To generate a portable string session from the CLI:
+
+```bash
+dotnet run --project examples/StringSessionGenerator/StringSessionGenerator.csproj
+```
+
+Or export and reuse one in code:
+
+```csharp
+string sessionString = client.ExportSessionString();
+
+await using var client = new PyroNetClient(new PyroNetOptions(
+    SessionName: "memory",
+    ApiId: 123456,
+    ApiHash: "your_api_hash",
+    SessionString: sessionString));
+```
+
+## Filters
+
+Filters can be combined with `&`, `|`, and `!`:
+
+```csharp
+var pingFilter = Filter.Command("ping") & (Filter.Private | Filter.Group) & !Filter.User(999999);
+
+client.AddMessageHandler(pingFilter, async (c, msg) =>
+{
+    await msg.ReplyAsync(c, "Pong!");
+});
+```
+
+Built-in filters: `All`, `Text`, `Media`, `Reply`, `Private`, `Group`, `Channel`, `Incoming`, `Outgoing`, `Command`, `Regex`, `User`, `Chat`, and `Custom`.
+
+## Examples
+
+Runnable sample projects are in [examples/](examples/):
+
+- [BasicBot](examples/BasicBot)
+- [EchoBot](examples/EchoBot)
+- [CommandBot](examples/CommandBot)
+- [FiltersBot](examples/FiltersBot)
+- [CallbackQueryBot](examples/CallbackQueryBot)
+- [ConversationBot](examples/ConversationBot)
+- [RichMediaBot](examples/RichMediaBot)
+- [GroupCallBot](examples/GroupCallBot)
+- [StringSessionGenerator](examples/StringSessionGenerator)
+- [UserbotCalls](examples/UserbotCalls) â€” YouTube audio/video group call streaming using NTgCalls .NET bindings (`.play`, `.vplay`, `.pause`, `.resume`, `.mute`, `.unmute`, `.leave`)
+
+## Running Tests
+
+```bash
+dotnet test PyroNet.sln -c Release
+```
+
+## Building the NuGet Package
+
+```bash
+dotnet pack PyroNet/PyroNet.csproj -c Release -o nupkg
+```
+
+## Credits
+
+- **Author:** [Podili Santhosh](https://github.com/PODILI-SANTHOSH)
+- **Inspiration:** [Pyrogram](https://github.com/pyrogram/pyrogram) (Python MTProto client design)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## License
+
+GNU Lesser General Public License v3.0 (LGPL-3.0). See [LICENSE](LICENSE).
