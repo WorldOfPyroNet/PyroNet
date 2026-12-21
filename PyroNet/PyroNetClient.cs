@@ -282,14 +282,34 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         }
         var body = writer.ToArray();
 
-        var msgId = NextMessageId();
-        var tcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
-        _pendingRpcs[msgId] = tcs;
+        const int maxSaltRetries = 3;
+        for (var attempt = 0; ; attempt++)
+        {
+            var msgId = NextMessageId();
+            var tcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _pendingRpcs[msgId] = tcs;
 
-        using var reg = ct.Register(() => tcs.TrySetCanceled(ct));
-        Log(PyroNetLogLevel.Debug, "RPC", $"-> {method.GetType().Name} (msgId={msgId})");
-        await SendEncryptedAsync(msgId, body, contentRelated: true, ct);
-        return await tcs.Task;
+            using var reg = ct.Register(() => tcs.TrySetCanceled(ct));
+            Log(PyroNetLogLevel.Debug, "RPC", $"-> {method.GetType().Name} (msgId={msgId})");
+            try
+            {
+                await SendEncryptedAsync(msgId, body, contentRelated: true, ct);
+                return await tcs.Task;
+            }
+            catch (MtProtoBadServerSaltException ex) when (attempt < maxSaltRetries)
+            {
+                Log(PyroNetLogLevel.Debug, "MTProto", $"Server salt updated (code {ex.ErrorCode}); retrying {method.GetType().Name} ({attempt + 1}/{maxSaltRetries}).");
+            }
+            catch (MtProtoBadServerSaltException ex)
+            {
+                throw new InvalidOperationException($"MTProto bad_msg_notification (code {ex.ErrorCode})", ex);
+            }
+        }
+    }
+
+    private sealed class MtProtoBadServerSaltException(int errorCode) : Exception($"MTProto bad_server_salt (code {errorCode})")
+    {
+        public int ErrorCode { get; } = errorCode;
     }
 
     public async Task<TResponse> CallAsync<TResponse>(ITLMethod<TResponse> method, CancellationToken ct = default)
@@ -446,7 +466,10 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             }
             if (_pendingRpcs.TryRemove(badMsgId, out var tcs))
             {
-                tcs.TrySetException(new InvalidOperationException($"MTProto bad_msg_notification (code {errorCode})"));
+                if (constructor == 0xedab447bu || errorCode == 48)
+                    tcs.TrySetException(new MtProtoBadServerSaltException(errorCode));
+                else
+                    tcs.TrySetException(new InvalidOperationException($"MTProto bad_msg_notification (code {errorCode})"));
             }
             return;
         }
