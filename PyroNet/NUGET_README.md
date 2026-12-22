@@ -156,7 +156,7 @@ Runnable sample projects are in [examples/](examples/):
 - [RichMediaBot](examples/RichMediaBot)
 - [GroupCallBot](examples/GroupCallBot)
 - [StringSessionGenerator](examples/StringSessionGenerator)
-- [UserbotCalls](examples/UserbotCalls) â€” YouTube audio/video group call streaming using NTgCalls .NET bindings (`.play`, `.vplay`, `.pause`, `.resume`, `.mute`, `.unmute`, `.leave`)
+- [UserbotCalls](examples/UserbotCalls) — YouTube audio/video group call streaming using NTgCalls .NET bindings (`.play`, `.vplay`, `.pause`, `.resume`, `.mute`, `.unmute`, `.leave`)
 
 ## Running Tests
 

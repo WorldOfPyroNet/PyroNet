@@ -19,7 +19,7 @@ client.AddMessageHandler(
     {
         Console.WriteLine($"[/start] from {msg.Chat.Id}");
         var header = "PyroNet Bot Ready!";
-        var body = $"{header}\n\nTry:\nâ€¢ /ping â€” check status\nâ€¢ /me â€” bot info\nâ€¢ /info â€” dialogs & history\nâ€¢ /doc â€” upload a file\nâ€¢ Send any text to echo it back";
+        var body = $"{header}\n\nTry:\n• /ping — check status\n• /me — bot info\n• /info — dialogs & history\n• /doc — upload a file\n• Send any text to echo it back";
 
         var markup = new ReplyInlineMarkup
         {
