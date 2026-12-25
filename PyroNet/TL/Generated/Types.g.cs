@@ -782,13 +782,13 @@ public sealed class ResPQ : IResPQ
         obj.ServerNonce = reader.ReadRaw(16);
         obj.Pq = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_60899 = reader.ReadInt32();
-        var list_0_60899 = new List<long>(count_0_60899);
-        for (var i_0_60899 = 0; i_0_60899 < count_0_60899; i_0_60899++)
+        var count_0_21185 = reader.ReadInt32();
+        var list_0_21185 = new List<long>(count_0_21185);
+        for (var i_0_21185 = 0; i_0_21185 < count_0_21185; i_0_21185++)
         {
-            list_0_60899.Add(reader.ReadInt64());
+            list_0_21185.Add(reader.ReadInt64());
         }
-        obj.ServerPublicKeyFingerprints = list_0_60899;
+        obj.ServerPublicKeyFingerprints = list_0_21185;
         return obj;
     }
 }
@@ -1227,13 +1227,13 @@ public sealed class MsgsAck : IMsgsAck
     {
         var obj = new MsgsAck();
         _ = reader.ReadUInt32();
-        var count_0_37560 = reader.ReadInt32();
-        var list_0_37560 = new List<long>(count_0_37560);
-        for (var i_0_37560 = 0; i_0_37560 < count_0_37560; i_0_37560++)
+        var count_0_50552 = reader.ReadInt32();
+        var list_0_50552 = new List<long>(count_0_50552);
+        for (var i_0_50552 = 0; i_0_50552 < count_0_50552; i_0_50552++)
         {
-            list_0_37560.Add(reader.ReadInt64());
+            list_0_50552.Add(reader.ReadInt64());
         }
-        obj.MsgIds = list_0_37560;
+        obj.MsgIds = list_0_50552;
         return obj;
     }
 }
@@ -1311,13 +1311,13 @@ public sealed class MsgsStateReq : IMsgsStateReq
     {
         var obj = new MsgsStateReq();
         _ = reader.ReadUInt32();
-        var count_0_37560 = reader.ReadInt32();
-        var list_0_37560 = new List<long>(count_0_37560);
-        for (var i_0_37560 = 0; i_0_37560 < count_0_37560; i_0_37560++)
+        var count_0_50552 = reader.ReadInt32();
+        var list_0_50552 = new List<long>(count_0_50552);
+        for (var i_0_50552 = 0; i_0_50552 < count_0_50552; i_0_50552++)
         {
-            list_0_37560.Add(reader.ReadInt64());
+            list_0_50552.Add(reader.ReadInt64());
         }
-        obj.MsgIds = list_0_37560;
+        obj.MsgIds = list_0_50552;
         return obj;
     }
 }
@@ -1366,13 +1366,13 @@ public sealed class MsgsAllInfo : IMsgsAllInfo
     {
         var obj = new MsgsAllInfo();
         _ = reader.ReadUInt32();
-        var count_0_37560 = reader.ReadInt32();
-        var list_0_37560 = new List<long>(count_0_37560);
-        for (var i_0_37560 = 0; i_0_37560 < count_0_37560; i_0_37560++)
+        var count_0_50552 = reader.ReadInt32();
+        var list_0_50552 = new List<long>(count_0_50552);
+        for (var i_0_50552 = 0; i_0_50552 < count_0_50552; i_0_50552++)
         {
-            list_0_37560.Add(reader.ReadInt64());
+            list_0_50552.Add(reader.ReadInt64());
         }
-        obj.MsgIds = list_0_37560;
+        obj.MsgIds = list_0_50552;
         obj.Info = reader.ReadString();
         return obj;
     }
@@ -1451,13 +1451,13 @@ public sealed class MsgResendReq : IMsgResendReq
     {
         var obj = new MsgResendReq();
         _ = reader.ReadUInt32();
-        var count_0_37560 = reader.ReadInt32();
-        var list_0_37560 = new List<long>(count_0_37560);
-        for (var i_0_37560 = 0; i_0_37560 < count_0_37560; i_0_37560++)
+        var count_0_50552 = reader.ReadInt32();
+        var list_0_50552 = new List<long>(count_0_50552);
+        for (var i_0_50552 = 0; i_0_50552 < count_0_50552; i_0_50552++)
         {
-            list_0_37560.Add(reader.ReadInt64());
+            list_0_50552.Add(reader.ReadInt64());
         }
-        obj.MsgIds = list_0_37560;
+        obj.MsgIds = list_0_50552;
         return obj;
     }
 }
@@ -1592,13 +1592,13 @@ public sealed class FutureSalts : IFutureSalts
         obj.ReqMsgId = reader.ReadInt64();
         obj.Now = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_8121 = reader.ReadInt32();
-        var list_0_8121 = new List<IFutureSalt>(count_0_8121);
-        for (var i_0_8121 = 0; i_0_8121 < count_0_8121; i_0_8121++)
+        var count_0_77732 = reader.ReadInt32();
+        var list_0_77732 = new List<IFutureSalt>(count_0_77732);
+        for (var i_0_77732 = 0; i_0_77732 < count_0_77732; i_0_77732++)
         {
-            list_0_8121.Add((IFutureSalt)TLRegistry.Read(reader));
+            list_0_77732.Add((IFutureSalt)TLRegistry.Read(reader));
         }
-        obj.Salts = list_0_8121;
+        obj.Salts = list_0_77732;
         return obj;
     }
 }
@@ -1786,13 +1786,13 @@ public sealed class AccessPointRule : IAccessPointRule
         obj.PhonePrefixRules = reader.ReadString();
         obj.DcId = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_57381 = reader.ReadInt32();
-        var list_0_57381 = new List<IIpPort>(count_0_57381);
-        for (var i_0_57381 = 0; i_0_57381 < count_0_57381; i_0_57381++)
+        var count_0_33306 = reader.ReadInt32();
+        var list_0_33306 = new List<IIpPort>(count_0_33306);
+        for (var i_0_33306 = 0; i_0_33306 < count_0_33306; i_0_33306++)
         {
-            list_0_57381.Add((IIpPort)TLRegistry.Read(reader));
+            list_0_33306.Add((IIpPort)TLRegistry.Read(reader));
         }
-        obj.Ips = list_0_57381;
+        obj.Ips = list_0_33306;
         return obj;
     }
 }
@@ -1823,13 +1823,13 @@ public sealed class HelpConfigSimple : IHelpConfigSimple
         obj.Date = reader.ReadInt32();
         obj.Expires = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_50461 = reader.ReadInt32();
-        var list_0_50461 = new List<IAccessPointRule>(count_0_50461);
-        for (var i_0_50461 = 0; i_0_50461 < count_0_50461; i_0_50461++)
+        var count_0_32631 = reader.ReadInt32();
+        var list_0_32631 = new List<IAccessPointRule>(count_0_32631);
+        for (var i_0_32631 = 0; i_0_32631 < count_0_32631; i_0_32631++)
         {
-            list_0_50461.Add((IAccessPointRule)TLRegistry.Read(reader));
+            list_0_32631.Add((IAccessPointRule)TLRegistry.Read(reader));
         }
-        obj.Rules = list_0_50461;
+        obj.Rules = list_0_32631;
         return obj;
     }
 }
@@ -1854,13 +1854,13 @@ public sealed class TlsClientHello : ITlsClientHello
     {
         var obj = new TlsClientHello();
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<ITlsBlock>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<ITlsBlock>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add((ITlsBlock)TLRegistry.Read(reader));
+            list_0_77298.Add((ITlsBlock)TLRegistry.Read(reader));
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         return obj;
     }
 }
@@ -1993,13 +1993,13 @@ public sealed class TlsBlockScope : ITlsBlock
     {
         var obj = new TlsBlockScope();
         _ = reader.ReadUInt32();
-        var count_0_81550 = reader.ReadInt32();
-        var list_0_81550 = new List<ITlsBlock>(count_0_81550);
-        for (var i_0_81550 = 0; i_0_81550 < count_0_81550; i_0_81550++)
+        var count_0_93117 = reader.ReadInt32();
+        var list_0_93117 = new List<ITlsBlock>(count_0_93117);
+        for (var i_0_93117 = 0; i_0_93117 < count_0_93117; i_0_93117++)
         {
-            list_0_81550.Add((ITlsBlock)TLRegistry.Read(reader));
+            list_0_93117.Add((ITlsBlock)TLRegistry.Read(reader));
         }
-        obj.Entries = list_0_81550;
+        obj.Entries = list_0_93117;
         return obj;
     }
 }
@@ -2029,22 +2029,22 @@ public sealed class TlsBlockPermutation : ITlsBlock
     {
         var obj = new TlsBlockPermutation();
         _ = reader.ReadUInt32();
-        var count_0_81550 = reader.ReadInt32();
-        var list_0_81550 = new List<List<ITlsBlock>>(count_0_81550);
-        for (var i_0_81550 = 0; i_0_81550 < count_0_81550; i_0_81550++)
+        var count_0_93117 = reader.ReadInt32();
+        var list_0_93117 = new List<List<ITlsBlock>>(count_0_93117);
+        for (var i_0_93117 = 0; i_0_93117 < count_0_93117; i_0_93117++)
         {
-            List<ITlsBlock> elem_0_81550;
+            List<ITlsBlock> elem_0_93117;
             _ = reader.ReadUInt32();
-            var count_1_36398 = reader.ReadInt32();
-            var list_1_36398 = new List<ITlsBlock>(count_1_36398);
-            for (var i_1_36398 = 0; i_1_36398 < count_1_36398; i_1_36398++)
+            var count_1_64710 = reader.ReadInt32();
+            var list_1_64710 = new List<ITlsBlock>(count_1_64710);
+            for (var i_1_64710 = 0; i_1_64710 < count_1_64710; i_1_64710++)
             {
-                list_1_36398.Add((ITlsBlock)TLRegistry.Read(reader));
+                list_1_64710.Add((ITlsBlock)TLRegistry.Read(reader));
             }
-            elem_0_81550 = list_1_36398;
-            list_0_81550.Add(elem_0_81550);
+            elem_0_93117 = list_1_64710;
+            list_0_93117.Add(elem_0_93117);
         }
-        obj.Entries = list_0_81550;
+        obj.Entries = list_0_93117;
         return obj;
     }
 }
@@ -2522,13 +2522,13 @@ public sealed class InputMediaUploadedPhoto : IInputMedia
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_90835 = reader.ReadInt32();
-            var list_0_90835 = new List<IInputDocument>(count_0_90835);
-            for (var i_0_90835 = 0; i_0_90835 < count_0_90835; i_0_90835++)
+            var count_0_5288 = reader.ReadInt32();
+            var list_0_5288 = new List<IInputDocument>(count_0_5288);
+            for (var i_0_5288 = 0; i_0_5288 < count_0_5288; i_0_5288++)
             {
-                list_0_90835.Add((IInputDocument)TLRegistry.Read(reader));
+                list_0_5288.Add((IInputDocument)TLRegistry.Read(reader));
             }
-            obj.Stickers = list_0_90835;
+            obj.Stickers = list_0_5288;
         }
         if ((flags & (1 << 1)) != 0)
         {
@@ -2714,23 +2714,23 @@ public sealed class InputMediaUploadedDocument : IInputMedia
         }
         obj.MimeType = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_65770 = reader.ReadInt32();
-        var list_0_65770 = new List<IDocumentAttribute>(count_0_65770);
-        for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+        var count_0_50536 = reader.ReadInt32();
+        var list_0_50536 = new List<IDocumentAttribute>(count_0_50536);
+        for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
         {
-            list_0_65770.Add((IDocumentAttribute)TLRegistry.Read(reader));
+            list_0_50536.Add((IDocumentAttribute)TLRegistry.Read(reader));
         }
-        obj.Attributes = list_0_65770;
+        obj.Attributes = list_0_50536;
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_90835 = reader.ReadInt32();
-            var list_0_90835 = new List<IInputDocument>(count_0_90835);
-            for (var i_0_90835 = 0; i_0_90835 < count_0_90835; i_0_90835++)
+            var count_0_5288 = reader.ReadInt32();
+            var list_0_5288 = new List<IInputDocument>(count_0_5288);
+            for (var i_0_5288 = 0; i_0_5288 < count_0_5288; i_0_5288++)
             {
-                list_0_90835.Add((IInputDocument)TLRegistry.Read(reader));
+                list_0_5288.Add((IInputDocument)TLRegistry.Read(reader));
             }
-            obj.Stickers = list_0_90835;
+            obj.Stickers = list_0_5288;
         }
         if ((flags & (1 << 6)) != 0)
         {
@@ -3146,13 +3146,13 @@ public sealed class InputMediaPoll : IInputMedia
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_27574 = reader.ReadInt32();
-            var list_0_27574 = new List<int>(count_0_27574);
-            for (var i_0_27574 = 0; i_0_27574 < count_0_27574; i_0_27574++)
+            var count_0_64091 = reader.ReadInt32();
+            var list_0_64091 = new List<int>(count_0_64091);
+            for (var i_0_64091 = 0; i_0_64091 < count_0_64091; i_0_64091++)
             {
-                list_0_27574.Add(reader.ReadInt32());
+                list_0_64091.Add(reader.ReadInt32());
             }
-            obj.CorrectAnswers = list_0_27574;
+            obj.CorrectAnswers = list_0_64091;
         }
         if ((flags & (1 << 3)) != 0)
         {
@@ -3165,13 +3165,13 @@ public sealed class InputMediaPoll : IInputMedia
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_97600 = reader.ReadInt32();
-            var list_0_97600 = new List<IMessageEntity>(count_0_97600);
-            for (var i_0_97600 = 0; i_0_97600 < count_0_97600; i_0_97600++)
+            var count_0_70150 = reader.ReadInt32();
+            var list_0_70150 = new List<IMessageEntity>(count_0_70150);
+            for (var i_0_70150 = 0; i_0_70150 < count_0_70150; i_0_70150++)
             {
-                list_0_97600.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_70150.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.SolutionEntities = list_0_97600;
+            obj.SolutionEntities = list_0_70150;
         }
         if ((flags & (1 << 2)) != 0)
         {
@@ -3285,13 +3285,13 @@ public sealed class InputMediaPaidMedia : IInputMedia
         var flags = reader.ReadInt32();
         obj.StarsAmount = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_66813 = reader.ReadInt32();
-        var list_0_66813 = new List<IInputMedia>(count_0_66813);
-        for (var i_0_66813 = 0; i_0_66813 < count_0_66813; i_0_66813++)
+        var count_0_43538 = reader.ReadInt32();
+        var list_0_43538 = new List<IInputMedia>(count_0_43538);
+        for (var i_0_43538 = 0; i_0_43538 < count_0_43538; i_0_43538++)
         {
-            list_0_66813.Add((IInputMedia)TLRegistry.Read(reader));
+            list_0_43538.Add((IInputMedia)TLRegistry.Read(reader));
         }
-        obj.ExtendedMedia = list_0_66813;
+        obj.ExtendedMedia = list_0_43538;
         if ((flags & (1 << 0)) != 0)
         {
             obj.Payload = reader.ReadString();
@@ -4407,13 +4407,13 @@ public sealed class User : IUser
         if ((flags & (1 << 18)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_13898 = reader.ReadInt32();
-            var list_0_13898 = new List<IRestrictionReason>(count_0_13898);
-            for (var i_0_13898 = 0; i_0_13898 < count_0_13898; i_0_13898++)
+            var count_0_13561 = reader.ReadInt32();
+            var list_0_13561 = new List<IRestrictionReason>(count_0_13561);
+            for (var i_0_13561 = 0; i_0_13561 < count_0_13561; i_0_13561++)
             {
-                list_0_13898.Add((IRestrictionReason)TLRegistry.Read(reader));
+                list_0_13561.Add((IRestrictionReason)TLRegistry.Read(reader));
             }
-            obj.RestrictionReason = list_0_13898;
+            obj.RestrictionReason = list_0_13561;
         }
         if ((flags & (1 << 19)) != 0)
         {
@@ -4430,13 +4430,13 @@ public sealed class User : IUser
         if ((flags2 & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_82967 = reader.ReadInt32();
-            var list_0_82967 = new List<IUsername>(count_0_82967);
-            for (var i_0_82967 = 0; i_0_82967 < count_0_82967; i_0_82967++)
+            var count_0_87215 = reader.ReadInt32();
+            var list_0_87215 = new List<IUsername>(count_0_87215);
+            for (var i_0_87215 = 0; i_0_87215 < count_0_87215; i_0_87215++)
             {
-                list_0_82967.Add((IUsername)TLRegistry.Read(reader));
+                list_0_87215.Add((IUsername)TLRegistry.Read(reader));
             }
-            obj.Usernames = list_0_82967;
+            obj.Usernames = list_0_87215;
         }
         if ((flags2 & (1 << 5)) != 0)
         {
@@ -5028,13 +5028,13 @@ public sealed class Channel : IChat
         if ((flags & (1 << 9)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_13898 = reader.ReadInt32();
-            var list_0_13898 = new List<IRestrictionReason>(count_0_13898);
-            for (var i_0_13898 = 0; i_0_13898 < count_0_13898; i_0_13898++)
+            var count_0_13561 = reader.ReadInt32();
+            var list_0_13561 = new List<IRestrictionReason>(count_0_13561);
+            for (var i_0_13561 = 0; i_0_13561 < count_0_13561; i_0_13561++)
             {
-                list_0_13898.Add((IRestrictionReason)TLRegistry.Read(reader));
+                list_0_13561.Add((IRestrictionReason)TLRegistry.Read(reader));
             }
-            obj.RestrictionReason = list_0_13898;
+            obj.RestrictionReason = list_0_13561;
         }
         if ((flags & (1 << 14)) != 0)
         {
@@ -5055,13 +5055,13 @@ public sealed class Channel : IChat
         if ((flags2 & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_82967 = reader.ReadInt32();
-            var list_0_82967 = new List<IUsername>(count_0_82967);
-            for (var i_0_82967 = 0; i_0_82967 < count_0_82967; i_0_82967++)
+            var count_0_87215 = reader.ReadInt32();
+            var list_0_87215 = new List<IUsername>(count_0_87215);
+            for (var i_0_87215 = 0; i_0_87215 < count_0_87215; i_0_87215++)
             {
-                list_0_82967.Add((IUsername)TLRegistry.Read(reader));
+                list_0_87215.Add((IUsername)TLRegistry.Read(reader));
             }
-            obj.Usernames = list_0_82967;
+            obj.Usernames = list_0_87215;
         }
         if ((flags2 & (1 << 4)) != 0)
         {
@@ -5407,13 +5407,13 @@ public sealed class ChatFull : IChatFull
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_65336 = reader.ReadInt32();
-            var list_0_65336 = new List<IBotInfo>(count_0_65336);
-            for (var i_0_65336 = 0; i_0_65336 < count_0_65336; i_0_65336++)
+            var count_0_49330 = reader.ReadInt32();
+            var list_0_49330 = new List<IBotInfo>(count_0_49330);
+            for (var i_0_49330 = 0; i_0_49330 < count_0_49330; i_0_49330++)
             {
-                list_0_65336.Add((IBotInfo)TLRegistry.Read(reader));
+                list_0_49330.Add((IBotInfo)TLRegistry.Read(reader));
             }
-            obj.BotInfo = list_0_65336;
+            obj.BotInfo = list_0_49330;
         }
         if ((flags & (1 << 6)) != 0)
         {
@@ -5446,13 +5446,13 @@ public sealed class ChatFull : IChatFull
         if ((flags & (1 << 17)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_57340 = reader.ReadInt32();
-            var list_0_57340 = new List<long>(count_0_57340);
-            for (var i_0_57340 = 0; i_0_57340 < count_0_57340; i_0_57340++)
+            var count_0_26148 = reader.ReadInt32();
+            var list_0_26148 = new List<long>(count_0_26148);
+            for (var i_0_26148 = 0; i_0_26148 < count_0_26148; i_0_26148++)
             {
-                list_0_57340.Add(reader.ReadInt64());
+                list_0_26148.Add(reader.ReadInt64());
             }
-            obj.RecentRequesters = list_0_57340;
+            obj.RecentRequesters = list_0_26148;
         }
         if ((flags & (1 << 18)) != 0)
         {
@@ -5843,13 +5843,13 @@ public sealed class ChannelFull : IChatFull
             obj.ExportedInvite = (IExportedChatInvite)TLRegistry.Read(reader);
         }
         _ = reader.ReadUInt32();
-        var count_0_65336 = reader.ReadInt32();
-        var list_0_65336 = new List<IBotInfo>(count_0_65336);
-        for (var i_0_65336 = 0; i_0_65336 < count_0_65336; i_0_65336++)
+        var count_0_49330 = reader.ReadInt32();
+        var list_0_49330 = new List<IBotInfo>(count_0_49330);
+        for (var i_0_49330 = 0; i_0_49330 < count_0_49330; i_0_49330++)
         {
-            list_0_65336.Add((IBotInfo)TLRegistry.Read(reader));
+            list_0_49330.Add((IBotInfo)TLRegistry.Read(reader));
         }
-        obj.BotInfo = list_0_65336;
+        obj.BotInfo = list_0_49330;
         if ((flags & (1 << 4)) != 0)
         {
             obj.MigratedFromChatId = reader.ReadInt64();
@@ -5906,13 +5906,13 @@ public sealed class ChannelFull : IChatFull
         if ((flags & (1 << 25)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_73741 = reader.ReadInt32();
-            var list_0_73741 = new List<string>(count_0_73741);
-            for (var i_0_73741 = 0; i_0_73741 < count_0_73741; i_0_73741++)
+            var count_0_52282 = reader.ReadInt32();
+            var list_0_52282 = new List<string>(count_0_52282);
+            for (var i_0_52282 = 0; i_0_52282 < count_0_52282; i_0_52282++)
             {
-                list_0_73741.Add(reader.ReadString());
+                list_0_52282.Add(reader.ReadString());
             }
-            obj.PendingSuggestions = list_0_73741;
+            obj.PendingSuggestions = list_0_52282;
         }
         if ((flags & (1 << 26)) != 0)
         {
@@ -5929,13 +5929,13 @@ public sealed class ChannelFull : IChatFull
         if ((flags & (1 << 28)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_57340 = reader.ReadInt32();
-            var list_0_57340 = new List<long>(count_0_57340);
-            for (var i_0_57340 = 0; i_0_57340 < count_0_57340; i_0_57340++)
+            var count_0_26148 = reader.ReadInt32();
+            var list_0_26148 = new List<long>(count_0_26148);
+            for (var i_0_26148 = 0; i_0_26148 < count_0_26148; i_0_26148++)
             {
-                list_0_57340.Add(reader.ReadInt64());
+                list_0_26148.Add(reader.ReadInt64());
             }
-            obj.RecentRequesters = list_0_57340;
+            obj.RecentRequesters = list_0_26148;
         }
         if ((flags & (1 << 29)) != 0)
         {
@@ -6053,13 +6053,13 @@ public sealed class CommunityFull : IChatFull
         obj.About = reader.ReadString();
         obj.ChatPhoto = (IPhoto)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_29486 = reader.ReadInt32();
-        var list_0_29486 = new List<ICommunityPeer>(count_0_29486);
-        for (var i_0_29486 = 0; i_0_29486 < count_0_29486; i_0_29486++)
+        var count_0_28706 = reader.ReadInt32();
+        var list_0_28706 = new List<ICommunityPeer>(count_0_28706);
+        for (var i_0_28706 = 0; i_0_28706 < count_0_28706; i_0_28706++)
         {
-            list_0_29486.Add((ICommunityPeer)TLRegistry.Read(reader));
+            list_0_28706.Add((ICommunityPeer)TLRegistry.Read(reader));
         }
-        obj.LinkedPeers = list_0_29486;
+        obj.LinkedPeers = list_0_28706;
         if ((flags & (1 << 3)) != 0)
         {
             obj.NotifySettings = (IPeerNotifySettings)TLRegistry.Read(reader);
@@ -6245,13 +6245,13 @@ public sealed class ChatParticipants : IChatParticipants
         var obj = new ChatParticipants();
         obj.ChatId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_33451 = reader.ReadInt32();
-        var list_0_33451 = new List<IChatParticipant>(count_0_33451);
-        for (var i_0_33451 = 0; i_0_33451 < count_0_33451; i_0_33451++)
+        var count_0_844 = reader.ReadInt32();
+        var list_0_844 = new List<IChatParticipant>(count_0_844);
+        for (var i_0_844 = 0; i_0_844 < count_0_844; i_0_844++)
         {
-            list_0_33451.Add((IChatParticipant)TLRegistry.Read(reader));
+            list_0_844.Add((IChatParticipant)TLRegistry.Read(reader));
         }
-        obj.Participants = list_0_33451;
+        obj.Participants = list_0_844;
         obj.Version = reader.ReadInt32();
         return obj;
     }
@@ -6655,13 +6655,13 @@ public sealed class Message : IMessage
         if ((flags & (1 << 7)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 10)) != 0)
         {
@@ -6694,13 +6694,13 @@ public sealed class Message : IMessage
         if ((flags & (1 << 22)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_13898 = reader.ReadInt32();
-            var list_0_13898 = new List<IRestrictionReason>(count_0_13898);
-            for (var i_0_13898 = 0; i_0_13898 < count_0_13898; i_0_13898++)
+            var count_0_13561 = reader.ReadInt32();
+            var list_0_13561 = new List<IRestrictionReason>(count_0_13561);
+            for (var i_0_13561 = 0; i_0_13561 < count_0_13561; i_0_13561++)
             {
-                list_0_13898.Add((IRestrictionReason)TLRegistry.Read(reader));
+                list_0_13561.Add((IRestrictionReason)TLRegistry.Read(reader));
             }
-            obj.RestrictionReason = list_0_13898;
+            obj.RestrictionReason = list_0_13561;
         }
         if ((flags & (1 << 25)) != 0)
         {
@@ -7057,13 +7057,13 @@ public sealed class MessageMediaDocument : IMessageMedia
         if ((flags & (1 << 5)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_95624 = reader.ReadInt32();
-            var list_0_95624 = new List<IDocument>(count_0_95624);
-            for (var i_0_95624 = 0; i_0_95624 < count_0_95624; i_0_95624++)
+            var count_0_84596 = reader.ReadInt32();
+            var list_0_84596 = new List<IDocument>(count_0_84596);
+            for (var i_0_84596 = 0; i_0_84596 < count_0_84596; i_0_84596++)
             {
-                list_0_95624.Add((IDocument)TLRegistry.Read(reader));
+                list_0_84596.Add((IDocument)TLRegistry.Read(reader));
             }
-            obj.AltDocuments = list_0_95624;
+            obj.AltDocuments = list_0_84596;
         }
         if ((flags & (1 << 9)) != 0)
         {
@@ -7453,23 +7453,23 @@ public sealed class MessageMediaGiveaway : IMessageMedia
         obj.OnlyNewSubscribers = (flags & (1 << 0)) != 0;
         obj.WinnersAreVisible = (flags & (1 << 2)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_42455 = reader.ReadInt32();
-        var list_0_42455 = new List<long>(count_0_42455);
-        for (var i_0_42455 = 0; i_0_42455 < count_0_42455; i_0_42455++)
+        var count_0_72181 = reader.ReadInt32();
+        var list_0_72181 = new List<long>(count_0_72181);
+        for (var i_0_72181 = 0; i_0_72181 < count_0_72181; i_0_72181++)
         {
-            list_0_42455.Add(reader.ReadInt64());
+            list_0_72181.Add(reader.ReadInt64());
         }
-        obj.Channels = list_0_42455;
+        obj.Channels = list_0_72181;
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_95152 = reader.ReadInt32();
-            var list_0_95152 = new List<string>(count_0_95152);
-            for (var i_0_95152 = 0; i_0_95152 < count_0_95152; i_0_95152++)
+            var count_0_6090 = reader.ReadInt32();
+            var list_0_6090 = new List<string>(count_0_6090);
+            for (var i_0_6090 = 0; i_0_6090 < count_0_6090; i_0_6090++)
             {
-                list_0_95152.Add(reader.ReadString());
+                list_0_6090.Add(reader.ReadString());
             }
-            obj.CountriesIso2 = list_0_95152;
+            obj.CountriesIso2 = list_0_6090;
         }
         if ((flags & (1 << 3)) != 0)
         {
@@ -7560,13 +7560,13 @@ public sealed class MessageMediaGiveawayResults : IMessageMedia
         obj.WinnersCount = reader.ReadInt32();
         obj.UnclaimedCount = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_16920 = reader.ReadInt32();
-        var list_0_16920 = new List<long>(count_0_16920);
-        for (var i_0_16920 = 0; i_0_16920 < count_0_16920; i_0_16920++)
+        var count_0_81980 = reader.ReadInt32();
+        var list_0_81980 = new List<long>(count_0_81980);
+        for (var i_0_81980 = 0; i_0_81980 < count_0_81980; i_0_81980++)
         {
-            list_0_16920.Add(reader.ReadInt64());
+            list_0_81980.Add(reader.ReadInt64());
         }
-        obj.Winners = list_0_16920;
+        obj.Winners = list_0_81980;
         if ((flags & (1 << 4)) != 0)
         {
             obj.Months = reader.ReadInt32();
@@ -7607,13 +7607,13 @@ public sealed class MessageMediaPaidMedia : IMessageMedia
         var obj = new MessageMediaPaidMedia();
         obj.StarsAmount = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_66813 = reader.ReadInt32();
-        var list_0_66813 = new List<IMessageExtendedMedia>(count_0_66813);
-        for (var i_0_66813 = 0; i_0_66813 < count_0_66813; i_0_66813++)
+        var count_0_43538 = reader.ReadInt32();
+        var list_0_43538 = new List<IMessageExtendedMedia>(count_0_43538);
+        for (var i_0_43538 = 0; i_0_43538 < count_0_43538; i_0_43538++)
         {
-            list_0_66813.Add((IMessageExtendedMedia)TLRegistry.Read(reader));
+            list_0_43538.Add((IMessageExtendedMedia)TLRegistry.Read(reader));
         }
-        obj.ExtendedMedia = list_0_66813;
+        obj.ExtendedMedia = list_0_43538;
         return obj;
     }
 }
@@ -7650,13 +7650,13 @@ public sealed class MessageMediaToDo : IMessageMedia
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_78043 = reader.ReadInt32();
-            var list_0_78043 = new List<ITodoCompletion>(count_0_78043);
-            for (var i_0_78043 = 0; i_0_78043 < count_0_78043; i_0_78043++)
+            var count_0_25270 = reader.ReadInt32();
+            var list_0_25270 = new List<ITodoCompletion>(count_0_25270);
+            for (var i_0_25270 = 0; i_0_25270 < count_0_25270; i_0_25270++)
             {
-                list_0_78043.Add((ITodoCompletion)TLRegistry.Read(reader));
+                list_0_25270.Add((ITodoCompletion)TLRegistry.Read(reader));
             }
-            obj.Completions = list_0_78043;
+            obj.Completions = list_0_25270;
         }
         return obj;
     }
@@ -7803,13 +7803,13 @@ public sealed class MessageActionChatCreate : IMessageAction
         var obj = new MessageActionChatCreate();
         obj.Title = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<long>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<long>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add(reader.ReadInt64());
+            list_0_39089.Add(reader.ReadInt64());
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -7888,13 +7888,13 @@ public sealed class MessageActionChatAddUser : IMessageAction
     {
         var obj = new MessageActionChatAddUser();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<long>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<long>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add(reader.ReadInt64());
+            list_0_39089.Add(reader.ReadInt64());
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -8316,13 +8316,13 @@ public sealed class MessageActionSecureValuesSentMe : IMessageAction
     {
         var obj = new MessageActionSecureValuesSentMe();
         _ = reader.ReadUInt32();
-        var count_0_33749 = reader.ReadInt32();
-        var list_0_33749 = new List<ISecureValue>(count_0_33749);
-        for (var i_0_33749 = 0; i_0_33749 < count_0_33749; i_0_33749++)
+        var count_0_98316 = reader.ReadInt32();
+        var list_0_98316 = new List<ISecureValue>(count_0_98316);
+        for (var i_0_98316 = 0; i_0_98316 < count_0_98316; i_0_98316++)
         {
-            list_0_33749.Add((ISecureValue)TLRegistry.Read(reader));
+            list_0_98316.Add((ISecureValue)TLRegistry.Read(reader));
         }
-        obj.Values = list_0_33749;
+        obj.Values = list_0_98316;
         obj.Credentials = (ISecureCredentialsEncrypted)TLRegistry.Read(reader);
         return obj;
     }
@@ -8348,13 +8348,13 @@ public sealed class MessageActionSecureValuesSent : IMessageAction
     {
         var obj = new MessageActionSecureValuesSent();
         _ = reader.ReadUInt32();
-        var count_0_96667 = reader.ReadInt32();
-        var list_0_96667 = new List<ISecureValueType>(count_0_96667);
-        for (var i_0_96667 = 0; i_0_96667 < count_0_96667; i_0_96667++)
+        var count_0_25688 = reader.ReadInt32();
+        var list_0_25688 = new List<ISecureValueType>(count_0_25688);
+        for (var i_0_25688 = 0; i_0_25688 < count_0_25688; i_0_25688++)
         {
-            list_0_96667.Add((ISecureValueType)TLRegistry.Read(reader));
+            list_0_25688.Add((ISecureValueType)TLRegistry.Read(reader));
         }
-        obj.Types = list_0_96667;
+        obj.Types = list_0_25688;
         return obj;
     }
 }
@@ -8455,13 +8455,13 @@ public sealed class MessageActionInviteToGroupCall : IMessageAction
         var obj = new MessageActionInviteToGroupCall();
         obj.Call = (IInputGroupCall)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<long>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<long>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add(reader.ReadInt64());
+            list_0_39089.Add(reader.ReadInt64());
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -8793,13 +8793,13 @@ public sealed class MessageActionRequestedPeer : IMessageAction
         var obj = new MessageActionRequestedPeer();
         obj.ButtonId = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_84432 = reader.ReadInt32();
-        var list_0_84432 = new List<IPeer>(count_0_84432);
-        for (var i_0_84432 = 0; i_0_84432 < count_0_84432; i_0_84432++)
+        var count_0_59397 = reader.ReadInt32();
+        var list_0_59397 = new List<IPeer>(count_0_59397);
+        for (var i_0_59397 = 0; i_0_59397 < count_0_59397; i_0_59397++)
         {
-            list_0_84432.Add((IPeer)TLRegistry.Read(reader));
+            list_0_59397.Add((IPeer)TLRegistry.Read(reader));
         }
-        obj.Peers = list_0_84432;
+        obj.Peers = list_0_59397;
         return obj;
     }
 }
@@ -9022,13 +9022,13 @@ public sealed class MessageActionRequestedPeerSentMe : IMessageAction
         var obj = new MessageActionRequestedPeerSentMe();
         obj.ButtonId = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_84432 = reader.ReadInt32();
-        var list_0_84432 = new List<IRequestedPeer>(count_0_84432);
-        for (var i_0_84432 = 0; i_0_84432 < count_0_84432; i_0_84432++)
+        var count_0_59397 = reader.ReadInt32();
+        var list_0_59397 = new List<IRequestedPeer>(count_0_59397);
+        for (var i_0_59397 = 0; i_0_59397 < count_0_59397; i_0_59397++)
         {
-            list_0_84432.Add((IRequestedPeer)TLRegistry.Read(reader));
+            list_0_59397.Add((IRequestedPeer)TLRegistry.Read(reader));
         }
-        obj.Peers = list_0_84432;
+        obj.Peers = list_0_59397;
         return obj;
     }
 }
@@ -9582,13 +9582,13 @@ public sealed class MessageActionConferenceCall : IMessageAction
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_95696 = reader.ReadInt32();
-            var list_0_95696 = new List<IPeer>(count_0_95696);
-            for (var i_0_95696 = 0; i_0_95696 < count_0_95696; i_0_95696++)
+            var count_0_34901 = reader.ReadInt32();
+            var list_0_34901 = new List<IPeer>(count_0_34901);
+            for (var i_0_34901 = 0; i_0_34901 < count_0_34901; i_0_34901++)
             {
-                list_0_95696.Add((IPeer)TLRegistry.Read(reader));
+                list_0_34901.Add((IPeer)TLRegistry.Read(reader));
             }
-            obj.OtherParticipants = list_0_95696;
+            obj.OtherParticipants = list_0_34901;
         }
         return obj;
     }
@@ -9621,21 +9621,21 @@ public sealed class MessageActionTodoCompletions : IMessageAction
     {
         var obj = new MessageActionTodoCompletions();
         _ = reader.ReadUInt32();
-        var count_0_78387 = reader.ReadInt32();
-        var list_0_78387 = new List<int>(count_0_78387);
-        for (var i_0_78387 = 0; i_0_78387 < count_0_78387; i_0_78387++)
+        var count_0_40206 = reader.ReadInt32();
+        var list_0_40206 = new List<int>(count_0_40206);
+        for (var i_0_40206 = 0; i_0_40206 < count_0_40206; i_0_40206++)
         {
-            list_0_78387.Add(reader.ReadInt32());
+            list_0_40206.Add(reader.ReadInt32());
         }
-        obj.Completed = list_0_78387;
+        obj.Completed = list_0_40206;
         _ = reader.ReadUInt32();
-        var count_0_91358 = reader.ReadInt32();
-        var list_0_91358 = new List<int>(count_0_91358);
-        for (var i_0_91358 = 0; i_0_91358 < count_0_91358; i_0_91358++)
+        var count_0_93110 = reader.ReadInt32();
+        var list_0_93110 = new List<int>(count_0_93110);
+        for (var i_0_93110 = 0; i_0_93110 < count_0_93110; i_0_93110++)
         {
-            list_0_91358.Add(reader.ReadInt32());
+            list_0_93110.Add(reader.ReadInt32());
         }
-        obj.Incompleted = list_0_91358;
+        obj.Incompleted = list_0_93110;
         return obj;
     }
 }
@@ -9660,13 +9660,13 @@ public sealed class MessageActionTodoAppendTasks : IMessageAction
     {
         var obj = new MessageActionTodoAppendTasks();
         _ = reader.ReadUInt32();
-        var count_0_2882 = reader.ReadInt32();
-        var list_0_2882 = new List<ITodoItem>(count_0_2882);
-        for (var i_0_2882 = 0; i_0_2882 < count_0_2882; i_0_2882++)
+        var count_0_6636 = reader.ReadInt32();
+        var list_0_6636 = new List<ITodoItem>(count_0_6636);
+        for (var i_0_6636 = 0; i_0_6636 < count_0_6636; i_0_6636++)
         {
-            list_0_2882.Add((ITodoItem)TLRegistry.Read(reader));
+            list_0_6636.Add((ITodoItem)TLRegistry.Read(reader));
         }
-        obj.List = list_0_2882;
+        obj.List = list_0_6636;
         return obj;
     }
 }
@@ -10546,23 +10546,23 @@ public sealed class Photo : IPhoto
         obj.FileReference = reader.ReadBytes();
         obj.Date = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_93812 = reader.ReadInt32();
-        var list_0_93812 = new List<IPhotoSize>(count_0_93812);
-        for (var i_0_93812 = 0; i_0_93812 < count_0_93812; i_0_93812++)
+        var count_0_75552 = reader.ReadInt32();
+        var list_0_75552 = new List<IPhotoSize>(count_0_75552);
+        for (var i_0_75552 = 0; i_0_75552 < count_0_75552; i_0_75552++)
         {
-            list_0_93812.Add((IPhotoSize)TLRegistry.Read(reader));
+            list_0_75552.Add((IPhotoSize)TLRegistry.Read(reader));
         }
-        obj.Sizes = list_0_93812;
+        obj.Sizes = list_0_75552;
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_69314 = reader.ReadInt32();
-            var list_0_69314 = new List<IVideoSize>(count_0_69314);
-            for (var i_0_69314 = 0; i_0_69314 < count_0_69314; i_0_69314++)
+            var count_0_31999 = reader.ReadInt32();
+            var list_0_31999 = new List<IVideoSize>(count_0_31999);
+            for (var i_0_31999 = 0; i_0_31999 < count_0_31999; i_0_31999++)
             {
-                list_0_69314.Add((IVideoSize)TLRegistry.Read(reader));
+                list_0_31999.Add((IVideoSize)TLRegistry.Read(reader));
             }
-            obj.VideoSizes = list_0_69314;
+            obj.VideoSizes = list_0_31999;
         }
         obj.DcId = reader.ReadInt32();
         return obj;
@@ -10695,13 +10695,13 @@ public sealed class PhotoSizeProgressive : IPhotoSize
         obj.W = reader.ReadInt32();
         obj.H = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_93812 = reader.ReadInt32();
-        var list_0_93812 = new List<int>(count_0_93812);
-        for (var i_0_93812 = 0; i_0_93812 < count_0_93812; i_0_93812++)
+        var count_0_75552 = reader.ReadInt32();
+        var list_0_75552 = new List<int>(count_0_75552);
+        for (var i_0_75552 = 0; i_0_75552 < count_0_75552; i_0_75552++)
         {
-            list_0_93812.Add(reader.ReadInt32());
+            list_0_75552.Add(reader.ReadInt32());
         }
-        obj.Sizes = list_0_93812;
+        obj.Sizes = list_0_75552;
         return obj;
     }
 }
@@ -12316,22 +12316,22 @@ public sealed class ContactsContacts : IContactsContacts
     {
         var obj = new ContactsContacts();
         _ = reader.ReadUInt32();
-        var count_0_95226 = reader.ReadInt32();
-        var list_0_95226 = new List<IContact>(count_0_95226);
-        for (var i_0_95226 = 0; i_0_95226 < count_0_95226; i_0_95226++)
+        var count_0_81578 = reader.ReadInt32();
+        var list_0_81578 = new List<IContact>(count_0_81578);
+        for (var i_0_81578 = 0; i_0_81578 < count_0_81578; i_0_81578++)
         {
-            list_0_95226.Add((IContact)TLRegistry.Read(reader));
+            list_0_81578.Add((IContact)TLRegistry.Read(reader));
         }
-        obj.Contacts = list_0_95226;
+        obj.Contacts = list_0_81578;
         obj.SavedCount = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -12377,37 +12377,37 @@ public sealed class ContactsImportedContacts : IContactsImportedContacts
     {
         var obj = new ContactsImportedContacts();
         _ = reader.ReadUInt32();
-        var count_0_63451 = reader.ReadInt32();
-        var list_0_63451 = new List<IImportedContact>(count_0_63451);
-        for (var i_0_63451 = 0; i_0_63451 < count_0_63451; i_0_63451++)
+        var count_0_87506 = reader.ReadInt32();
+        var list_0_87506 = new List<IImportedContact>(count_0_87506);
+        for (var i_0_87506 = 0; i_0_87506 < count_0_87506; i_0_87506++)
         {
-            list_0_63451.Add((IImportedContact)TLRegistry.Read(reader));
+            list_0_87506.Add((IImportedContact)TLRegistry.Read(reader));
         }
-        obj.Imported = list_0_63451;
+        obj.Imported = list_0_87506;
         _ = reader.ReadUInt32();
-        var count_0_62830 = reader.ReadInt32();
-        var list_0_62830 = new List<IPopularContact>(count_0_62830);
-        for (var i_0_62830 = 0; i_0_62830 < count_0_62830; i_0_62830++)
+        var count_0_84850 = reader.ReadInt32();
+        var list_0_84850 = new List<IPopularContact>(count_0_84850);
+        for (var i_0_84850 = 0; i_0_84850 < count_0_84850; i_0_84850++)
         {
-            list_0_62830.Add((IPopularContact)TLRegistry.Read(reader));
+            list_0_84850.Add((IPopularContact)TLRegistry.Read(reader));
         }
-        obj.PopularInvites = list_0_62830;
+        obj.PopularInvites = list_0_84850;
         _ = reader.ReadUInt32();
-        var count_0_95703 = reader.ReadInt32();
-        var list_0_95703 = new List<long>(count_0_95703);
-        for (var i_0_95703 = 0; i_0_95703 < count_0_95703; i_0_95703++)
+        var count_0_90470 = reader.ReadInt32();
+        var list_0_90470 = new List<long>(count_0_90470);
+        for (var i_0_90470 = 0; i_0_90470 < count_0_90470; i_0_90470++)
         {
-            list_0_95703.Add(reader.ReadInt64());
+            list_0_90470.Add(reader.ReadInt64());
         }
-        obj.RetryContacts = list_0_95703;
+        obj.RetryContacts = list_0_90470;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -12446,29 +12446,29 @@ public sealed class ContactsBlocked : IContactsBlocked
     {
         var obj = new ContactsBlocked();
         _ = reader.ReadUInt32();
-        var count_0_45341 = reader.ReadInt32();
-        var list_0_45341 = new List<IPeerBlocked>(count_0_45341);
-        for (var i_0_45341 = 0; i_0_45341 < count_0_45341; i_0_45341++)
+        var count_0_14119 = reader.ReadInt32();
+        var list_0_14119 = new List<IPeerBlocked>(count_0_14119);
+        for (var i_0_14119 = 0; i_0_14119 < count_0_14119; i_0_14119++)
         {
-            list_0_45341.Add((IPeerBlocked)TLRegistry.Read(reader));
+            list_0_14119.Add((IPeerBlocked)TLRegistry.Read(reader));
         }
-        obj.Blocked = list_0_45341;
+        obj.Blocked = list_0_14119;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -12510,29 +12510,29 @@ public sealed class ContactsBlockedSlice : IContactsBlocked
         var obj = new ContactsBlockedSlice();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_45341 = reader.ReadInt32();
-        var list_0_45341 = new List<IPeerBlocked>(count_0_45341);
-        for (var i_0_45341 = 0; i_0_45341 < count_0_45341; i_0_45341++)
+        var count_0_14119 = reader.ReadInt32();
+        var list_0_14119 = new List<IPeerBlocked>(count_0_14119);
+        for (var i_0_14119 = 0; i_0_14119 < count_0_14119; i_0_14119++)
         {
-            list_0_45341.Add((IPeerBlocked)TLRegistry.Read(reader));
+            list_0_14119.Add((IPeerBlocked)TLRegistry.Read(reader));
         }
-        obj.Blocked = list_0_45341;
+        obj.Blocked = list_0_14119;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -12594,46 +12594,46 @@ public sealed class MessagesDialogs : IMessagesDialogs
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_34501 = reader.ReadInt32();
-            var list_0_34501 = new List<IForumTopic>(count_0_34501);
-            for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+            var count_0_8835 = reader.ReadInt32();
+            var list_0_8835 = new List<IForumTopic>(count_0_8835);
+            for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
             {
-                list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+                list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
             }
-            obj.Topics = list_0_34501;
+            obj.Topics = list_0_8835;
         }
         _ = reader.ReadUInt32();
-        var count_0_19044 = reader.ReadInt32();
-        var list_0_19044 = new List<IDialog>(count_0_19044);
-        for (var i_0_19044 = 0; i_0_19044 < count_0_19044; i_0_19044++)
+        var count_0_8051 = reader.ReadInt32();
+        var list_0_8051 = new List<IDialog>(count_0_8051);
+        for (var i_0_8051 = 0; i_0_8051 < count_0_8051; i_0_8051++)
         {
-            list_0_19044.Add((IDialog)TLRegistry.Read(reader));
+            list_0_8051.Add((IDialog)TLRegistry.Read(reader));
         }
-        obj.Dialogs = list_0_19044;
+        obj.Dialogs = list_0_8051;
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -12698,46 +12698,46 @@ public sealed class MessagesDialogsSlice : IMessagesDialogs
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_34501 = reader.ReadInt32();
-            var list_0_34501 = new List<IForumTopic>(count_0_34501);
-            for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+            var count_0_8835 = reader.ReadInt32();
+            var list_0_8835 = new List<IForumTopic>(count_0_8835);
+            for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
             {
-                list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+                list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
             }
-            obj.Topics = list_0_34501;
+            obj.Topics = list_0_8835;
         }
         _ = reader.ReadUInt32();
-        var count_0_19044 = reader.ReadInt32();
-        var list_0_19044 = new List<IDialog>(count_0_19044);
-        for (var i_0_19044 = 0; i_0_19044 < count_0_19044; i_0_19044++)
+        var count_0_8051 = reader.ReadInt32();
+        var list_0_8051 = new List<IDialog>(count_0_8051);
+        for (var i_0_8051 = 0; i_0_8051 < count_0_8051; i_0_8051++)
         {
-            list_0_19044.Add((IDialog)TLRegistry.Read(reader));
+            list_0_8051.Add((IDialog)TLRegistry.Read(reader));
         }
-        obj.Dialogs = list_0_19044;
+        obj.Dialogs = list_0_8051;
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -12802,37 +12802,37 @@ public sealed class MessagesMessages : IMessagesMessages
     {
         var obj = new MessagesMessages();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_34501 = reader.ReadInt32();
-        var list_0_34501 = new List<IForumTopic>(count_0_34501);
-        for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+        var count_0_8835 = reader.ReadInt32();
+        var list_0_8835 = new List<IForumTopic>(count_0_8835);
+        for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
         {
-            list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+            list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
         }
-        obj.Topics = list_0_34501;
+        obj.Topics = list_0_8835;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -12917,37 +12917,37 @@ public sealed class MessagesMessagesSlice : IMessagesMessages
             obj.SearchFlood = (ISearchPostsFlood)TLRegistry.Read(reader);
         }
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_34501 = reader.ReadInt32();
-        var list_0_34501 = new List<IForumTopic>(count_0_34501);
-        for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+        var count_0_8835 = reader.ReadInt32();
+        var list_0_8835 = new List<IForumTopic>(count_0_8835);
+        for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
         {
-            list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+            list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
         }
-        obj.Topics = list_0_34501;
+        obj.Topics = list_0_8835;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -13015,37 +13015,37 @@ public sealed class MessagesChannelMessages : IMessagesMessages
             obj.OffsetIdOffset = reader.ReadInt32();
         }
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_34501 = reader.ReadInt32();
-        var list_0_34501 = new List<IForumTopic>(count_0_34501);
-        for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+        var count_0_8835 = reader.ReadInt32();
+        var list_0_8835 = new List<IForumTopic>(count_0_8835);
+        for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
         {
-            list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+            list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
         }
-        obj.Topics = list_0_34501;
+        obj.Topics = list_0_8835;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -13089,13 +13089,13 @@ public sealed class MessagesChats : IMessagesChats
     {
         var obj = new MessagesChats();
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         return obj;
     }
 }
@@ -13123,13 +13123,13 @@ public sealed class MessagesChatsSlice : IMessagesChats
         var obj = new MessagesChatsSlice();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         return obj;
     }
 }
@@ -13164,21 +13164,21 @@ public sealed class MessagesChatFull : IMessagesChatFull
         var obj = new MessagesChatFull();
         obj.FullChat = (IChatFull)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -13573,13 +13573,13 @@ public sealed class UpdateDeleteMessages : IUpdate
     {
         var obj = new UpdateDeleteMessages();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         obj.Pts = reader.ReadInt32();
         obj.PtsCount = reader.ReadInt32();
         return obj;
@@ -13716,13 +13716,13 @@ public sealed class UpdateUserName : IUpdate
         obj.FirstName = reader.ReadString();
         obj.LastName = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_82967 = reader.ReadInt32();
-        var list_0_82967 = new List<IUsername>(count_0_82967);
-        for (var i_0_82967 = 0; i_0_82967 < count_0_82967; i_0_82967++)
+        var count_0_87215 = reader.ReadInt32();
+        var list_0_87215 = new List<IUsername>(count_0_87215);
+        for (var i_0_87215 = 0; i_0_87215 < count_0_87215; i_0_87215++)
         {
-            list_0_82967.Add((IUsername)TLRegistry.Read(reader));
+            list_0_87215.Add((IUsername)TLRegistry.Read(reader));
         }
-        obj.Usernames = list_0_82967;
+        obj.Usernames = list_0_87215;
         return obj;
     }
 }
@@ -13946,13 +13946,13 @@ public sealed class UpdateDcOptions : IUpdate
     {
         var obj = new UpdateDcOptions();
         _ = reader.ReadUInt32();
-        var count_0_88548 = reader.ReadInt32();
-        var list_0_88548 = new List<IDcOption>(count_0_88548);
-        for (var i_0_88548 = 0; i_0_88548 < count_0_88548; i_0_88548++)
+        var count_0_34560 = reader.ReadInt32();
+        var list_0_34560 = new List<IDcOption>(count_0_34560);
+        for (var i_0_34560 = 0; i_0_34560 < count_0_34560; i_0_34560++)
         {
-            list_0_88548.Add((IDcOption)TLRegistry.Read(reader));
+            list_0_34560.Add((IDcOption)TLRegistry.Read(reader));
         }
-        obj.DcOptions = list_0_88548;
+        obj.DcOptions = list_0_34560;
         return obj;
     }
 }
@@ -14027,13 +14027,13 @@ public sealed class UpdateServiceNotification : IUpdate
         obj.Message = reader.ReadString();
         obj.Media = (IMessageMedia)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_61607 = reader.ReadInt32();
-        var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-        for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+        var count_0_19911 = reader.ReadInt32();
+        var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+        for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
         {
-            list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+            list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
         }
-        obj.Entities = list_0_61607;
+        obj.Entities = list_0_19911;
         return obj;
     }
 }
@@ -14061,13 +14061,13 @@ public sealed class UpdatePrivacy : IUpdate
         var obj = new UpdatePrivacy();
         obj.Key = (IPrivacyKey)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_50461 = reader.ReadInt32();
-        var list_0_50461 = new List<IPrivacyRule>(count_0_50461);
-        for (var i_0_50461 = 0; i_0_50461 < count_0_50461; i_0_50461++)
+        var count_0_32631 = reader.ReadInt32();
+        var list_0_32631 = new List<IPrivacyRule>(count_0_32631);
+        for (var i_0_32631 = 0; i_0_32631 < count_0_32631; i_0_32631++)
         {
-            list_0_50461.Add((IPrivacyRule)TLRegistry.Read(reader));
+            list_0_32631.Add((IPrivacyRule)TLRegistry.Read(reader));
         }
-        obj.Rules = list_0_50461;
+        obj.Rules = list_0_32631;
         return obj;
     }
 }
@@ -14234,13 +14234,13 @@ public sealed class UpdateReadMessagesContents : IUpdate
         var obj = new UpdateReadMessagesContents();
         var flags = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         obj.Pts = reader.ReadInt32();
         obj.PtsCount = reader.ReadInt32();
         if ((flags & (1 << 0)) != 0)
@@ -14415,13 +14415,13 @@ public sealed class UpdateDeleteChannelMessages : IUpdate
         var obj = new UpdateDeleteChannelMessages();
         obj.ChannelId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         obj.Pts = reader.ReadInt32();
         obj.PtsCount = reader.ReadInt32();
         return obj;
@@ -14529,13 +14529,13 @@ public sealed class UpdateStickerSetsOrder : IUpdate
         obj.Masks = (flags & (1 << 0)) != 0;
         obj.Emojis = (flags & (1 << 1)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_10023 = reader.ReadInt32();
-        var list_0_10023 = new List<long>(count_0_10023);
-        for (var i_0_10023 = 0; i_0_10023 < count_0_10023; i_0_10023++)
+        var count_0_86339 = reader.ReadInt32();
+        var list_0_86339 = new List<long>(count_0_86339);
+        for (var i_0_86339 = 0; i_0_86339 < count_0_86339; i_0_86339++)
         {
-            list_0_10023.Add(reader.ReadInt64());
+            list_0_86339.Add(reader.ReadInt64());
         }
-        obj.Order = list_0_10023;
+        obj.Order = list_0_86339;
         return obj;
     }
 }
@@ -15068,13 +15068,13 @@ public sealed class UpdatePinnedDialogs : IUpdate
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_10023 = reader.ReadInt32();
-            var list_0_10023 = new List<IDialogPeer>(count_0_10023);
-            for (var i_0_10023 = 0; i_0_10023 < count_0_10023; i_0_10023++)
+            var count_0_86339 = reader.ReadInt32();
+            var list_0_86339 = new List<IDialogPeer>(count_0_86339);
+            for (var i_0_86339 = 0; i_0_86339 < count_0_86339; i_0_86339++)
             {
-                list_0_10023.Add((IDialogPeer)TLRegistry.Read(reader));
+                list_0_86339.Add((IDialogPeer)TLRegistry.Read(reader));
             }
-            obj.Order = list_0_10023;
+            obj.Order = list_0_86339;
         }
         return obj;
     }
@@ -15325,13 +15325,13 @@ public sealed class UpdateChannelReadMessagesContents : IUpdate
             obj.SavedPeerId = (IPeer)TLRegistry.Read(reader);
         }
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         return obj;
     }
 }
@@ -15523,13 +15523,13 @@ public sealed class UpdateFolderPeers : IUpdate
     {
         var obj = new UpdateFolderPeers();
         _ = reader.ReadUInt32();
-        var count_0_57127 = reader.ReadInt32();
-        var list_0_57127 = new List<IFolderPeer>(count_0_57127);
-        for (var i_0_57127 = 0; i_0_57127 < count_0_57127; i_0_57127++)
+        var count_0_55820 = reader.ReadInt32();
+        var list_0_55820 = new List<IFolderPeer>(count_0_55820);
+        for (var i_0_55820 = 0; i_0_55820 < count_0_55820; i_0_55820++)
         {
-            list_0_57127.Add((IFolderPeer)TLRegistry.Read(reader));
+            list_0_55820.Add((IFolderPeer)TLRegistry.Read(reader));
         }
-        obj.FolderPeers = list_0_57127;
+        obj.FolderPeers = list_0_55820;
         obj.Pts = reader.ReadInt32();
         obj.PtsCount = reader.ReadInt32();
         return obj;
@@ -15578,13 +15578,13 @@ public sealed class UpdatePeerLocated : IUpdate
     {
         var obj = new UpdatePeerLocated();
         _ = reader.ReadUInt32();
-        var count_0_84432 = reader.ReadInt32();
-        var list_0_84432 = new List<IPeerLocated>(count_0_84432);
-        for (var i_0_84432 = 0; i_0_84432 < count_0_84432; i_0_84432++)
+        var count_0_59397 = reader.ReadInt32();
+        var list_0_59397 = new List<IPeerLocated>(count_0_59397);
+        for (var i_0_59397 = 0; i_0_59397 < count_0_59397; i_0_59397++)
         {
-            list_0_84432.Add((IPeerLocated)TLRegistry.Read(reader));
+            list_0_59397.Add((IPeerLocated)TLRegistry.Read(reader));
         }
-        obj.Peers = list_0_84432;
+        obj.Peers = list_0_59397;
         return obj;
     }
 }
@@ -15645,23 +15645,23 @@ public sealed class UpdateDeleteScheduledMessages : IUpdate
         var flags = reader.ReadInt32();
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_46812 = reader.ReadInt32();
-            var list_0_46812 = new List<int>(count_0_46812);
-            for (var i_0_46812 = 0; i_0_46812 < count_0_46812; i_0_46812++)
+            var count_0_89973 = reader.ReadInt32();
+            var list_0_89973 = new List<int>(count_0_89973);
+            for (var i_0_89973 = 0; i_0_89973 < count_0_89973; i_0_89973++)
             {
-                list_0_46812.Add(reader.ReadInt32());
+                list_0_89973.Add(reader.ReadInt32());
             }
-            obj.SentMessages = list_0_46812;
+            obj.SentMessages = list_0_89973;
         }
         return obj;
     }
@@ -15759,21 +15759,21 @@ public sealed class UpdateMessagePollVote : IUpdate
         obj.PollId = reader.ReadInt64();
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_800 = reader.ReadInt32();
-        var list_0_800 = new List<byte[]>(count_0_800);
-        for (var i_0_800 = 0; i_0_800 < count_0_800; i_0_800++)
+        var count_0_59805 = reader.ReadInt32();
+        var list_0_59805 = new List<byte[]>(count_0_59805);
+        for (var i_0_59805 = 0; i_0_59805 < count_0_59805; i_0_59805++)
         {
-            list_0_800.Add(reader.ReadBytes());
+            list_0_59805.Add(reader.ReadBytes());
         }
-        obj.Options = list_0_800;
+        obj.Options = list_0_59805;
         _ = reader.ReadUInt32();
-        var count_0_13377 = reader.ReadInt32();
-        var list_0_13377 = new List<int>(count_0_13377);
-        for (var i_0_13377 = 0; i_0_13377 < count_0_13377; i_0_13377++)
+        var count_0_58420 = reader.ReadInt32();
+        var list_0_58420 = new List<int>(count_0_58420);
+        for (var i_0_58420 = 0; i_0_58420 < count_0_58420; i_0_58420++)
         {
-            list_0_13377.Add(reader.ReadInt32());
+            list_0_58420.Add(reader.ReadInt32());
         }
-        obj.Positions = list_0_13377;
+        obj.Positions = list_0_58420;
         obj.Qts = reader.ReadInt32();
         return obj;
     }
@@ -15831,13 +15831,13 @@ public sealed class UpdateDialogFilterOrder : IUpdate
     {
         var obj = new UpdateDialogFilterOrder();
         _ = reader.ReadUInt32();
-        var count_0_10023 = reader.ReadInt32();
-        var list_0_10023 = new List<int>(count_0_10023);
-        for (var i_0_10023 = 0; i_0_10023 < count_0_10023; i_0_10023++)
+        var count_0_86339 = reader.ReadInt32();
+        var list_0_86339 = new List<int>(count_0_86339);
+        for (var i_0_86339 = 0; i_0_86339 < count_0_86339; i_0_86339++)
         {
-            list_0_10023.Add(reader.ReadInt32());
+            list_0_86339.Add(reader.ReadInt32());
         }
-        obj.Order = list_0_10023;
+        obj.Order = list_0_86339;
         return obj;
     }
 }
@@ -16077,13 +16077,13 @@ public sealed class UpdatePinnedMessages : IUpdate
         obj.Pinned = (flags & (1 << 0)) != 0;
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         obj.Pts = reader.ReadInt32();
         obj.PtsCount = reader.ReadInt32();
         return obj;
@@ -16123,13 +16123,13 @@ public sealed class UpdatePinnedChannelMessages : IUpdate
         obj.Pinned = (flags & (1 << 0)) != 0;
         obj.ChannelId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         obj.Pts = reader.ReadInt32();
         obj.PtsCount = reader.ReadInt32();
         return obj;
@@ -16180,13 +16180,13 @@ public sealed class UpdateGroupCallParticipants : IUpdate
         var obj = new UpdateGroupCallParticipants();
         obj.Call = (IInputGroupCall)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_33451 = reader.ReadInt32();
-        var list_0_33451 = new List<IGroupCallParticipant>(count_0_33451);
-        for (var i_0_33451 = 0; i_0_33451 < count_0_33451; i_0_33451++)
+        var count_0_844 = reader.ReadInt32();
+        var list_0_844 = new List<IGroupCallParticipant>(count_0_844);
+        for (var i_0_844 = 0; i_0_844 < count_0_844; i_0_844++)
         {
-            list_0_33451.Add((IGroupCallParticipant)TLRegistry.Read(reader));
+            list_0_844.Add((IGroupCallParticipant)TLRegistry.Read(reader));
         }
-        obj.Participants = list_0_33451;
+        obj.Participants = list_0_844;
         obj.Version = reader.ReadInt32();
         return obj;
     }
@@ -16469,13 +16469,13 @@ public sealed class UpdateBotCommands : IUpdate
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         obj.BotId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_44103 = reader.ReadInt32();
-        var list_0_44103 = new List<IBotCommand>(count_0_44103);
-        for (var i_0_44103 = 0; i_0_44103 < count_0_44103; i_0_44103++)
+        var count_0_71906 = reader.ReadInt32();
+        var list_0_71906 = new List<IBotCommand>(count_0_71906);
+        for (var i_0_71906 = 0; i_0_71906 < count_0_71906; i_0_71906++)
         {
-            list_0_44103.Add((IBotCommand)TLRegistry.Read(reader));
+            list_0_71906.Add((IBotCommand)TLRegistry.Read(reader));
         }
-        obj.Commands = list_0_44103;
+        obj.Commands = list_0_71906;
         return obj;
     }
 }
@@ -16506,13 +16506,13 @@ public sealed class UpdatePendingJoinRequests : IUpdate
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         obj.RequestsPending = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_57340 = reader.ReadInt32();
-        var list_0_57340 = new List<long>(count_0_57340);
-        for (var i_0_57340 = 0; i_0_57340 < count_0_57340; i_0_57340++)
+        var count_0_26148 = reader.ReadInt32();
+        var list_0_26148 = new List<long>(count_0_26148);
+        for (var i_0_26148 = 0; i_0_26148 < count_0_26148; i_0_26148++)
         {
-            list_0_57340.Add(reader.ReadInt64());
+            list_0_26148.Add(reader.ReadInt64());
         }
-        obj.RecentRequesters = list_0_57340;
+        obj.RecentRequesters = list_0_26148;
         return obj;
     }
 }
@@ -16843,13 +16843,13 @@ public sealed class UpdateMessageExtendedMedia : IUpdate
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         obj.MsgId = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_66813 = reader.ReadInt32();
-        var list_0_66813 = new List<IMessageExtendedMedia>(count_0_66813);
-        for (var i_0_66813 = 0; i_0_66813 < count_0_66813; i_0_66813++)
+        var count_0_43538 = reader.ReadInt32();
+        var list_0_43538 = new List<IMessageExtendedMedia>(count_0_43538);
+        for (var i_0_43538 = 0; i_0_43538 < count_0_43538; i_0_43538++)
         {
-            list_0_66813.Add((IMessageExtendedMedia)TLRegistry.Read(reader));
+            list_0_43538.Add((IMessageExtendedMedia)TLRegistry.Read(reader));
         }
-        obj.ExtendedMedia = list_0_66813;
+        obj.ExtendedMedia = list_0_43538;
         return obj;
     }
 }
@@ -17122,21 +17122,21 @@ public sealed class UpdateBotMessageReaction : IUpdate
         obj.Date = reader.ReadInt32();
         obj.Actor = (IPeer)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_35619 = reader.ReadInt32();
-        var list_0_35619 = new List<IReaction>(count_0_35619);
-        for (var i_0_35619 = 0; i_0_35619 < count_0_35619; i_0_35619++)
+        var count_0_35855 = reader.ReadInt32();
+        var list_0_35855 = new List<IReaction>(count_0_35855);
+        for (var i_0_35855 = 0; i_0_35855 < count_0_35855; i_0_35855++)
         {
-            list_0_35619.Add((IReaction)TLRegistry.Read(reader));
+            list_0_35855.Add((IReaction)TLRegistry.Read(reader));
         }
-        obj.OldReactions = list_0_35619;
+        obj.OldReactions = list_0_35855;
         _ = reader.ReadUInt32();
-        var count_0_60604 = reader.ReadInt32();
-        var list_0_60604 = new List<IReaction>(count_0_60604);
-        for (var i_0_60604 = 0; i_0_60604 < count_0_60604; i_0_60604++)
+        var count_0_3212 = reader.ReadInt32();
+        var list_0_3212 = new List<IReaction>(count_0_3212);
+        for (var i_0_3212 = 0; i_0_3212 < count_0_3212; i_0_3212++)
         {
-            list_0_60604.Add((IReaction)TLRegistry.Read(reader));
+            list_0_3212.Add((IReaction)TLRegistry.Read(reader));
         }
-        obj.NewReactions = list_0_60604;
+        obj.NewReactions = list_0_3212;
         obj.Qts = reader.ReadInt32();
         return obj;
     }
@@ -17173,13 +17173,13 @@ public sealed class UpdateBotMessageReactions : IUpdate
         obj.MsgId = reader.ReadInt32();
         obj.Date = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_69446 = reader.ReadInt32();
-        var list_0_69446 = new List<IReactionCount>(count_0_69446);
-        for (var i_0_69446 = 0; i_0_69446 < count_0_69446; i_0_69446++)
+        var count_0_71404 = reader.ReadInt32();
+        var list_0_71404 = new List<IReactionCount>(count_0_71404);
+        for (var i_0_71404 = 0; i_0_71404 < count_0_71404; i_0_71404++)
         {
-            list_0_69446.Add((IReactionCount)TLRegistry.Read(reader));
+            list_0_71404.Add((IReactionCount)TLRegistry.Read(reader));
         }
-        obj.Reactions = list_0_69446;
+        obj.Reactions = list_0_71404;
         obj.Qts = reader.ReadInt32();
         return obj;
     }
@@ -17239,13 +17239,13 @@ public sealed class UpdatePinnedSavedDialogs : IUpdate
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_10023 = reader.ReadInt32();
-            var list_0_10023 = new List<IDialogPeer>(count_0_10023);
-            for (var i_0_10023 = 0; i_0_10023 < count_0_10023; i_0_10023++)
+            var count_0_86339 = reader.ReadInt32();
+            var list_0_86339 = new List<IDialogPeer>(count_0_86339);
+            for (var i_0_86339 = 0; i_0_86339 < count_0_86339; i_0_86339++)
             {
-                list_0_10023.Add((IDialogPeer)TLRegistry.Read(reader));
+                list_0_86339.Add((IDialogPeer)TLRegistry.Read(reader));
             }
-            obj.Order = list_0_10023;
+            obj.Order = list_0_86339;
         }
         return obj;
     }
@@ -17306,13 +17306,13 @@ public sealed class UpdateQuickReplies : IUpdate
     {
         var obj = new UpdateQuickReplies();
         _ = reader.ReadUInt32();
-        var count_0_12003 = reader.ReadInt32();
-        var list_0_12003 = new List<IQuickReply>(count_0_12003);
-        for (var i_0_12003 = 0; i_0_12003 < count_0_12003; i_0_12003++)
+        var count_0_57530 = reader.ReadInt32();
+        var list_0_57530 = new List<IQuickReply>(count_0_57530);
+        for (var i_0_57530 = 0; i_0_57530 < count_0_57530; i_0_57530++)
         {
-            list_0_12003.Add((IQuickReply)TLRegistry.Read(reader));
+            list_0_57530.Add((IQuickReply)TLRegistry.Read(reader));
         }
-        obj.QuickReplies = list_0_12003;
+        obj.QuickReplies = list_0_57530;
         return obj;
     }
 }
@@ -17397,13 +17397,13 @@ public sealed class UpdateDeleteQuickReplyMessages : IUpdate
         var obj = new UpdateDeleteQuickReplyMessages();
         obj.ShortcutId = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         return obj;
     }
 }
@@ -17534,13 +17534,13 @@ public sealed class UpdateBotDeleteBusinessMessage : IUpdate
         obj.ConnectionId = reader.ReadString();
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         obj.Qts = reader.ReadInt32();
         return obj;
     }
@@ -17757,13 +17757,13 @@ public sealed class UpdateGroupCallChainBlocks : IUpdate
         obj.Call = (IInputGroupCall)TLRegistry.Read(reader);
         obj.SubChainId = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<byte[]>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<byte[]>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add(reader.ReadBytes());
+            list_0_77298.Add(reader.ReadBytes());
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         obj.NextOffset = reader.ReadInt32();
         return obj;
     }
@@ -17954,13 +17954,13 @@ public sealed class UpdatePinnedForumTopics : IUpdate
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_10023 = reader.ReadInt32();
-            var list_0_10023 = new List<int>(count_0_10023);
-            for (var i_0_10023 = 0; i_0_10023 < count_0_10023; i_0_10023++)
+            var count_0_86339 = reader.ReadInt32();
+            var list_0_86339 = new List<int>(count_0_86339);
+            for (var i_0_86339 = 0; i_0_86339 < count_0_86339; i_0_86339++)
             {
-                list_0_10023.Add(reader.ReadInt32());
+                list_0_86339.Add(reader.ReadInt32());
             }
-            obj.Order = list_0_10023;
+            obj.Order = list_0_86339;
         }
         return obj;
     }
@@ -17989,13 +17989,13 @@ public sealed class UpdateDeleteGroupCallMessages : IUpdate
         var obj = new UpdateDeleteGroupCallMessages();
         obj.Call = (IInputGroupCall)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         return obj;
     }
 }
@@ -18169,13 +18169,13 @@ public sealed class UpdateBotGuestChatQuery : IUpdate
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_49604 = reader.ReadInt32();
-            var list_0_49604 = new List<IMessage>(count_0_49604);
-            for (var i_0_49604 = 0; i_0_49604 < count_0_49604; i_0_49604++)
+            var count_0_80170 = reader.ReadInt32();
+            var list_0_80170 = new List<IMessage>(count_0_80170);
+            for (var i_0_80170 = 0; i_0_80170 < count_0_80170; i_0_80170++)
             {
-                list_0_49604.Add((IMessage)TLRegistry.Read(reader));
+                list_0_80170.Add((IMessage)TLRegistry.Read(reader));
             }
-            obj.ReferenceMessages = list_0_49604;
+            obj.ReferenceMessages = list_0_80170;
         }
         obj.Qts = reader.ReadInt32();
         return obj;
@@ -18380,13 +18380,13 @@ public sealed class UpdateDeleteEphemeralMessages : IUpdate
         var obj = new UpdateDeleteEphemeralMessages();
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_59907 = reader.ReadInt32();
-        var list_0_59907 = new List<int>(count_0_59907);
-        for (var i_0_59907 = 0; i_0_59907 < count_0_59907; i_0_59907++)
+        var count_0_807 = reader.ReadInt32();
+        var list_0_807 = new List<int>(count_0_807);
+        for (var i_0_807 = 0; i_0_807 < count_0_807; i_0_807++)
         {
-            list_0_59907.Add(reader.ReadInt32());
+            list_0_807.Add(reader.ReadInt32());
         }
-        obj.Ids = list_0_59907;
+        obj.Ids = list_0_807;
         return obj;
     }
 }
@@ -18628,13 +18628,13 @@ public sealed class UpdateWalletTonConnectPendingDisconnect : IUpdate
     {
         var obj = new UpdateWalletTonConnectPendingDisconnect();
         _ = reader.ReadUInt32();
-        var count_0_86061 = reader.ReadInt32();
-        var list_0_86061 = new List<long>(count_0_86061);
-        for (var i_0_86061 = 0; i_0_86061 < count_0_86061; i_0_86061++)
+        var count_0_297 = reader.ReadInt32();
+        var list_0_297 = new List<long>(count_0_297);
+        for (var i_0_297 = 0; i_0_297 < count_0_297; i_0_297++)
         {
-            list_0_86061.Add(reader.ReadInt64());
+            list_0_297.Add(reader.ReadInt64());
         }
-        obj.SessionIds = list_0_86061;
+        obj.SessionIds = list_0_297;
         return obj;
     }
 }
@@ -19257,54 +19257,54 @@ public sealed class UpdatesDifference : IUpdatesDifference
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_34501 = reader.ReadInt32();
-            var list_0_34501 = new List<IForumTopic>(count_0_34501);
-            for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+            var count_0_8835 = reader.ReadInt32();
+            var list_0_8835 = new List<IForumTopic>(count_0_8835);
+            for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
             {
-                list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+                list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
             }
-            obj.Topics = list_0_34501;
+            obj.Topics = list_0_8835;
         }
         _ = reader.ReadUInt32();
-        var count_0_53357 = reader.ReadInt32();
-        var list_0_53357 = new List<IMessage>(count_0_53357);
-        for (var i_0_53357 = 0; i_0_53357 < count_0_53357; i_0_53357++)
+        var count_0_51702 = reader.ReadInt32();
+        var list_0_51702 = new List<IMessage>(count_0_51702);
+        for (var i_0_51702 = 0; i_0_51702 < count_0_51702; i_0_51702++)
         {
-            list_0_53357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_51702.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.NewMessages = list_0_53357;
+        obj.NewMessages = list_0_51702;
         _ = reader.ReadUInt32();
-        var count_0_11454 = reader.ReadInt32();
-        var list_0_11454 = new List<IEncryptedMessage>(count_0_11454);
-        for (var i_0_11454 = 0; i_0_11454 < count_0_11454; i_0_11454++)
+        var count_0_71301 = reader.ReadInt32();
+        var list_0_71301 = new List<IEncryptedMessage>(count_0_71301);
+        for (var i_0_71301 = 0; i_0_71301 < count_0_71301; i_0_71301++)
         {
-            list_0_11454.Add((IEncryptedMessage)TLRegistry.Read(reader));
+            list_0_71301.Add((IEncryptedMessage)TLRegistry.Read(reader));
         }
-        obj.NewEncryptedMessages = list_0_11454;
+        obj.NewEncryptedMessages = list_0_71301;
         _ = reader.ReadUInt32();
-        var count_0_16306 = reader.ReadInt32();
-        var list_0_16306 = new List<IUpdate>(count_0_16306);
-        for (var i_0_16306 = 0; i_0_16306 < count_0_16306; i_0_16306++)
+        var count_0_78279 = reader.ReadInt32();
+        var list_0_78279 = new List<IUpdate>(count_0_78279);
+        for (var i_0_78279 = 0; i_0_78279 < count_0_78279; i_0_78279++)
         {
-            list_0_16306.Add((IUpdate)TLRegistry.Read(reader));
+            list_0_78279.Add((IUpdate)TLRegistry.Read(reader));
         }
-        obj.OtherUpdates = list_0_16306;
+        obj.OtherUpdates = list_0_78279;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         obj.State = (IUpdatesState)TLRegistry.Read(reader);
         return obj;
     }
@@ -19376,54 +19376,54 @@ public sealed class UpdatesDifferenceSlice : IUpdatesDifference
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_34501 = reader.ReadInt32();
-            var list_0_34501 = new List<IForumTopic>(count_0_34501);
-            for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+            var count_0_8835 = reader.ReadInt32();
+            var list_0_8835 = new List<IForumTopic>(count_0_8835);
+            for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
             {
-                list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+                list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
             }
-            obj.Topics = list_0_34501;
+            obj.Topics = list_0_8835;
         }
         _ = reader.ReadUInt32();
-        var count_0_53357 = reader.ReadInt32();
-        var list_0_53357 = new List<IMessage>(count_0_53357);
-        for (var i_0_53357 = 0; i_0_53357 < count_0_53357; i_0_53357++)
+        var count_0_51702 = reader.ReadInt32();
+        var list_0_51702 = new List<IMessage>(count_0_51702);
+        for (var i_0_51702 = 0; i_0_51702 < count_0_51702; i_0_51702++)
         {
-            list_0_53357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_51702.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.NewMessages = list_0_53357;
+        obj.NewMessages = list_0_51702;
         _ = reader.ReadUInt32();
-        var count_0_11454 = reader.ReadInt32();
-        var list_0_11454 = new List<IEncryptedMessage>(count_0_11454);
-        for (var i_0_11454 = 0; i_0_11454 < count_0_11454; i_0_11454++)
+        var count_0_71301 = reader.ReadInt32();
+        var list_0_71301 = new List<IEncryptedMessage>(count_0_71301);
+        for (var i_0_71301 = 0; i_0_71301 < count_0_71301; i_0_71301++)
         {
-            list_0_11454.Add((IEncryptedMessage)TLRegistry.Read(reader));
+            list_0_71301.Add((IEncryptedMessage)TLRegistry.Read(reader));
         }
-        obj.NewEncryptedMessages = list_0_11454;
+        obj.NewEncryptedMessages = list_0_71301;
         _ = reader.ReadUInt32();
-        var count_0_16306 = reader.ReadInt32();
-        var list_0_16306 = new List<IUpdate>(count_0_16306);
-        for (var i_0_16306 = 0; i_0_16306 < count_0_16306; i_0_16306++)
+        var count_0_78279 = reader.ReadInt32();
+        var list_0_78279 = new List<IUpdate>(count_0_78279);
+        for (var i_0_78279 = 0; i_0_78279 < count_0_78279; i_0_78279++)
         {
-            list_0_16306.Add((IUpdate)TLRegistry.Read(reader));
+            list_0_78279.Add((IUpdate)TLRegistry.Read(reader));
         }
-        obj.OtherUpdates = list_0_16306;
+        obj.OtherUpdates = list_0_78279;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         obj.IntermediateState = (IUpdatesState)TLRegistry.Read(reader);
         return obj;
     }
@@ -19559,13 +19559,13 @@ public sealed class UpdateShortMessage : IUpdates
         if ((flags & (1 << 7)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 25)) != 0)
         {
@@ -19673,13 +19673,13 @@ public sealed class UpdateShortChatMessage : IUpdates
         if ((flags & (1 << 7)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 25)) != 0)
         {
@@ -19751,29 +19751,29 @@ public sealed class UpdatesCombined : IUpdates
     {
         var obj = new UpdatesCombined();
         _ = reader.ReadUInt32();
-        var count_0_3748 = reader.ReadInt32();
-        var list_0_3748 = new List<IUpdate>(count_0_3748);
-        for (var i_0_3748 = 0; i_0_3748 < count_0_3748; i_0_3748++)
+        var count_0_74374 = reader.ReadInt32();
+        var list_0_74374 = new List<IUpdate>(count_0_74374);
+        for (var i_0_74374 = 0; i_0_74374 < count_0_74374; i_0_74374++)
         {
-            list_0_3748.Add((IUpdate)TLRegistry.Read(reader));
+            list_0_74374.Add((IUpdate)TLRegistry.Read(reader));
         }
-        obj.Updates = list_0_3748;
+        obj.Updates = list_0_74374;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         obj.Date = reader.ReadInt32();
         obj.SeqStart = reader.ReadInt32();
         obj.Seq = reader.ReadInt32();
@@ -19819,29 +19819,29 @@ public sealed class Updates : IUpdates
     {
         var obj = new Updates();
         _ = reader.ReadUInt32();
-        var count_0_21590 = reader.ReadInt32();
-        var list_0_21590 = new List<IUpdate>(count_0_21590);
-        for (var i_0_21590 = 0; i_0_21590 < count_0_21590; i_0_21590++)
+        var count_0_14069 = reader.ReadInt32();
+        var list_0_14069 = new List<IUpdate>(count_0_14069);
+        for (var i_0_14069 = 0; i_0_14069 < count_0_14069; i_0_14069++)
         {
-            list_0_21590.Add((IUpdate)TLRegistry.Read(reader));
+            list_0_14069.Add((IUpdate)TLRegistry.Read(reader));
         }
-        obj.UpdatesValue = list_0_21590;
+        obj.UpdatesValue = list_0_14069;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         obj.Date = reader.ReadInt32();
         obj.Seq = reader.ReadInt32();
         return obj;
@@ -19908,13 +19908,13 @@ public sealed class UpdateShortSentMessage : IUpdates
         if ((flags & (1 << 7)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 25)) != 0)
         {
@@ -19951,21 +19951,21 @@ public sealed class PhotosPhotos : IPhotosPhotos
     {
         var obj = new PhotosPhotos();
         _ = reader.ReadUInt32();
-        var count_0_3811 = reader.ReadInt32();
-        var list_0_3811 = new List<IPhoto>(count_0_3811);
-        for (var i_0_3811 = 0; i_0_3811 < count_0_3811; i_0_3811++)
+        var count_0_75993 = reader.ReadInt32();
+        var list_0_75993 = new List<IPhoto>(count_0_75993);
+        for (var i_0_75993 = 0; i_0_75993 < count_0_75993; i_0_75993++)
         {
-            list_0_3811.Add((IPhoto)TLRegistry.Read(reader));
+            list_0_75993.Add((IPhoto)TLRegistry.Read(reader));
         }
-        obj.Photos = list_0_3811;
+        obj.Photos = list_0_75993;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -20000,21 +20000,21 @@ public sealed class PhotosPhotosSlice : IPhotosPhotos
         var obj = new PhotosPhotosSlice();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_3811 = reader.ReadInt32();
-        var list_0_3811 = new List<IPhoto>(count_0_3811);
-        for (var i_0_3811 = 0; i_0_3811 < count_0_3811; i_0_3811++)
+        var count_0_75993 = reader.ReadInt32();
+        var list_0_75993 = new List<IPhoto>(count_0_75993);
+        for (var i_0_75993 = 0; i_0_75993 < count_0_75993; i_0_75993++)
         {
-            list_0_3811.Add((IPhoto)TLRegistry.Read(reader));
+            list_0_75993.Add((IPhoto)TLRegistry.Read(reader));
         }
-        obj.Photos = list_0_3811;
+        obj.Photos = list_0_75993;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -20042,13 +20042,13 @@ public sealed class PhotosPhoto : IPhotosPhoto
         var obj = new PhotosPhoto();
         obj.Photo = (IPhoto)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -20110,13 +20110,13 @@ public sealed class UploadFileCdnRedirect : IUploadFile
         obj.EncryptionKey = reader.ReadBytes();
         obj.EncryptionIv = reader.ReadBytes();
         _ = reader.ReadUInt32();
-        var count_0_75115 = reader.ReadInt32();
-        var list_0_75115 = new List<IFileHash>(count_0_75115);
-        for (var i_0_75115 = 0; i_0_75115 < count_0_75115; i_0_75115++)
+        var count_0_43353 = reader.ReadInt32();
+        var list_0_43353 = new List<IFileHash>(count_0_43353);
+        for (var i_0_43353 = 0; i_0_43353 < count_0_43353; i_0_43353++)
         {
-            list_0_75115.Add((IFileHash)TLRegistry.Read(reader));
+            list_0_43353.Add((IFileHash)TLRegistry.Read(reader));
         }
-        obj.FileHashes = list_0_75115;
+        obj.FileHashes = list_0_43353;
         return obj;
     }
 }
@@ -20348,13 +20348,13 @@ public sealed class Config : IConfig
         obj.TestMode = reader.ReadBool();
         obj.ThisDc = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_88548 = reader.ReadInt32();
-        var list_0_88548 = new List<IDcOption>(count_0_88548);
-        for (var i_0_88548 = 0; i_0_88548 < count_0_88548; i_0_88548++)
+        var count_0_34560 = reader.ReadInt32();
+        var list_0_34560 = new List<IDcOption>(count_0_34560);
+        for (var i_0_34560 = 0; i_0_34560 < count_0_34560; i_0_34560++)
         {
-            list_0_88548.Add((IDcOption)TLRegistry.Read(reader));
+            list_0_34560.Add((IDcOption)TLRegistry.Read(reader));
         }
-        obj.DcOptions = list_0_88548;
+        obj.DcOptions = list_0_34560;
         obj.DcTxtDomainName = reader.ReadString();
         obj.ChatSizeMax = reader.ReadInt32();
         obj.MegagroupSizeMax = reader.ReadInt32();
@@ -20507,13 +20507,13 @@ public sealed class HelpAppUpdate : IHelpAppUpdate
         obj.Version = reader.ReadString();
         obj.Text = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_61607 = reader.ReadInt32();
-        var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-        for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+        var count_0_19911 = reader.ReadInt32();
+        var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+        for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
         {
-            list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+            list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
         }
-        obj.Entities = list_0_61607;
+        obj.Entities = list_0_19911;
         if ((flags & (1 << 1)) != 0)
         {
             obj.Document = (IDocument)TLRegistry.Read(reader);
@@ -21158,34 +21158,34 @@ public sealed class Document : IDocument
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_81988 = reader.ReadInt32();
-            var list_0_81988 = new List<IPhotoSize>(count_0_81988);
-            for (var i_0_81988 = 0; i_0_81988 < count_0_81988; i_0_81988++)
+            var count_0_22684 = reader.ReadInt32();
+            var list_0_22684 = new List<IPhotoSize>(count_0_22684);
+            for (var i_0_22684 = 0; i_0_22684 < count_0_22684; i_0_22684++)
             {
-                list_0_81988.Add((IPhotoSize)TLRegistry.Read(reader));
+                list_0_22684.Add((IPhotoSize)TLRegistry.Read(reader));
             }
-            obj.Thumbs = list_0_81988;
+            obj.Thumbs = list_0_22684;
         }
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_80162 = reader.ReadInt32();
-            var list_0_80162 = new List<IVideoSize>(count_0_80162);
-            for (var i_0_80162 = 0; i_0_80162 < count_0_80162; i_0_80162++)
+            var count_0_82704 = reader.ReadInt32();
+            var list_0_82704 = new List<IVideoSize>(count_0_82704);
+            for (var i_0_82704 = 0; i_0_82704 < count_0_82704; i_0_82704++)
             {
-                list_0_80162.Add((IVideoSize)TLRegistry.Read(reader));
+                list_0_82704.Add((IVideoSize)TLRegistry.Read(reader));
             }
-            obj.VideoThumbs = list_0_80162;
+            obj.VideoThumbs = list_0_82704;
         }
         obj.DcId = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_65770 = reader.ReadInt32();
-        var list_0_65770 = new List<IDocumentAttribute>(count_0_65770);
-        for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+        var count_0_50536 = reader.ReadInt32();
+        var list_0_50536 = new List<IDocumentAttribute>(count_0_50536);
+        for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
         {
-            list_0_65770.Add((IDocumentAttribute)TLRegistry.Read(reader));
+            list_0_50536.Add((IDocumentAttribute)TLRegistry.Read(reader));
         }
-        obj.Attributes = list_0_65770;
+        obj.Attributes = list_0_50536;
         return obj;
     }
 }
@@ -21791,37 +21791,37 @@ public sealed class ContactsFound : IContactsFound
     {
         var obj = new ContactsFound();
         _ = reader.ReadUInt32();
-        var count_0_47080 = reader.ReadInt32();
-        var list_0_47080 = new List<IPeer>(count_0_47080);
-        for (var i_0_47080 = 0; i_0_47080 < count_0_47080; i_0_47080++)
+        var count_0_57374 = reader.ReadInt32();
+        var list_0_57374 = new List<IPeer>(count_0_57374);
+        for (var i_0_57374 = 0; i_0_57374 < count_0_57374; i_0_57374++)
         {
-            list_0_47080.Add((IPeer)TLRegistry.Read(reader));
+            list_0_57374.Add((IPeer)TLRegistry.Read(reader));
         }
-        obj.MyResults = list_0_47080;
+        obj.MyResults = list_0_57374;
         _ = reader.ReadUInt32();
-        var count_0_96659 = reader.ReadInt32();
-        var list_0_96659 = new List<IPeer>(count_0_96659);
-        for (var i_0_96659 = 0; i_0_96659 < count_0_96659; i_0_96659++)
+        var count_0_23357 = reader.ReadInt32();
+        var list_0_23357 = new List<IPeer>(count_0_23357);
+        for (var i_0_23357 = 0; i_0_23357 < count_0_23357; i_0_23357++)
         {
-            list_0_96659.Add((IPeer)TLRegistry.Read(reader));
+            list_0_23357.Add((IPeer)TLRegistry.Read(reader));
         }
-        obj.Results = list_0_96659;
+        obj.Results = list_0_23357;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -22326,13 +22326,13 @@ public sealed class InputPrivacyValueAllowUsers : IInputPrivacyRule
     {
         var obj = new InputPrivacyValueAllowUsers();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IInputUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IInputUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IInputUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IInputUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -22389,13 +22389,13 @@ public sealed class InputPrivacyValueDisallowUsers : IInputPrivacyRule
     {
         var obj = new InputPrivacyValueDisallowUsers();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IInputUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IInputUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IInputUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IInputUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -22420,13 +22420,13 @@ public sealed class InputPrivacyValueAllowChatParticipants : IInputPrivacyRule
     {
         var obj = new InputPrivacyValueAllowChatParticipants();
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<long>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<long>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add(reader.ReadInt64());
+            list_0_43394.Add(reader.ReadInt64());
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         return obj;
     }
 }
@@ -22451,13 +22451,13 @@ public sealed class InputPrivacyValueDisallowChatParticipants : IInputPrivacyRul
     {
         var obj = new InputPrivacyValueDisallowChatParticipants();
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<long>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<long>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add(reader.ReadInt64());
+            list_0_43394.Add(reader.ReadInt64());
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         return obj;
     }
 }
@@ -22578,13 +22578,13 @@ public sealed class PrivacyValueAllowUsers : IPrivacyRule
     {
         var obj = new PrivacyValueAllowUsers();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<long>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<long>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add(reader.ReadInt64());
+            list_0_39089.Add(reader.ReadInt64());
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -22641,13 +22641,13 @@ public sealed class PrivacyValueDisallowUsers : IPrivacyRule
     {
         var obj = new PrivacyValueDisallowUsers();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<long>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<long>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add(reader.ReadInt64());
+            list_0_39089.Add(reader.ReadInt64());
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -22672,13 +22672,13 @@ public sealed class PrivacyValueAllowChatParticipants : IPrivacyRule
     {
         var obj = new PrivacyValueAllowChatParticipants();
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<long>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<long>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add(reader.ReadInt64());
+            list_0_43394.Add(reader.ReadInt64());
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         return obj;
     }
 }
@@ -22703,13 +22703,13 @@ public sealed class PrivacyValueDisallowChatParticipants : IPrivacyRule
     {
         var obj = new PrivacyValueDisallowChatParticipants();
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<long>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<long>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add(reader.ReadInt64());
+            list_0_43394.Add(reader.ReadInt64());
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         return obj;
     }
 }
@@ -22812,29 +22812,29 @@ public sealed class AccountPrivacyRules : IAccountPrivacyRules
     {
         var obj = new AccountPrivacyRules();
         _ = reader.ReadUInt32();
-        var count_0_50461 = reader.ReadInt32();
-        var list_0_50461 = new List<IPrivacyRule>(count_0_50461);
-        for (var i_0_50461 = 0; i_0_50461 < count_0_50461; i_0_50461++)
+        var count_0_32631 = reader.ReadInt32();
+        var list_0_32631 = new List<IPrivacyRule>(count_0_32631);
+        for (var i_0_32631 = 0; i_0_32631 < count_0_32631; i_0_32631++)
         {
-            list_0_50461.Add((IPrivacyRule)TLRegistry.Read(reader));
+            list_0_32631.Add((IPrivacyRule)TLRegistry.Read(reader));
         }
-        obj.Rules = list_0_50461;
+        obj.Rules = list_0_32631;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -23161,13 +23161,13 @@ public sealed class MessagesStickers : IMessagesStickers
         var obj = new MessagesStickers();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_90835 = reader.ReadInt32();
-        var list_0_90835 = new List<IDocument>(count_0_90835);
-        for (var i_0_90835 = 0; i_0_90835 < count_0_90835; i_0_90835++)
+        var count_0_5288 = reader.ReadInt32();
+        var list_0_5288 = new List<IDocument>(count_0_5288);
+        for (var i_0_5288 = 0; i_0_5288 < count_0_5288; i_0_5288++)
         {
-            list_0_90835.Add((IDocument)TLRegistry.Read(reader));
+            list_0_5288.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Stickers = list_0_90835;
+        obj.Stickers = list_0_5288;
         return obj;
     }
 }
@@ -23195,13 +23195,13 @@ public sealed class StickerPack : IStickerPack
         var obj = new StickerPack();
         obj.Emoticon = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_66958 = reader.ReadInt32();
-        var list_0_66958 = new List<long>(count_0_66958);
-        for (var i_0_66958 = 0; i_0_66958 < count_0_66958; i_0_66958++)
+        var count_0_3927 = reader.ReadInt32();
+        var list_0_3927 = new List<long>(count_0_3927);
+        for (var i_0_3927 = 0; i_0_3927 < count_0_3927; i_0_3927++)
         {
-            list_0_66958.Add(reader.ReadInt64());
+            list_0_3927.Add(reader.ReadInt64());
         }
-        obj.Documents = list_0_66958;
+        obj.Documents = list_0_3927;
         return obj;
     }
 }
@@ -23245,13 +23245,13 @@ public sealed class MessagesAllStickers : IMessagesAllStickers
         var obj = new MessagesAllStickers();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_30095 = reader.ReadInt32();
-        var list_0_30095 = new List<IStickerSet>(count_0_30095);
-        for (var i_0_30095 = 0; i_0_30095 < count_0_30095; i_0_30095++)
+        var count_0_78323 = reader.ReadInt32();
+        var list_0_78323 = new List<IStickerSet>(count_0_78323);
+        for (var i_0_78323 = 0; i_0_78323 < count_0_78323; i_0_78323++)
         {
-            list_0_30095.Add((IStickerSet)TLRegistry.Read(reader));
+            list_0_78323.Add((IStickerSet)TLRegistry.Read(reader));
         }
-        obj.Sets = list_0_30095;
+        obj.Sets = list_0_78323;
         return obj;
     }
 }
@@ -23522,13 +23522,13 @@ public sealed class WebPage : IWebPage
         if ((flags & (1 << 12)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_65770 = reader.ReadInt32();
-            var list_0_65770 = new List<IWebPageAttribute>(count_0_65770);
-            for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+            var count_0_50536 = reader.ReadInt32();
+            var list_0_50536 = new List<IWebPageAttribute>(count_0_50536);
+            for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
             {
-                list_0_65770.Add((IWebPageAttribute)TLRegistry.Read(reader));
+                list_0_50536.Add((IWebPageAttribute)TLRegistry.Read(reader));
             }
-            obj.Attributes = list_0_65770;
+            obj.Attributes = list_0_50536;
         }
         return obj;
     }
@@ -23662,13 +23662,13 @@ public sealed class AccountAuthorizations : IAccountAuthorizations
         var obj = new AccountAuthorizations();
         obj.AuthorizationTtlDays = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_92413 = reader.ReadInt32();
-        var list_0_92413 = new List<IAuthorization>(count_0_92413);
-        for (var i_0_92413 = 0; i_0_92413 < count_0_92413; i_0_92413++)
+        var count_0_67542 = reader.ReadInt32();
+        var list_0_67542 = new List<IAuthorization>(count_0_67542);
+        for (var i_0_67542 = 0; i_0_67542 < count_0_67542; i_0_67542++)
         {
-            list_0_92413.Add((IAuthorization)TLRegistry.Read(reader));
+            list_0_67542.Add((IAuthorization)TLRegistry.Read(reader));
         }
-        obj.Authorizations = list_0_92413;
+        obj.Authorizations = list_0_67542;
         return obj;
     }
 }
@@ -24176,13 +24176,13 @@ public sealed class ChatInvite : IChatInvite
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_33451 = reader.ReadInt32();
-            var list_0_33451 = new List<IUser>(count_0_33451);
-            for (var i_0_33451 = 0; i_0_33451 < count_0_33451; i_0_33451++)
+            var count_0_844 = reader.ReadInt32();
+            var list_0_844 = new List<IUser>(count_0_844);
+            for (var i_0_844 = 0; i_0_844 < count_0_844; i_0_844++)
             {
-                list_0_33451.Add((IUser)TLRegistry.Read(reader));
+                list_0_844.Add((IUser)TLRegistry.Read(reader));
             }
-            obj.Participants = list_0_33451;
+            obj.Participants = list_0_844;
         }
         obj.Color = reader.ReadInt32();
         if ((flags & (1 << 10)) != 0)
@@ -24521,13 +24521,13 @@ public sealed class StickerSet : IStickerSet
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_81988 = reader.ReadInt32();
-            var list_0_81988 = new List<IPhotoSize>(count_0_81988);
-            for (var i_0_81988 = 0; i_0_81988 < count_0_81988; i_0_81988++)
+            var count_0_22684 = reader.ReadInt32();
+            var list_0_22684 = new List<IPhotoSize>(count_0_22684);
+            for (var i_0_22684 = 0; i_0_22684 < count_0_22684; i_0_22684++)
             {
-                list_0_81988.Add((IPhotoSize)TLRegistry.Read(reader));
+                list_0_22684.Add((IPhotoSize)TLRegistry.Read(reader));
             }
-            obj.Thumbs = list_0_81988;
+            obj.Thumbs = list_0_22684;
         }
         if ((flags & (1 << 4)) != 0)
         {
@@ -24584,29 +24584,29 @@ public sealed class MessagesStickerSet : IMessagesStickerSet
         var obj = new MessagesStickerSet();
         obj.Set = (IStickerSet)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_18392 = reader.ReadInt32();
-        var list_0_18392 = new List<IStickerPack>(count_0_18392);
-        for (var i_0_18392 = 0; i_0_18392 < count_0_18392; i_0_18392++)
+        var count_0_6330 = reader.ReadInt32();
+        var list_0_6330 = new List<IStickerPack>(count_0_6330);
+        for (var i_0_6330 = 0; i_0_6330 < count_0_6330; i_0_6330++)
         {
-            list_0_18392.Add((IStickerPack)TLRegistry.Read(reader));
+            list_0_6330.Add((IStickerPack)TLRegistry.Read(reader));
         }
-        obj.Packs = list_0_18392;
+        obj.Packs = list_0_6330;
         _ = reader.ReadUInt32();
-        var count_0_19649 = reader.ReadInt32();
-        var list_0_19649 = new List<IStickerKeyword>(count_0_19649);
-        for (var i_0_19649 = 0; i_0_19649 < count_0_19649; i_0_19649++)
+        var count_0_10292 = reader.ReadInt32();
+        var list_0_10292 = new List<IStickerKeyword>(count_0_10292);
+        for (var i_0_10292 = 0; i_0_10292 < count_0_10292; i_0_10292++)
         {
-            list_0_19649.Add((IStickerKeyword)TLRegistry.Read(reader));
+            list_0_10292.Add((IStickerKeyword)TLRegistry.Read(reader));
         }
-        obj.Keywords = list_0_19649;
+        obj.Keywords = list_0_10292;
         _ = reader.ReadUInt32();
-        var count_0_66958 = reader.ReadInt32();
-        var list_0_66958 = new List<IDocument>(count_0_66958);
-        for (var i_0_66958 = 0; i_0_66958 < count_0_66958; i_0_66958++)
+        var count_0_3927 = reader.ReadInt32();
+        var list_0_3927 = new List<IDocument>(count_0_3927);
+        for (var i_0_3927 = 0; i_0_3927 < count_0_3927; i_0_3927++)
         {
-            list_0_66958.Add((IDocument)TLRegistry.Read(reader));
+            list_0_3927.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Documents = list_0_66958;
+        obj.Documents = list_0_3927;
         return obj;
     }
 }
@@ -24751,13 +24751,13 @@ public sealed class BotInfo : IBotInfo
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_44103 = reader.ReadInt32();
-            var list_0_44103 = new List<IBotCommand>(count_0_44103);
-            for (var i_0_44103 = 0; i_0_44103 < count_0_44103; i_0_44103++)
+            var count_0_71906 = reader.ReadInt32();
+            var list_0_71906 = new List<IBotCommand>(count_0_71906);
+            for (var i_0_71906 = 0; i_0_71906 < count_0_71906; i_0_71906++)
             {
-                list_0_44103.Add((IBotCommand)TLRegistry.Read(reader));
+                list_0_71906.Add((IBotCommand)TLRegistry.Read(reader));
             }
-            obj.Commands = list_0_44103;
+            obj.Commands = list_0_71906;
         }
         if ((flags & (1 << 3)) != 0)
         {
@@ -24834,13 +24834,13 @@ public sealed class KeyboardButtonRow : IKeyboardButtonRow
     {
         var obj = new KeyboardButtonRow();
         _ = reader.ReadUInt32();
-        var count_0_67908 = reader.ReadInt32();
-        var list_0_67908 = new List<IKeyboardButton>(count_0_67908);
-        for (var i_0_67908 = 0; i_0_67908 < count_0_67908; i_0_67908++)
+        var count_0_82861 = reader.ReadInt32();
+        var list_0_82861 = new List<IKeyboardButton>(count_0_82861);
+        for (var i_0_82861 = 0; i_0_82861 < count_0_82861; i_0_82861++)
         {
-            list_0_67908.Add((IKeyboardButton)TLRegistry.Read(reader));
+            list_0_82861.Add((IKeyboardButton)TLRegistry.Read(reader));
         }
-        obj.Buttons = list_0_67908;
+        obj.Buttons = list_0_82861;
         return obj;
     }
 }
@@ -24946,13 +24946,13 @@ public sealed class ReplyKeyboardMarkup : IReplyMarkup
         obj.Persistent = (flags & (1 << 4)) != 0;
         obj.ForceReply = (flags & (1 << 5)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_93164 = reader.ReadInt32();
-        var list_0_93164 = new List<IKeyboardButtonRow>(count_0_93164);
-        for (var i_0_93164 = 0; i_0_93164 < count_0_93164; i_0_93164++)
+        var count_0_38695 = reader.ReadInt32();
+        var list_0_38695 = new List<IKeyboardButtonRow>(count_0_38695);
+        for (var i_0_38695 = 0; i_0_38695 < count_0_38695; i_0_38695++)
         {
-            list_0_93164.Add((IKeyboardButtonRow)TLRegistry.Read(reader));
+            list_0_38695.Add((IKeyboardButtonRow)TLRegistry.Read(reader));
         }
-        obj.Rows = list_0_93164;
+        obj.Rows = list_0_38695;
         if ((flags & (1 << 3)) != 0)
         {
             obj.Placeholder = reader.ReadString();
@@ -24987,13 +24987,13 @@ public sealed class ReplyInlineMarkup : IReplyMarkup
         var flags = reader.ReadInt32();
         obj.ForceReply = (flags & (1 << 5)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_93164 = reader.ReadInt32();
-        var list_0_93164 = new List<IKeyboardInlineButtonRow>(count_0_93164);
-        for (var i_0_93164 = 0; i_0_93164 < count_0_93164; i_0_93164++)
+        var count_0_38695 = reader.ReadInt32();
+        var list_0_38695 = new List<IKeyboardInlineButtonRow>(count_0_38695);
+        for (var i_0_38695 = 0; i_0_38695 < count_0_38695; i_0_38695++)
         {
-            list_0_93164.Add((IKeyboardInlineButtonRow)TLRegistry.Read(reader));
+            list_0_38695.Add((IKeyboardInlineButtonRow)TLRegistry.Read(reader));
         }
-        obj.Rows = list_0_93164;
+        obj.Rows = list_0_38695;
         return obj;
     }
 }
@@ -25711,21 +25711,21 @@ public sealed class ContactsResolvedPeer : IContactsResolvedPeer
         var obj = new ContactsResolvedPeer();
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -25852,39 +25852,39 @@ public sealed class UpdatesChannelDifferenceTooLong : IUpdatesChannelDifference
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_34501 = reader.ReadInt32();
-            var list_0_34501 = new List<IForumTopic>(count_0_34501);
-            for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+            var count_0_8835 = reader.ReadInt32();
+            var list_0_8835 = new List<IForumTopic>(count_0_8835);
+            for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
             {
-                list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+                list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
             }
-            obj.Topics = list_0_34501;
+            obj.Topics = list_0_8835;
         }
         obj.Dialog = (IDialog)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -25962,46 +25962,46 @@ public sealed class UpdatesChannelDifference : IUpdatesChannelDifference
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_34501 = reader.ReadInt32();
-            var list_0_34501 = new List<IForumTopic>(count_0_34501);
-            for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+            var count_0_8835 = reader.ReadInt32();
+            var list_0_8835 = new List<IForumTopic>(count_0_8835);
+            for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
             {
-                list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+                list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
             }
-            obj.Topics = list_0_34501;
+            obj.Topics = list_0_8835;
         }
         _ = reader.ReadUInt32();
-        var count_0_53357 = reader.ReadInt32();
-        var list_0_53357 = new List<IMessage>(count_0_53357);
-        for (var i_0_53357 = 0; i_0_53357 < count_0_53357; i_0_53357++)
+        var count_0_51702 = reader.ReadInt32();
+        var list_0_51702 = new List<IMessage>(count_0_51702);
+        for (var i_0_51702 = 0; i_0_51702 < count_0_51702; i_0_51702++)
         {
-            list_0_53357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_51702.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.NewMessages = list_0_53357;
+        obj.NewMessages = list_0_51702;
         _ = reader.ReadUInt32();
-        var count_0_16306 = reader.ReadInt32();
-        var list_0_16306 = new List<IUpdate>(count_0_16306);
-        for (var i_0_16306 = 0; i_0_16306 < count_0_16306; i_0_16306++)
+        var count_0_78279 = reader.ReadInt32();
+        var list_0_78279 = new List<IUpdate>(count_0_78279);
+        for (var i_0_78279 = 0; i_0_78279 < count_0_78279; i_0_78279++)
         {
-            list_0_16306.Add((IUpdate)TLRegistry.Read(reader));
+            list_0_78279.Add((IUpdate)TLRegistry.Read(reader));
         }
-        obj.OtherUpdates = list_0_16306;
+        obj.OtherUpdates = list_0_78279;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -26048,13 +26048,13 @@ public sealed class ChannelMessagesFilter : IChannelMessagesFilter
         var flags = reader.ReadInt32();
         obj.ExcludeNewMessages = (flags & (1 << 1)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_17072 = reader.ReadInt32();
-        var list_0_17072 = new List<IMessageRange>(count_0_17072);
-        for (var i_0_17072 = 0; i_0_17072 < count_0_17072; i_0_17072++)
+        var count_0_40618 = reader.ReadInt32();
+        var list_0_40618 = new List<IMessageRange>(count_0_40618);
+        for (var i_0_40618 = 0; i_0_40618 < count_0_40618; i_0_40618++)
         {
-            list_0_17072.Add((IMessageRange)TLRegistry.Read(reader));
+            list_0_40618.Add((IMessageRange)TLRegistry.Read(reader));
         }
-        obj.Ranges = list_0_17072;
+        obj.Ranges = list_0_40618;
         return obj;
     }
 }
@@ -26510,29 +26510,29 @@ public sealed class ChannelsChannelParticipants : IChannelsChannelParticipants
         var obj = new ChannelsChannelParticipants();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_33451 = reader.ReadInt32();
-        var list_0_33451 = new List<IChannelParticipant>(count_0_33451);
-        for (var i_0_33451 = 0; i_0_33451 < count_0_33451; i_0_33451++)
+        var count_0_844 = reader.ReadInt32();
+        var list_0_844 = new List<IChannelParticipant>(count_0_844);
+        for (var i_0_844 = 0; i_0_844 < count_0_844; i_0_844++)
         {
-            list_0_33451.Add((IChannelParticipant)TLRegistry.Read(reader));
+            list_0_844.Add((IChannelParticipant)TLRegistry.Read(reader));
         }
-        obj.Participants = list_0_33451;
+        obj.Participants = list_0_844;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -26583,21 +26583,21 @@ public sealed class ChannelsChannelParticipant : IChannelsChannelParticipant
         var obj = new ChannelsChannelParticipant();
         obj.Participant = (IChannelParticipant)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -26640,13 +26640,13 @@ public sealed class HelpTermsOfService : IHelpTermsOfService
         obj.Id = (IDataJSON)TLRegistry.Read(reader);
         obj.Text = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_61607 = reader.ReadInt32();
-        var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-        for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+        var count_0_19911 = reader.ReadInt32();
+        var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+        for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
         {
-            list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+            list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
         }
-        obj.Entities = list_0_61607;
+        obj.Entities = list_0_19911;
         if ((flags & (1 << 1)) != 0)
         {
             obj.MinAgeConfirm = reader.ReadInt32();
@@ -26694,13 +26694,13 @@ public sealed class MessagesSavedGifs : IMessagesSavedGifs
         var obj = new MessagesSavedGifs();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_69879 = reader.ReadInt32();
-        var list_0_69879 = new List<IDocument>(count_0_69879);
-        for (var i_0_69879 = 0; i_0_69879 < count_0_69879; i_0_69879++)
+        var count_0_45963 = reader.ReadInt32();
+        var list_0_45963 = new List<IDocument>(count_0_45963);
+        for (var i_0_45963 = 0; i_0_45963 < count_0_45963; i_0_45963++)
         {
-            list_0_69879.Add((IDocument)TLRegistry.Read(reader));
+            list_0_45963.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Gifs = list_0_69879;
+        obj.Gifs = list_0_45963;
         return obj;
     }
 }
@@ -26746,13 +26746,13 @@ public sealed class InputBotInlineMessageMediaAuto : IInputBotInlineMessage
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 2)) != 0)
         {
@@ -26806,13 +26806,13 @@ public sealed class InputBotInlineMessageText : IInputBotInlineMessage
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 2)) != 0)
         {
@@ -27110,13 +27110,13 @@ public sealed class InputBotInlineMessageMediaWebPage : IInputBotInlineMessage
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         obj.Url = reader.ReadString();
         if ((flags & (1 << 2)) != 0)
@@ -27239,13 +27239,13 @@ public sealed class InputBotInlineMessageWidget : IInputBotInlineMessage
         if ((flags & (1 << 5)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         return obj;
     }
@@ -27309,13 +27309,13 @@ public sealed class InputBotInlineMessageWidgetId : IInputBotInlineMessage
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         return obj;
     }
@@ -27544,13 +27544,13 @@ public sealed class BotInlineMessageMediaAuto : IBotInlineMessage
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 2)) != 0)
         {
@@ -27604,13 +27604,13 @@ public sealed class BotInlineMessageText : IBotInlineMessage
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 2)) != 0)
         {
@@ -27882,13 +27882,13 @@ public sealed class BotInlineMessageMediaWebPage : IBotInlineMessage
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         obj.Url = reader.ReadString();
         if ((flags & (1 << 2)) != 0)
@@ -28025,13 +28025,13 @@ public sealed class BotInlineMessageWidget : IBotInlineMessage
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         return obj;
     }
@@ -28251,22 +28251,22 @@ public sealed class MessagesBotResults : IMessagesBotResults
             obj.SwitchWebview = (IInlineBotWebView)TLRegistry.Read(reader);
         }
         _ = reader.ReadUInt32();
-        var count_0_96659 = reader.ReadInt32();
-        var list_0_96659 = new List<IBotInlineResult>(count_0_96659);
-        for (var i_0_96659 = 0; i_0_96659 < count_0_96659; i_0_96659++)
+        var count_0_23357 = reader.ReadInt32();
+        var list_0_23357 = new List<IBotInlineResult>(count_0_23357);
+        for (var i_0_23357 = 0; i_0_23357 < count_0_23357; i_0_23357++)
         {
-            list_0_96659.Add((IBotInlineResult)TLRegistry.Read(reader));
+            list_0_23357.Add((IBotInlineResult)TLRegistry.Read(reader));
         }
-        obj.Results = list_0_96659;
+        obj.Results = list_0_23357;
         obj.CacheTime = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -29034,46 +29034,46 @@ public sealed class MessagesPeerDialogs : IMessagesPeerDialogs
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_34501 = reader.ReadInt32();
-            var list_0_34501 = new List<IForumTopic>(count_0_34501);
-            for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+            var count_0_8835 = reader.ReadInt32();
+            var list_0_8835 = new List<IForumTopic>(count_0_8835);
+            for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
             {
-                list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+                list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
             }
-            obj.Topics = list_0_34501;
+            obj.Topics = list_0_8835;
         }
         _ = reader.ReadUInt32();
-        var count_0_19044 = reader.ReadInt32();
-        var list_0_19044 = new List<IDialog>(count_0_19044);
-        for (var i_0_19044 = 0; i_0_19044 < count_0_19044; i_0_19044++)
+        var count_0_8051 = reader.ReadInt32();
+        var list_0_8051 = new List<IDialog>(count_0_8051);
+        for (var i_0_8051 = 0; i_0_8051 < count_0_8051; i_0_8051++)
         {
-            list_0_19044.Add((IDialog)TLRegistry.Read(reader));
+            list_0_8051.Add((IDialog)TLRegistry.Read(reader));
         }
-        obj.Dialogs = list_0_19044;
+        obj.Dialogs = list_0_8051;
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         obj.State = (IUpdatesState)TLRegistry.Read(reader);
         return obj;
     }
@@ -29287,13 +29287,13 @@ public sealed class TopPeerCategoryPeers : ITopPeerCategoryPeers
         obj.Category = (ITopPeerCategory)TLRegistry.Read(reader);
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_84432 = reader.ReadInt32();
-        var list_0_84432 = new List<ITopPeer>(count_0_84432);
-        for (var i_0_84432 = 0; i_0_84432 < count_0_84432; i_0_84432++)
+        var count_0_59397 = reader.ReadInt32();
+        var list_0_59397 = new List<ITopPeer>(count_0_59397);
+        for (var i_0_59397 = 0; i_0_59397 < count_0_59397; i_0_59397++)
         {
-            list_0_84432.Add((ITopPeer)TLRegistry.Read(reader));
+            list_0_59397.Add((ITopPeer)TLRegistry.Read(reader));
         }
-        obj.Peers = list_0_84432;
+        obj.Peers = list_0_59397;
         return obj;
     }
 }
@@ -29348,29 +29348,29 @@ public sealed class ContactsTopPeers : IContactsTopPeers
     {
         var obj = new ContactsTopPeers();
         _ = reader.ReadUInt32();
-        var count_0_53293 = reader.ReadInt32();
-        var list_0_53293 = new List<ITopPeerCategoryPeers>(count_0_53293);
-        for (var i_0_53293 = 0; i_0_53293 < count_0_53293; i_0_53293++)
+        var count_0_62406 = reader.ReadInt32();
+        var list_0_62406 = new List<ITopPeerCategoryPeers>(count_0_62406);
+        for (var i_0_62406 = 0; i_0_62406 < count_0_62406; i_0_62406++)
         {
-            list_0_53293.Add((ITopPeerCategoryPeers)TLRegistry.Read(reader));
+            list_0_62406.Add((ITopPeerCategoryPeers)TLRegistry.Read(reader));
         }
-        obj.Categories = list_0_53293;
+        obj.Categories = list_0_62406;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -29510,13 +29510,13 @@ public sealed class DraftMessage : IDraftMessage
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 5)) != 0)
         {
@@ -29601,21 +29601,21 @@ public sealed class MessagesFeaturedStickers : IMessagesFeaturedStickers
         obj.Hash = reader.ReadInt64();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_30095 = reader.ReadInt32();
-        var list_0_30095 = new List<IStickerSetCovered>(count_0_30095);
-        for (var i_0_30095 = 0; i_0_30095 < count_0_30095; i_0_30095++)
+        var count_0_78323 = reader.ReadInt32();
+        var list_0_78323 = new List<IStickerSetCovered>(count_0_78323);
+        for (var i_0_78323 = 0; i_0_78323 < count_0_78323; i_0_78323++)
         {
-            list_0_30095.Add((IStickerSetCovered)TLRegistry.Read(reader));
+            list_0_78323.Add((IStickerSetCovered)TLRegistry.Read(reader));
         }
-        obj.Sets = list_0_30095;
+        obj.Sets = list_0_78323;
         _ = reader.ReadUInt32();
-        var count_0_83892 = reader.ReadInt32();
-        var list_0_83892 = new List<long>(count_0_83892);
-        for (var i_0_83892 = 0; i_0_83892 < count_0_83892; i_0_83892++)
+        var count_0_26296 = reader.ReadInt32();
+        var list_0_26296 = new List<long>(count_0_26296);
+        for (var i_0_26296 = 0; i_0_26296 < count_0_26296; i_0_26296++)
         {
-            list_0_83892.Add(reader.ReadInt64());
+            list_0_26296.Add(reader.ReadInt64());
         }
-        obj.Unread = list_0_83892;
+        obj.Unread = list_0_26296;
         return obj;
     }
 }
@@ -29673,29 +29673,29 @@ public sealed class MessagesRecentStickers : IMessagesRecentStickers
         var obj = new MessagesRecentStickers();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_18392 = reader.ReadInt32();
-        var list_0_18392 = new List<IStickerPack>(count_0_18392);
-        for (var i_0_18392 = 0; i_0_18392 < count_0_18392; i_0_18392++)
+        var count_0_6330 = reader.ReadInt32();
+        var list_0_6330 = new List<IStickerPack>(count_0_6330);
+        for (var i_0_6330 = 0; i_0_6330 < count_0_6330; i_0_6330++)
         {
-            list_0_18392.Add((IStickerPack)TLRegistry.Read(reader));
+            list_0_6330.Add((IStickerPack)TLRegistry.Read(reader));
         }
-        obj.Packs = list_0_18392;
+        obj.Packs = list_0_6330;
         _ = reader.ReadUInt32();
-        var count_0_90835 = reader.ReadInt32();
-        var list_0_90835 = new List<IDocument>(count_0_90835);
-        for (var i_0_90835 = 0; i_0_90835 < count_0_90835; i_0_90835++)
+        var count_0_5288 = reader.ReadInt32();
+        var list_0_5288 = new List<IDocument>(count_0_5288);
+        for (var i_0_5288 = 0; i_0_5288 < count_0_5288; i_0_5288++)
         {
-            list_0_90835.Add((IDocument)TLRegistry.Read(reader));
+            list_0_5288.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Stickers = list_0_90835;
+        obj.Stickers = list_0_5288;
         _ = reader.ReadUInt32();
-        var count_0_45940 = reader.ReadInt32();
-        var list_0_45940 = new List<int>(count_0_45940);
-        for (var i_0_45940 = 0; i_0_45940 < count_0_45940; i_0_45940++)
+        var count_0_15854 = reader.ReadInt32();
+        var list_0_15854 = new List<int>(count_0_15854);
+        for (var i_0_15854 = 0; i_0_15854 < count_0_15854; i_0_15854++)
         {
-            list_0_45940.Add(reader.ReadInt32());
+            list_0_15854.Add(reader.ReadInt32());
         }
-        obj.Dates = list_0_45940;
+        obj.Dates = list_0_15854;
         return obj;
     }
 }
@@ -29723,13 +29723,13 @@ public sealed class MessagesArchivedStickers : IMessagesArchivedStickers
         var obj = new MessagesArchivedStickers();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_30095 = reader.ReadInt32();
-        var list_0_30095 = new List<IStickerSetCovered>(count_0_30095);
-        for (var i_0_30095 = 0; i_0_30095 < count_0_30095; i_0_30095++)
+        var count_0_78323 = reader.ReadInt32();
+        var list_0_78323 = new List<IStickerSetCovered>(count_0_78323);
+        for (var i_0_78323 = 0; i_0_78323 < count_0_78323; i_0_78323++)
         {
-            list_0_30095.Add((IStickerSetCovered)TLRegistry.Read(reader));
+            list_0_78323.Add((IStickerSetCovered)TLRegistry.Read(reader));
         }
-        obj.Sets = list_0_30095;
+        obj.Sets = list_0_78323;
         return obj;
     }
 }
@@ -29770,13 +29770,13 @@ public sealed class MessagesStickerSetInstallResultArchive : IMessagesStickerSet
     {
         var obj = new MessagesStickerSetInstallResultArchive();
         _ = reader.ReadUInt32();
-        var count_0_30095 = reader.ReadInt32();
-        var list_0_30095 = new List<IStickerSetCovered>(count_0_30095);
-        for (var i_0_30095 = 0; i_0_30095 < count_0_30095; i_0_30095++)
+        var count_0_78323 = reader.ReadInt32();
+        var list_0_78323 = new List<IStickerSetCovered>(count_0_78323);
+        for (var i_0_78323 = 0; i_0_78323 < count_0_78323; i_0_78323++)
         {
-            list_0_30095.Add((IStickerSetCovered)TLRegistry.Read(reader));
+            list_0_78323.Add((IStickerSetCovered)TLRegistry.Read(reader));
         }
-        obj.Sets = list_0_30095;
+        obj.Sets = list_0_78323;
         return obj;
     }
 }
@@ -29826,13 +29826,13 @@ public sealed class StickerSetMultiCovered : IStickerSetCovered
         var obj = new StickerSetMultiCovered();
         obj.Set = (IStickerSet)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_86761 = reader.ReadInt32();
-        var list_0_86761 = new List<IDocument>(count_0_86761);
-        for (var i_0_86761 = 0; i_0_86761 < count_0_86761; i_0_86761++)
+        var count_0_23439 = reader.ReadInt32();
+        var list_0_23439 = new List<IDocument>(count_0_23439);
+        for (var i_0_23439 = 0; i_0_23439 < count_0_23439; i_0_23439++)
         {
-            list_0_86761.Add((IDocument)TLRegistry.Read(reader));
+            list_0_23439.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Covers = list_0_86761;
+        obj.Covers = list_0_23439;
         return obj;
     }
 }
@@ -29874,29 +29874,29 @@ public sealed class StickerSetFullCovered : IStickerSetCovered
         var obj = new StickerSetFullCovered();
         obj.Set = (IStickerSet)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_18392 = reader.ReadInt32();
-        var list_0_18392 = new List<IStickerPack>(count_0_18392);
-        for (var i_0_18392 = 0; i_0_18392 < count_0_18392; i_0_18392++)
+        var count_0_6330 = reader.ReadInt32();
+        var list_0_6330 = new List<IStickerPack>(count_0_6330);
+        for (var i_0_6330 = 0; i_0_6330 < count_0_6330; i_0_6330++)
         {
-            list_0_18392.Add((IStickerPack)TLRegistry.Read(reader));
+            list_0_6330.Add((IStickerPack)TLRegistry.Read(reader));
         }
-        obj.Packs = list_0_18392;
+        obj.Packs = list_0_6330;
         _ = reader.ReadUInt32();
-        var count_0_19649 = reader.ReadInt32();
-        var list_0_19649 = new List<IStickerKeyword>(count_0_19649);
-        for (var i_0_19649 = 0; i_0_19649 < count_0_19649; i_0_19649++)
+        var count_0_10292 = reader.ReadInt32();
+        var list_0_10292 = new List<IStickerKeyword>(count_0_10292);
+        for (var i_0_10292 = 0; i_0_10292 < count_0_10292; i_0_10292++)
         {
-            list_0_19649.Add((IStickerKeyword)TLRegistry.Read(reader));
+            list_0_10292.Add((IStickerKeyword)TLRegistry.Read(reader));
         }
-        obj.Keywords = list_0_19649;
+        obj.Keywords = list_0_10292;
         _ = reader.ReadUInt32();
-        var count_0_66958 = reader.ReadInt32();
-        var list_0_66958 = new List<IDocument>(count_0_66958);
-        for (var i_0_66958 = 0; i_0_66958 < count_0_66958; i_0_66958++)
+        var count_0_3927 = reader.ReadInt32();
+        var list_0_3927 = new List<IDocument>(count_0_3927);
+        for (var i_0_3927 = 0; i_0_3927 < count_0_3927; i_0_3927++)
         {
-            list_0_66958.Add((IDocument)TLRegistry.Read(reader));
+            list_0_3927.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Documents = list_0_66958;
+        obj.Documents = list_0_3927;
         return obj;
     }
 }
@@ -30129,21 +30129,21 @@ public sealed class MessagesHighScores : IMessagesHighScores
     {
         var obj = new MessagesHighScores();
         _ = reader.ReadUInt32();
-        var count_0_87265 = reader.ReadInt32();
-        var list_0_87265 = new List<IHighScore>(count_0_87265);
-        for (var i_0_87265 = 0; i_0_87265 < count_0_87265; i_0_87265++)
+        var count_0_7933 = reader.ReadInt32();
+        var list_0_7933 = new List<IHighScore>(count_0_7933);
+        for (var i_0_7933 = 0; i_0_7933 < count_0_7933; i_0_7933++)
         {
-            list_0_87265.Add((IHighScore)TLRegistry.Read(reader));
+            list_0_7933.Add((IHighScore)TLRegistry.Read(reader));
         }
-        obj.Scores = list_0_87265;
+        obj.Scores = list_0_7933;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -30345,13 +30345,13 @@ public sealed class TextConcat : IRichText
     {
         var obj = new TextConcat();
         _ = reader.ReadUInt32();
-        var count_0_28366 = reader.ReadInt32();
-        var list_0_28366 = new List<IRichText>(count_0_28366);
-        for (var i_0_28366 = 0; i_0_28366 < count_0_28366; i_0_28366++)
+        var count_0_76690 = reader.ReadInt32();
+        var list_0_76690 = new List<IRichText>(count_0_76690);
+        for (var i_0_76690 = 0; i_0_76690 < count_0_76690; i_0_76690++)
         {
-            list_0_28366.Add((IRichText)TLRegistry.Read(reader));
+            list_0_76690.Add((IRichText)TLRegistry.Read(reader));
         }
-        obj.Texts = list_0_28366;
+        obj.Texts = list_0_76690;
         return obj;
     }
 }
@@ -31064,13 +31064,13 @@ public sealed class PageBlockList : IPageBlock
     {
         var obj = new PageBlockList();
         _ = reader.ReadUInt32();
-        var count_0_10992 = reader.ReadInt32();
-        var list_0_10992 = new List<IPageListItem>(count_0_10992);
-        for (var i_0_10992 = 0; i_0_10992 < count_0_10992; i_0_10992++)
+        var count_0_15811 = reader.ReadInt32();
+        var list_0_15811 = new List<IPageListItem>(count_0_15811);
+        for (var i_0_15811 = 0; i_0_15811 < count_0_15811; i_0_15811++)
         {
-            list_0_10992.Add((IPageListItem)TLRegistry.Read(reader));
+            list_0_15811.Add((IPageListItem)TLRegistry.Read(reader));
         }
-        obj.Items = list_0_10992;
+        obj.Items = list_0_15811;
         return obj;
     }
 }
@@ -31341,13 +31341,13 @@ public sealed class PageBlockEmbedPost : IPageBlock
         obj.Author = reader.ReadString();
         obj.Date = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<IPageBlock>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<IPageBlock>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_77298.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         obj.Caption = (IPageCaption)TLRegistry.Read(reader);
         return obj;
     }
@@ -31375,13 +31375,13 @@ public sealed class PageBlockCollage : IPageBlock
     {
         var obj = new PageBlockCollage();
         _ = reader.ReadUInt32();
-        var count_0_10992 = reader.ReadInt32();
-        var list_0_10992 = new List<IPageBlock>(count_0_10992);
-        for (var i_0_10992 = 0; i_0_10992 < count_0_10992; i_0_10992++)
+        var count_0_15811 = reader.ReadInt32();
+        var list_0_15811 = new List<IPageBlock>(count_0_15811);
+        for (var i_0_15811 = 0; i_0_15811 < count_0_15811; i_0_15811++)
         {
-            list_0_10992.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_15811.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Items = list_0_10992;
+        obj.Items = list_0_15811;
         obj.Caption = (IPageCaption)TLRegistry.Read(reader);
         return obj;
     }
@@ -31409,13 +31409,13 @@ public sealed class PageBlockSlideshow : IPageBlock
     {
         var obj = new PageBlockSlideshow();
         _ = reader.ReadUInt32();
-        var count_0_10992 = reader.ReadInt32();
-        var list_0_10992 = new List<IPageBlock>(count_0_10992);
-        for (var i_0_10992 = 0; i_0_10992 < count_0_10992; i_0_10992++)
+        var count_0_15811 = reader.ReadInt32();
+        var list_0_15811 = new List<IPageBlock>(count_0_15811);
+        for (var i_0_15811 = 0; i_0_15811 < count_0_15811; i_0_15811++)
         {
-            list_0_10992.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_15811.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Items = list_0_10992;
+        obj.Items = list_0_15811;
         obj.Caption = (IPageCaption)TLRegistry.Read(reader);
         return obj;
     }
@@ -31516,13 +31516,13 @@ public sealed class PageBlockTable : IPageBlock
         obj.Compact = (flags & (1 << 2)) != 0;
         obj.Title = (IRichText)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_93164 = reader.ReadInt32();
-        var list_0_93164 = new List<IPageTableRow>(count_0_93164);
-        for (var i_0_93164 = 0; i_0_93164 < count_0_93164; i_0_93164++)
+        var count_0_38695 = reader.ReadInt32();
+        var list_0_38695 = new List<IPageTableRow>(count_0_38695);
+        for (var i_0_38695 = 0; i_0_38695 < count_0_38695; i_0_38695++)
         {
-            list_0_93164.Add((IPageTableRow)TLRegistry.Read(reader));
+            list_0_38695.Add((IPageTableRow)TLRegistry.Read(reader));
         }
-        obj.Rows = list_0_93164;
+        obj.Rows = list_0_38695;
         return obj;
     }
 }
@@ -31565,13 +31565,13 @@ public sealed class PageBlockOrderedList : IPageBlock
         var flags = reader.ReadInt32();
         obj.Reversed = (flags & (1 << 2)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_10992 = reader.ReadInt32();
-        var list_0_10992 = new List<IPageListOrderedItem>(count_0_10992);
-        for (var i_0_10992 = 0; i_0_10992 < count_0_10992; i_0_10992++)
+        var count_0_15811 = reader.ReadInt32();
+        var list_0_15811 = new List<IPageListOrderedItem>(count_0_15811);
+        for (var i_0_15811 = 0; i_0_15811 < count_0_15811; i_0_15811++)
         {
-            list_0_10992.Add((IPageListOrderedItem)TLRegistry.Read(reader));
+            list_0_15811.Add((IPageListOrderedItem)TLRegistry.Read(reader));
         }
-        obj.Items = list_0_10992;
+        obj.Items = list_0_15811;
         if ((flags & (1 << 0)) != 0)
         {
             obj.Start = reader.ReadInt32();
@@ -31612,13 +31612,13 @@ public sealed class PageBlockDetails : IPageBlock
         var flags = reader.ReadInt32();
         obj.Open = (flags & (1 << 0)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<IPageBlock>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<IPageBlock>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_77298.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         obj.Title = (IRichText)TLRegistry.Read(reader);
         return obj;
     }
@@ -31647,13 +31647,13 @@ public sealed class PageBlockRelatedArticles : IPageBlock
         var obj = new PageBlockRelatedArticles();
         obj.Title = (IRichText)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_36848 = reader.ReadInt32();
-        var list_0_36848 = new List<IPageRelatedArticle>(count_0_36848);
-        for (var i_0_36848 = 0; i_0_36848 < count_0_36848; i_0_36848++)
+        var count_0_38248 = reader.ReadInt32();
+        var list_0_38248 = new List<IPageRelatedArticle>(count_0_38248);
+        for (var i_0_38248 = 0; i_0_38248 < count_0_38248; i_0_38248++)
         {
-            list_0_36848.Add((IPageRelatedArticle)TLRegistry.Read(reader));
+            list_0_38248.Add((IPageRelatedArticle)TLRegistry.Read(reader));
         }
-        obj.Articles = list_0_36848;
+        obj.Articles = list_0_38248;
         return obj;
     }
 }
@@ -31900,13 +31900,13 @@ public sealed class PageBlockBlockquoteBlocks : IPageBlock
         var flags = reader.ReadInt32();
         obj.Collapsed = (flags & (1 << 0)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<IPageBlock>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<IPageBlock>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_77298.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         obj.Caption = (IRichText)TLRegistry.Read(reader);
         return obj;
     }
@@ -31944,13 +31944,13 @@ public sealed class PageBlockButtonRow : IPageBlock
         obj.AlignCenter = (flags & (1 << 1)) != 0;
         obj.AlignRight = (flags & (1 << 2)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_67908 = reader.ReadInt32();
-        var list_0_67908 = new List<IPageButton>(count_0_67908);
-        for (var i_0_67908 = 0; i_0_67908 < count_0_67908; i_0_67908++)
+        var count_0_82861 = reader.ReadInt32();
+        var list_0_82861 = new List<IPageButton>(count_0_82861);
+        for (var i_0_82861 = 0; i_0_82861 < count_0_82861; i_0_82861++)
         {
-            list_0_67908.Add((IPageButton)TLRegistry.Read(reader));
+            list_0_82861.Add((IPageButton)TLRegistry.Read(reader));
         }
-        obj.Buttons = list_0_67908;
+        obj.Buttons = list_0_82861;
         return obj;
     }
 }
@@ -32183,13 +32183,13 @@ public sealed class Invoice : IInvoice
         obj.Recurring = (flags & (1 << 9)) != 0;
         obj.Currency = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_59680 = reader.ReadInt32();
-        var list_0_59680 = new List<ILabeledPrice>(count_0_59680);
-        for (var i_0_59680 = 0; i_0_59680 < count_0_59680; i_0_59680++)
+        var count_0_53146 = reader.ReadInt32();
+        var list_0_53146 = new List<ILabeledPrice>(count_0_53146);
+        for (var i_0_53146 = 0; i_0_53146 < count_0_53146; i_0_53146++)
         {
-            list_0_59680.Add((ILabeledPrice)TLRegistry.Read(reader));
+            list_0_53146.Add((ILabeledPrice)TLRegistry.Read(reader));
         }
-        obj.Prices = list_0_59680;
+        obj.Prices = list_0_53146;
         if ((flags & (1 << 8)) != 0)
         {
             obj.MaxTipAmount = reader.ReadInt64();
@@ -32197,13 +32197,13 @@ public sealed class Invoice : IInvoice
         if ((flags & (1 << 8)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_19393 = reader.ReadInt32();
-            var list_0_19393 = new List<long>(count_0_19393);
-            for (var i_0_19393 = 0; i_0_19393 < count_0_19393; i_0_19393++)
+            var count_0_80912 = reader.ReadInt32();
+            var list_0_80912 = new List<long>(count_0_80912);
+            for (var i_0_80912 = 0; i_0_80912 < count_0_80912; i_0_80912++)
             {
-                list_0_19393.Add(reader.ReadInt64());
+                list_0_80912.Add(reader.ReadInt64());
             }
-            obj.SuggestedTipAmounts = list_0_19393;
+            obj.SuggestedTipAmounts = list_0_80912;
         }
         if ((flags & (1 << 10)) != 0)
         {
@@ -32386,13 +32386,13 @@ public sealed class WebDocument : IWebDocument
         obj.Size = reader.ReadInt32();
         obj.MimeType = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_65770 = reader.ReadInt32();
-        var list_0_65770 = new List<IDocumentAttribute>(count_0_65770);
-        for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+        var count_0_50536 = reader.ReadInt32();
+        var list_0_50536 = new List<IDocumentAttribute>(count_0_50536);
+        for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
         {
-            list_0_65770.Add((IDocumentAttribute)TLRegistry.Read(reader));
+            list_0_50536.Add((IDocumentAttribute)TLRegistry.Read(reader));
         }
-        obj.Attributes = list_0_65770;
+        obj.Attributes = list_0_50536;
         return obj;
     }
 }
@@ -32426,13 +32426,13 @@ public sealed class WebDocumentNoProxy : IWebDocument
         obj.Size = reader.ReadInt32();
         obj.MimeType = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_65770 = reader.ReadInt32();
-        var list_0_65770 = new List<IDocumentAttribute>(count_0_65770);
-        for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+        var count_0_50536 = reader.ReadInt32();
+        var list_0_50536 = new List<IDocumentAttribute>(count_0_50536);
+        for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
         {
-            list_0_65770.Add((IDocumentAttribute)TLRegistry.Read(reader));
+            list_0_50536.Add((IDocumentAttribute)TLRegistry.Read(reader));
         }
-        obj.Attributes = list_0_65770;
+        obj.Attributes = list_0_50536;
         return obj;
     }
 }
@@ -32466,13 +32466,13 @@ public sealed class InputWebDocument : IInputWebDocument
         obj.Size = reader.ReadInt32();
         obj.MimeType = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_65770 = reader.ReadInt32();
-        var list_0_65770 = new List<IDocumentAttribute>(count_0_65770);
-        for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+        var count_0_50536 = reader.ReadInt32();
+        var list_0_50536 = new List<IDocumentAttribute>(count_0_50536);
+        for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
         {
-            list_0_65770.Add((IDocumentAttribute)TLRegistry.Read(reader));
+            list_0_50536.Add((IDocumentAttribute)TLRegistry.Read(reader));
         }
-        obj.Attributes = list_0_65770;
+        obj.Attributes = list_0_50536;
         return obj;
     }
 }
@@ -32726,13 +32726,13 @@ public sealed class PaymentsPaymentForm : IPaymentsPaymentForm
         if ((flags & (1 << 6)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_283 = reader.ReadInt32();
-            var list_0_283 = new List<IPaymentFormMethod>(count_0_283);
-            for (var i_0_283 = 0; i_0_283 < count_0_283; i_0_283++)
+            var count_0_60508 = reader.ReadInt32();
+            var list_0_60508 = new List<IPaymentFormMethod>(count_0_60508);
+            for (var i_0_60508 = 0; i_0_60508 < count_0_60508; i_0_60508++)
             {
-                list_0_283.Add((IPaymentFormMethod)TLRegistry.Read(reader));
+                list_0_60508.Add((IPaymentFormMethod)TLRegistry.Read(reader));
             }
-            obj.AdditionalMethods = list_0_283;
+            obj.AdditionalMethods = list_0_60508;
         }
         if ((flags & (1 << 0)) != 0)
         {
@@ -32741,22 +32741,22 @@ public sealed class PaymentsPaymentForm : IPaymentsPaymentForm
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_18729 = reader.ReadInt32();
-            var list_0_18729 = new List<IPaymentSavedCredentials>(count_0_18729);
-            for (var i_0_18729 = 0; i_0_18729 < count_0_18729; i_0_18729++)
+            var count_0_63680 = reader.ReadInt32();
+            var list_0_63680 = new List<IPaymentSavedCredentials>(count_0_63680);
+            for (var i_0_63680 = 0; i_0_63680 < count_0_63680; i_0_63680++)
             {
-                list_0_18729.Add((IPaymentSavedCredentials)TLRegistry.Read(reader));
+                list_0_63680.Add((IPaymentSavedCredentials)TLRegistry.Read(reader));
             }
-            obj.SavedCredentials = list_0_18729;
+            obj.SavedCredentials = list_0_63680;
         }
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -32809,13 +32809,13 @@ public sealed class PaymentsPaymentFormStars : IPaymentsPaymentForm
         }
         obj.Invoice = (IInvoice)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -32881,13 +32881,13 @@ public sealed class PaymentsValidatedRequestedInfo : IPaymentsValidatedRequested
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_36578 = reader.ReadInt32();
-            var list_0_36578 = new List<IShippingOption>(count_0_36578);
-            for (var i_0_36578 = 0; i_0_36578 < count_0_36578; i_0_36578++)
+            var count_0_47912 = reader.ReadInt32();
+            var list_0_47912 = new List<IShippingOption>(count_0_47912);
+            for (var i_0_47912 = 0; i_0_47912 < count_0_47912; i_0_47912++)
             {
-                list_0_36578.Add((IShippingOption)TLRegistry.Read(reader));
+                list_0_47912.Add((IShippingOption)TLRegistry.Read(reader));
             }
-            obj.ShippingOptions = list_0_36578;
+            obj.ShippingOptions = list_0_47912;
         }
         return obj;
     }
@@ -33021,13 +33021,13 @@ public sealed class PaymentsPaymentReceipt : IPaymentsPaymentReceipt
         obj.TotalAmount = reader.ReadInt64();
         obj.CredentialsTitle = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -33089,13 +33089,13 @@ public sealed class PaymentsPaymentReceiptStars : IPaymentsPaymentReceipt
         obj.TotalAmount = reader.ReadInt64();
         obj.TransactionId = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -33265,13 +33265,13 @@ public sealed class ShippingOption : IShippingOption
         obj.Id = reader.ReadString();
         obj.Title = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_59680 = reader.ReadInt32();
-        var list_0_59680 = new List<ILabeledPrice>(count_0_59680);
-        for (var i_0_59680 = 0; i_0_59680 < count_0_59680; i_0_59680++)
+        var count_0_53146 = reader.ReadInt32();
+        var list_0_53146 = new List<ILabeledPrice>(count_0_53146);
+        for (var i_0_53146 = 0; i_0_53146 < count_0_53146; i_0_53146++)
         {
-            list_0_59680.Add((ILabeledPrice)TLRegistry.Read(reader));
+            list_0_53146.Add((ILabeledPrice)TLRegistry.Read(reader));
         }
-        obj.Prices = list_0_59680;
+        obj.Prices = list_0_53146;
         return obj;
     }
 }
@@ -33562,13 +33562,13 @@ public sealed class PhoneCall : IPhoneCall
         obj.KeyFingerprint = reader.ReadInt64();
         obj.Protocol = (IPhoneCallProtocol)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_7468 = reader.ReadInt32();
-        var list_0_7468 = new List<IPhoneConnection>(count_0_7468);
-        for (var i_0_7468 = 0; i_0_7468 < count_0_7468; i_0_7468++)
+        var count_0_69347 = reader.ReadInt32();
+        var list_0_69347 = new List<IPhoneConnection>(count_0_69347);
+        for (var i_0_69347 = 0; i_0_69347 < count_0_69347; i_0_69347++)
         {
-            list_0_7468.Add((IPhoneConnection)TLRegistry.Read(reader));
+            list_0_69347.Add((IPhoneConnection)TLRegistry.Read(reader));
         }
-        obj.Connections = list_0_7468;
+        obj.Connections = list_0_69347;
         obj.StartDate = reader.ReadInt32();
         if ((flags & (1 << 7)) != 0)
         {
@@ -33744,13 +33744,13 @@ public sealed class PhoneCallProtocol : IPhoneCallProtocol
         obj.MinLayer = reader.ReadInt32();
         obj.MaxLayer = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_62396 = reader.ReadInt32();
-        var list_0_62396 = new List<string>(count_0_62396);
-        for (var i_0_62396 = 0; i_0_62396 < count_0_62396; i_0_62396++)
+        var count_0_34789 = reader.ReadInt32();
+        var list_0_34789 = new List<string>(count_0_34789);
+        for (var i_0_34789 = 0; i_0_34789 < count_0_34789; i_0_34789++)
         {
-            list_0_62396.Add(reader.ReadString());
+            list_0_34789.Add(reader.ReadString());
         }
-        obj.LibraryVersions = list_0_62396;
+        obj.LibraryVersions = list_0_34789;
         return obj;
     }
 }
@@ -33778,13 +33778,13 @@ public sealed class PhonePhoneCall : IPhonePhoneCall
         var obj = new PhonePhoneCall();
         obj.PhoneCall = (IPhoneCall)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -33869,13 +33869,13 @@ public sealed class CdnConfig : ICdnConfig
     {
         var obj = new CdnConfig();
         _ = reader.ReadUInt32();
-        var count_0_3961 = reader.ReadInt32();
-        var list_0_3961 = new List<ICdnPublicKey>(count_0_3961);
-        for (var i_0_3961 = 0; i_0_3961 < count_0_3961; i_0_3961++)
+        var count_0_11022 = reader.ReadInt32();
+        var list_0_11022 = new List<ICdnPublicKey>(count_0_11022);
+        for (var i_0_11022 = 0; i_0_11022 < count_0_11022; i_0_11022++)
         {
-            list_0_3961.Add((ICdnPublicKey)TLRegistry.Read(reader));
+            list_0_11022.Add((ICdnPublicKey)TLRegistry.Read(reader));
         }
-        obj.PublicKeys = list_0_3961;
+        obj.PublicKeys = list_0_11022;
         return obj;
     }
 }
@@ -34025,13 +34025,13 @@ public sealed class LangPackDifference : ILangPackDifference
         obj.FromVersion = reader.ReadInt32();
         obj.Version = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_29397 = reader.ReadInt32();
-        var list_0_29397 = new List<ILangPackString>(count_0_29397);
-        for (var i_0_29397 = 0; i_0_29397 < count_0_29397; i_0_29397++)
+        var count_0_29085 = reader.ReadInt32();
+        var list_0_29085 = new List<ILangPackString>(count_0_29085);
+        for (var i_0_29085 = 0; i_0_29085 < count_0_29085; i_0_29085++)
         {
-            list_0_29397.Add((ILangPackString)TLRegistry.Read(reader));
+            list_0_29085.Add((ILangPackString)TLRegistry.Read(reader));
         }
-        obj.Strings = list_0_29397;
+        obj.Strings = list_0_29085;
         return obj;
     }
 }
@@ -34854,21 +34854,21 @@ public sealed class ChannelAdminLogEventActionChangeUsernames : IChannelAdminLog
     {
         var obj = new ChannelAdminLogEventActionChangeUsernames();
         _ = reader.ReadUInt32();
-        var count_0_17263 = reader.ReadInt32();
-        var list_0_17263 = new List<string>(count_0_17263);
-        for (var i_0_17263 = 0; i_0_17263 < count_0_17263; i_0_17263++)
+        var count_0_99782 = reader.ReadInt32();
+        var list_0_99782 = new List<string>(count_0_99782);
+        for (var i_0_99782 = 0; i_0_99782 < count_0_99782; i_0_99782++)
         {
-            list_0_17263.Add(reader.ReadString());
+            list_0_99782.Add(reader.ReadString());
         }
-        obj.PrevValue = list_0_17263;
+        obj.PrevValue = list_0_99782;
         _ = reader.ReadUInt32();
-        var count_0_71010 = reader.ReadInt32();
-        var list_0_71010 = new List<string>(count_0_71010);
-        for (var i_0_71010 = 0; i_0_71010 < count_0_71010; i_0_71010++)
+        var count_0_54921 = reader.ReadInt32();
+        var list_0_54921 = new List<string>(count_0_54921);
+        for (var i_0_54921 = 0; i_0_54921 < count_0_54921; i_0_54921++)
         {
-            list_0_71010.Add(reader.ReadString());
+            list_0_54921.Add(reader.ReadString());
         }
-        obj.NewValue = list_0_71010;
+        obj.NewValue = list_0_54921;
         return obj;
     }
 }
@@ -35267,29 +35267,29 @@ public sealed class ChannelsAdminLogResults : IChannelsAdminLogResults
     {
         var obj = new ChannelsAdminLogResults();
         _ = reader.ReadUInt32();
-        var count_0_81980 = reader.ReadInt32();
-        var list_0_81980 = new List<IChannelAdminLogEvent>(count_0_81980);
-        for (var i_0_81980 = 0; i_0_81980 < count_0_81980; i_0_81980++)
+        var count_0_1526 = reader.ReadInt32();
+        var list_0_1526 = new List<IChannelAdminLogEvent>(count_0_1526);
+        for (var i_0_1526 = 0; i_0_1526 < count_0_1526; i_0_1526++)
         {
-            list_0_81980.Add((IChannelAdminLogEvent)TLRegistry.Read(reader));
+            list_0_1526.Add((IChannelAdminLogEvent)TLRegistry.Read(reader));
         }
-        obj.Events = list_0_81980;
+        obj.Events = list_0_1526;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -35441,21 +35441,21 @@ public sealed class MessagesFavedStickers : IMessagesFavedStickers
         var obj = new MessagesFavedStickers();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_18392 = reader.ReadInt32();
-        var list_0_18392 = new List<IStickerPack>(count_0_18392);
-        for (var i_0_18392 = 0; i_0_18392 < count_0_18392; i_0_18392++)
+        var count_0_6330 = reader.ReadInt32();
+        var list_0_6330 = new List<IStickerPack>(count_0_6330);
+        for (var i_0_6330 = 0; i_0_6330 < count_0_6330; i_0_6330++)
         {
-            list_0_18392.Add((IStickerPack)TLRegistry.Read(reader));
+            list_0_6330.Add((IStickerPack)TLRegistry.Read(reader));
         }
-        obj.Packs = list_0_18392;
+        obj.Packs = list_0_6330;
         _ = reader.ReadUInt32();
-        var count_0_90835 = reader.ReadInt32();
-        var list_0_90835 = new List<IDocument>(count_0_90835);
-        for (var i_0_90835 = 0; i_0_90835 < count_0_90835; i_0_90835++)
+        var count_0_5288 = reader.ReadInt32();
+        var list_0_5288 = new List<IDocument>(count_0_5288);
+        for (var i_0_5288 = 0; i_0_5288 < count_0_5288; i_0_5288++)
         {
-            list_0_90835.Add((IDocument)TLRegistry.Read(reader));
+            list_0_5288.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Stickers = list_0_90835;
+        obj.Stickers = list_0_5288;
         return obj;
     }
 }
@@ -35601,29 +35601,29 @@ public sealed class HelpRecentMeUrls : IHelpRecentMeUrls
     {
         var obj = new HelpRecentMeUrls();
         _ = reader.ReadUInt32();
-        var count_0_86550 = reader.ReadInt32();
-        var list_0_86550 = new List<IRecentMeUrl>(count_0_86550);
-        for (var i_0_86550 = 0; i_0_86550 < count_0_86550; i_0_86550++)
+        var count_0_74718 = reader.ReadInt32();
+        var list_0_74718 = new List<IRecentMeUrl>(count_0_74718);
+        for (var i_0_74718 = 0; i_0_74718 < count_0_74718; i_0_74718++)
         {
-            list_0_86550.Add((IRecentMeUrl)TLRegistry.Read(reader));
+            list_0_74718.Add((IRecentMeUrl)TLRegistry.Read(reader));
         }
-        obj.Urls = list_0_86550;
+        obj.Urls = list_0_74718;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -35666,13 +35666,13 @@ public sealed class InputSingleMedia : IInputSingleMedia
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         return obj;
     }
@@ -35748,21 +35748,21 @@ public sealed class AccountWebAuthorizations : IAccountWebAuthorizations
     {
         var obj = new AccountWebAuthorizations();
         _ = reader.ReadUInt32();
-        var count_0_92413 = reader.ReadInt32();
-        var list_0_92413 = new List<IWebAuthorization>(count_0_92413);
-        for (var i_0_92413 = 0; i_0_92413 < count_0_92413; i_0_92413++)
+        var count_0_67542 = reader.ReadInt32();
+        var list_0_67542 = new List<IWebAuthorization>(count_0_67542);
+        for (var i_0_67542 = 0; i_0_67542 < count_0_67542; i_0_67542++)
         {
-            list_0_92413.Add((IWebAuthorization)TLRegistry.Read(reader));
+            list_0_67542.Add((IWebAuthorization)TLRegistry.Read(reader));
         }
-        obj.Authorizations = list_0_92413;
+        obj.Authorizations = list_0_67542;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -35996,13 +35996,13 @@ public sealed class MessagesFoundStickerSets : IMessagesFoundStickerSets
         var obj = new MessagesFoundStickerSets();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_30095 = reader.ReadInt32();
-        var list_0_30095 = new List<IStickerSetCovered>(count_0_30095);
-        for (var i_0_30095 = 0; i_0_30095 < count_0_30095; i_0_30095++)
+        var count_0_78323 = reader.ReadInt32();
+        var list_0_78323 = new List<IStickerSetCovered>(count_0_78323);
+        for (var i_0_78323 = 0; i_0_78323 < count_0_78323; i_0_78323++)
         {
-            list_0_30095.Add((IStickerSetCovered)TLRegistry.Read(reader));
+            list_0_78323.Add((IStickerSetCovered)TLRegistry.Read(reader));
         }
-        obj.Sets = list_0_30095;
+        obj.Sets = list_0_78323;
         return obj;
     }
 }
@@ -36563,24 +36563,24 @@ public sealed class SecureValue : ISecureValue
         if ((flags & (1 << 6)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_17670 = reader.ReadInt32();
-            var list_0_17670 = new List<ISecureFile>(count_0_17670);
-            for (var i_0_17670 = 0; i_0_17670 < count_0_17670; i_0_17670++)
+            var count_0_67671 = reader.ReadInt32();
+            var list_0_67671 = new List<ISecureFile>(count_0_67671);
+            for (var i_0_67671 = 0; i_0_67671 < count_0_67671; i_0_67671++)
             {
-                list_0_17670.Add((ISecureFile)TLRegistry.Read(reader));
+                list_0_67671.Add((ISecureFile)TLRegistry.Read(reader));
             }
-            obj.Translation = list_0_17670;
+            obj.Translation = list_0_67671;
         }
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_35578 = reader.ReadInt32();
-            var list_0_35578 = new List<ISecureFile>(count_0_35578);
-            for (var i_0_35578 = 0; i_0_35578 < count_0_35578; i_0_35578++)
+            var count_0_57061 = reader.ReadInt32();
+            var list_0_57061 = new List<ISecureFile>(count_0_57061);
+            for (var i_0_57061 = 0; i_0_57061 < count_0_57061; i_0_57061++)
             {
-                list_0_35578.Add((ISecureFile)TLRegistry.Read(reader));
+                list_0_57061.Add((ISecureFile)TLRegistry.Read(reader));
             }
-            obj.Files = list_0_35578;
+            obj.Files = list_0_57061;
         }
         if ((flags & (1 << 5)) != 0)
         {
@@ -36680,24 +36680,24 @@ public sealed class InputSecureValue : IInputSecureValue
         if ((flags & (1 << 6)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_17670 = reader.ReadInt32();
-            var list_0_17670 = new List<IInputSecureFile>(count_0_17670);
-            for (var i_0_17670 = 0; i_0_17670 < count_0_17670; i_0_17670++)
+            var count_0_67671 = reader.ReadInt32();
+            var list_0_67671 = new List<IInputSecureFile>(count_0_67671);
+            for (var i_0_67671 = 0; i_0_67671 < count_0_67671; i_0_67671++)
             {
-                list_0_17670.Add((IInputSecureFile)TLRegistry.Read(reader));
+                list_0_67671.Add((IInputSecureFile)TLRegistry.Read(reader));
             }
-            obj.Translation = list_0_17670;
+            obj.Translation = list_0_67671;
         }
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_35578 = reader.ReadInt32();
-            var list_0_35578 = new List<IInputSecureFile>(count_0_35578);
-            for (var i_0_35578 = 0; i_0_35578 < count_0_35578; i_0_35578++)
+            var count_0_57061 = reader.ReadInt32();
+            var list_0_57061 = new List<IInputSecureFile>(count_0_57061);
+            for (var i_0_57061 = 0; i_0_57061 < count_0_57061; i_0_57061++)
             {
-                list_0_35578.Add((IInputSecureFile)TLRegistry.Read(reader));
+                list_0_57061.Add((IInputSecureFile)TLRegistry.Read(reader));
             }
-            obj.Files = list_0_35578;
+            obj.Files = list_0_57061;
         }
         if ((flags & (1 << 5)) != 0)
         {
@@ -36882,13 +36882,13 @@ public sealed class SecureValueErrorFiles : ISecureValueError
         var obj = new SecureValueErrorFiles();
         obj.Type = (ISecureValueType)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_75051 = reader.ReadInt32();
-        var list_0_75051 = new List<byte[]>(count_0_75051);
-        for (var i_0_75051 = 0; i_0_75051 < count_0_75051; i_0_75051++)
+        var count_0_45125 = reader.ReadInt32();
+        var list_0_45125 = new List<byte[]>(count_0_45125);
+        for (var i_0_45125 = 0; i_0_45125 < count_0_45125; i_0_45125++)
         {
-            list_0_75051.Add(reader.ReadBytes());
+            list_0_45125.Add(reader.ReadBytes());
         }
-        obj.FileHash = list_0_75051;
+        obj.FileHash = list_0_45125;
         obj.Text = reader.ReadString();
         return obj;
     }
@@ -36969,13 +36969,13 @@ public sealed class SecureValueErrorTranslationFiles : ISecureValueError
         var obj = new SecureValueErrorTranslationFiles();
         obj.Type = (ISecureValueType)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_75051 = reader.ReadInt32();
-        var list_0_75051 = new List<byte[]>(count_0_75051);
-        for (var i_0_75051 = 0; i_0_75051 < count_0_75051; i_0_75051++)
+        var count_0_45125 = reader.ReadInt32();
+        var list_0_45125 = new List<byte[]>(count_0_45125);
+        for (var i_0_45125 = 0; i_0_45125 < count_0_45125; i_0_45125++)
         {
-            list_0_75051.Add(reader.ReadBytes());
+            list_0_45125.Add(reader.ReadBytes());
         }
-        obj.FileHash = list_0_75051;
+        obj.FileHash = list_0_45125;
         obj.Text = reader.ReadString();
         return obj;
     }
@@ -37056,37 +37056,37 @@ public sealed class AccountAuthorizationForm : IAccountAuthorizationForm
         var obj = new AccountAuthorizationForm();
         var flags = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_68078 = reader.ReadInt32();
-        var list_0_68078 = new List<ISecureRequiredType>(count_0_68078);
-        for (var i_0_68078 = 0; i_0_68078 < count_0_68078; i_0_68078++)
+        var count_0_53072 = reader.ReadInt32();
+        var list_0_53072 = new List<ISecureRequiredType>(count_0_53072);
+        for (var i_0_53072 = 0; i_0_53072 < count_0_53072; i_0_53072++)
         {
-            list_0_68078.Add((ISecureRequiredType)TLRegistry.Read(reader));
+            list_0_53072.Add((ISecureRequiredType)TLRegistry.Read(reader));
         }
-        obj.RequiredTypes = list_0_68078;
+        obj.RequiredTypes = list_0_53072;
         _ = reader.ReadUInt32();
-        var count_0_33749 = reader.ReadInt32();
-        var list_0_33749 = new List<ISecureValue>(count_0_33749);
-        for (var i_0_33749 = 0; i_0_33749 < count_0_33749; i_0_33749++)
+        var count_0_98316 = reader.ReadInt32();
+        var list_0_98316 = new List<ISecureValue>(count_0_98316);
+        for (var i_0_98316 = 0; i_0_98316 < count_0_98316; i_0_98316++)
         {
-            list_0_33749.Add((ISecureValue)TLRegistry.Read(reader));
+            list_0_98316.Add((ISecureValue)TLRegistry.Read(reader));
         }
-        obj.Values = list_0_33749;
+        obj.Values = list_0_98316;
         _ = reader.ReadUInt32();
-        var count_0_52999 = reader.ReadInt32();
-        var list_0_52999 = new List<ISecureValueError>(count_0_52999);
-        for (var i_0_52999 = 0; i_0_52999 < count_0_52999; i_0_52999++)
+        var count_0_10417 = reader.ReadInt32();
+        var list_0_10417 = new List<ISecureValueError>(count_0_10417);
+        for (var i_0_10417 = 0; i_0_10417 < count_0_10417; i_0_10417++)
         {
-            list_0_52999.Add((ISecureValueError)TLRegistry.Read(reader));
+            list_0_10417.Add((ISecureValueError)TLRegistry.Read(reader));
         }
-        obj.Errors = list_0_52999;
+        obj.Errors = list_0_10417;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         if ((flags & (1 << 0)) != 0)
         {
             obj.PrivacyPolicyUrl = reader.ReadString();
@@ -37168,13 +37168,13 @@ public sealed class HelpDeepLinkInfo : IHelpDeepLinkInfo
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         return obj;
     }
@@ -37442,13 +37442,13 @@ public sealed class SecureRequiredTypeOneOf : ISecureRequiredType
     {
         var obj = new SecureRequiredTypeOneOf();
         _ = reader.ReadUInt32();
-        var count_0_96667 = reader.ReadInt32();
-        var list_0_96667 = new List<ISecureRequiredType>(count_0_96667);
-        for (var i_0_96667 = 0; i_0_96667 < count_0_96667; i_0_96667++)
+        var count_0_25688 = reader.ReadInt32();
+        var list_0_25688 = new List<ISecureRequiredType>(count_0_25688);
+        for (var i_0_25688 = 0; i_0_25688 < count_0_25688; i_0_25688++)
         {
-            list_0_96667.Add((ISecureRequiredType)TLRegistry.Read(reader));
+            list_0_25688.Add((ISecureRequiredType)TLRegistry.Read(reader));
         }
-        obj.Types = list_0_96667;
+        obj.Types = list_0_25688;
         return obj;
     }
 }
@@ -37634,13 +37634,13 @@ public sealed class JsonArray : IJSONValue
     {
         var obj = new JsonArray();
         _ = reader.ReadUInt32();
-        var count_0_46763 = reader.ReadInt32();
-        var list_0_46763 = new List<IJSONValue>(count_0_46763);
-        for (var i_0_46763 = 0; i_0_46763 < count_0_46763; i_0_46763++)
+        var count_0_2683 = reader.ReadInt32();
+        var list_0_2683 = new List<IJSONValue>(count_0_2683);
+        for (var i_0_2683 = 0; i_0_2683 < count_0_2683; i_0_2683++)
         {
-            list_0_46763.Add((IJSONValue)TLRegistry.Read(reader));
+            list_0_2683.Add((IJSONValue)TLRegistry.Read(reader));
         }
-        obj.Value = list_0_46763;
+        obj.Value = list_0_2683;
         return obj;
     }
 }
@@ -37665,13 +37665,13 @@ public sealed class JsonObject : IJSONValue
     {
         var obj = new JsonObject();
         _ = reader.ReadUInt32();
-        var count_0_46763 = reader.ReadInt32();
-        var list_0_46763 = new List<IJSONObjectValue>(count_0_46763);
-        for (var i_0_46763 = 0; i_0_46763 < count_0_46763; i_0_46763++)
+        var count_0_2683 = reader.ReadInt32();
+        var list_0_2683 = new List<IJSONObjectValue>(count_0_2683);
+        for (var i_0_2683 = 0; i_0_2683 < count_0_2683; i_0_2683++)
         {
-            list_0_46763.Add((IJSONObjectValue)TLRegistry.Read(reader));
+            list_0_2683.Add((IJSONObjectValue)TLRegistry.Read(reader));
         }
-        obj.Value = list_0_46763;
+        obj.Value = list_0_2683;
         return obj;
     }
 }
@@ -37760,13 +37760,13 @@ public sealed class PageTableRow : IPageTableRow
     {
         var obj = new PageTableRow();
         _ = reader.ReadUInt32();
-        var count_0_31250 = reader.ReadInt32();
-        var list_0_31250 = new List<IPageTableCell>(count_0_31250);
-        for (var i_0_31250 = 0; i_0_31250 < count_0_31250; i_0_31250++)
+        var count_0_64518 = reader.ReadInt32();
+        var list_0_64518 = new List<IPageTableCell>(count_0_64518);
+        for (var i_0_64518 = 0; i_0_64518 < count_0_64518; i_0_64518++)
         {
-            list_0_31250.Add((IPageTableCell)TLRegistry.Read(reader));
+            list_0_64518.Add((IPageTableCell)TLRegistry.Read(reader));
         }
-        obj.Cells = list_0_31250;
+        obj.Cells = list_0_64518;
         return obj;
     }
 }
@@ -37850,13 +37850,13 @@ public sealed class PageListItemBlocks : IPageListItem
         obj.Checkbox = (flags & (1 << 0)) != 0;
         obj.Checked = (flags & (1 << 1)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<IPageBlock>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<IPageBlock>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_77298.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         return obj;
     }
 }
@@ -37970,13 +37970,13 @@ public sealed class PageListOrderedItemBlocks : IPageListOrderedItem
             obj.Num = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<IPageBlock>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<IPageBlock>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_77298.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         if ((flags & (1 << 3)) != 0)
         {
             obj.Value = reader.ReadInt32();
@@ -38119,29 +38119,29 @@ public sealed class Page : IPage
         obj.V2 = (flags & (1 << 2)) != 0;
         obj.Url = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<IPageBlock>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<IPageBlock>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_77298.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         _ = reader.ReadUInt32();
-        var count_0_3811 = reader.ReadInt32();
-        var list_0_3811 = new List<IPhoto>(count_0_3811);
-        for (var i_0_3811 = 0; i_0_3811 < count_0_3811; i_0_3811++)
+        var count_0_75993 = reader.ReadInt32();
+        var list_0_75993 = new List<IPhoto>(count_0_75993);
+        for (var i_0_75993 = 0; i_0_75993 < count_0_75993; i_0_75993++)
         {
-            list_0_3811.Add((IPhoto)TLRegistry.Read(reader));
+            list_0_75993.Add((IPhoto)TLRegistry.Read(reader));
         }
-        obj.Photos = list_0_3811;
+        obj.Photos = list_0_75993;
         _ = reader.ReadUInt32();
-        var count_0_66958 = reader.ReadInt32();
-        var list_0_66958 = new List<IDocument>(count_0_66958);
-        for (var i_0_66958 = 0; i_0_66958 < count_0_66958; i_0_66958++)
+        var count_0_3927 = reader.ReadInt32();
+        var list_0_3927 = new List<IDocument>(count_0_3927);
+        for (var i_0_3927 = 0; i_0_3927 < count_0_3927; i_0_3927++)
         {
-            list_0_66958.Add((IDocument)TLRegistry.Read(reader));
+            list_0_3927.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Documents = list_0_66958;
+        obj.Documents = list_0_3927;
         if ((flags & (1 << 3)) != 0)
         {
             obj.Views = reader.ReadInt32();
@@ -38212,13 +38212,13 @@ public sealed class HelpUserInfo : IHelpUserInfo
         var obj = new HelpUserInfo();
         obj.Message = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_61607 = reader.ReadInt32();
-        var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-        for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+        var count_0_19911 = reader.ReadInt32();
+        var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+        for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
         {
-            list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+            list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
         }
-        obj.Entities = list_0_61607;
+        obj.Entities = list_0_19911;
         obj.Author = reader.ReadString();
         obj.Date = reader.ReadInt32();
         return obj;
@@ -38396,13 +38396,13 @@ public sealed class Poll : IPoll
         obj.SubscribersOnly = (flags & (1 << 11)) != 0;
         obj.Question = (ITextWithEntities)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_35786 = reader.ReadInt32();
-        var list_0_35786 = new List<IPollAnswer>(count_0_35786);
-        for (var i_0_35786 = 0; i_0_35786 < count_0_35786; i_0_35786++)
+        var count_0_90987 = reader.ReadInt32();
+        var list_0_90987 = new List<IPollAnswer>(count_0_90987);
+        for (var i_0_90987 = 0; i_0_90987 < count_0_90987; i_0_90987++)
         {
-            list_0_35786.Add((IPollAnswer)TLRegistry.Read(reader));
+            list_0_90987.Add((IPollAnswer)TLRegistry.Read(reader));
         }
-        obj.Answers = list_0_35786;
+        obj.Answers = list_0_90987;
         if ((flags & (1 << 4)) != 0)
         {
             obj.ClosePeriod = reader.ReadInt32();
@@ -38414,13 +38414,13 @@ public sealed class Poll : IPoll
         if ((flags & (1 << 12)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_95152 = reader.ReadInt32();
-            var list_0_95152 = new List<string>(count_0_95152);
-            for (var i_0_95152 = 0; i_0_95152 < count_0_95152; i_0_95152++)
+            var count_0_6090 = reader.ReadInt32();
+            var list_0_6090 = new List<string>(count_0_6090);
+            for (var i_0_6090 = 0; i_0_6090 < count_0_6090; i_0_6090++)
             {
-                list_0_95152.Add(reader.ReadString());
+                list_0_6090.Add(reader.ReadString());
             }
-            obj.CountriesIso2 = list_0_95152;
+            obj.CountriesIso2 = list_0_6090;
         }
         obj.Hash = reader.ReadInt64();
         return obj;
@@ -38475,13 +38475,13 @@ public sealed class PollAnswerVoters : IPollAnswerVoters
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_84009 = reader.ReadInt32();
-            var list_0_84009 = new List<IPeer>(count_0_84009);
-            for (var i_0_84009 = 0; i_0_84009 < count_0_84009; i_0_84009++)
+            var count_0_59401 = reader.ReadInt32();
+            var list_0_59401 = new List<IPeer>(count_0_59401);
+            for (var i_0_59401 = 0; i_0_59401 < count_0_59401; i_0_59401++)
             {
-                list_0_84009.Add((IPeer)TLRegistry.Read(reader));
+                list_0_59401.Add((IPeer)TLRegistry.Read(reader));
             }
-            obj.RecentVoters = list_0_84009;
+            obj.RecentVoters = list_0_59401;
         }
         return obj;
     }
@@ -38565,13 +38565,13 @@ public sealed class PollResults : IPollResults
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_96659 = reader.ReadInt32();
-            var list_0_96659 = new List<IPollAnswerVoters>(count_0_96659);
-            for (var i_0_96659 = 0; i_0_96659 < count_0_96659; i_0_96659++)
+            var count_0_23357 = reader.ReadInt32();
+            var list_0_23357 = new List<IPollAnswerVoters>(count_0_23357);
+            for (var i_0_23357 = 0; i_0_23357 < count_0_23357; i_0_23357++)
             {
-                list_0_96659.Add((IPollAnswerVoters)TLRegistry.Read(reader));
+                list_0_23357.Add((IPollAnswerVoters)TLRegistry.Read(reader));
             }
-            obj.Results = list_0_96659;
+            obj.Results = list_0_23357;
         }
         if ((flags & (1 << 2)) != 0)
         {
@@ -38580,13 +38580,13 @@ public sealed class PollResults : IPollResults
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_84009 = reader.ReadInt32();
-            var list_0_84009 = new List<IPeer>(count_0_84009);
-            for (var i_0_84009 = 0; i_0_84009 < count_0_84009; i_0_84009++)
+            var count_0_59401 = reader.ReadInt32();
+            var list_0_59401 = new List<IPeer>(count_0_59401);
+            for (var i_0_59401 = 0; i_0_59401 < count_0_59401; i_0_59401++)
             {
-                list_0_84009.Add((IPeer)TLRegistry.Read(reader));
+                list_0_59401.Add((IPeer)TLRegistry.Read(reader));
             }
-            obj.RecentVoters = list_0_84009;
+            obj.RecentVoters = list_0_59401;
         }
         if ((flags & (1 << 4)) != 0)
         {
@@ -38595,13 +38595,13 @@ public sealed class PollResults : IPollResults
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_97600 = reader.ReadInt32();
-            var list_0_97600 = new List<IMessageEntity>(count_0_97600);
-            for (var i_0_97600 = 0; i_0_97600 < count_0_97600; i_0_97600++)
+            var count_0_70150 = reader.ReadInt32();
+            var list_0_70150 = new List<IMessageEntity>(count_0_70150);
+            for (var i_0_70150 = 0; i_0_70150 < count_0_70150; i_0_70150++)
             {
-                list_0_97600.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_70150.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.SolutionEntities = list_0_97600;
+            obj.SolutionEntities = list_0_70150;
         }
         if ((flags & (1 << 5)) != 0)
         {
@@ -38915,13 +38915,13 @@ public sealed class AccountWallPapers : IAccountWallPapers
         var obj = new AccountWallPapers();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_70194 = reader.ReadInt32();
-        var list_0_70194 = new List<IWallPaper>(count_0_70194);
-        for (var i_0_70194 = 0; i_0_70194 < count_0_70194; i_0_70194++)
+        var count_0_91049 = reader.ReadInt32();
+        var list_0_91049 = new List<IWallPaper>(count_0_91049);
+        for (var i_0_91049 = 0; i_0_91049 < count_0_91049; i_0_91049++)
         {
-            list_0_70194.Add((IWallPaper)TLRegistry.Read(reader));
+            list_0_91049.Add((IWallPaper)TLRegistry.Read(reader));
         }
-        obj.Wallpapers = list_0_70194;
+        obj.Wallpapers = list_0_91049;
         return obj;
     }
 }
@@ -38985,13 +38985,13 @@ public sealed class CodeSettings : ICodeSettings
         if ((flags & (1 << 6)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_97457 = reader.ReadInt32();
-            var list_0_97457 = new List<byte[]>(count_0_97457);
-            for (var i_0_97457 = 0; i_0_97457 < count_0_97457; i_0_97457++)
+            var count_0_38671 = reader.ReadInt32();
+            var list_0_38671 = new List<byte[]>(count_0_38671);
+            for (var i_0_38671 = 0; i_0_38671 < count_0_38671; i_0_38671++)
             {
-                list_0_97457.Add(reader.ReadBytes());
+                list_0_38671.Add(reader.ReadBytes());
             }
-            obj.LogoutTokens = list_0_97457;
+            obj.LogoutTokens = list_0_38671;
         }
         if ((flags & (1 << 8)) != 0)
         {
@@ -39200,13 +39200,13 @@ public sealed class EmojiKeyword : IEmojiKeyword
         var obj = new EmojiKeyword();
         obj.Keyword = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_67395 = reader.ReadInt32();
-        var list_0_67395 = new List<string>(count_0_67395);
-        for (var i_0_67395 = 0; i_0_67395 < count_0_67395; i_0_67395++)
+        var count_0_69489 = reader.ReadInt32();
+        var list_0_69489 = new List<string>(count_0_69489);
+        for (var i_0_69489 = 0; i_0_69489 < count_0_69489; i_0_69489++)
         {
-            list_0_67395.Add(reader.ReadString());
+            list_0_69489.Add(reader.ReadString());
         }
-        obj.Emoticons = list_0_67395;
+        obj.Emoticons = list_0_69489;
         return obj;
     }
 }
@@ -39234,13 +39234,13 @@ public sealed class EmojiKeywordDeleted : IEmojiKeyword
         var obj = new EmojiKeywordDeleted();
         obj.Keyword = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_67395 = reader.ReadInt32();
-        var list_0_67395 = new List<string>(count_0_67395);
-        for (var i_0_67395 = 0; i_0_67395 < count_0_67395; i_0_67395++)
+        var count_0_69489 = reader.ReadInt32();
+        var list_0_69489 = new List<string>(count_0_69489);
+        for (var i_0_69489 = 0; i_0_69489 < count_0_69489; i_0_69489++)
         {
-            list_0_67395.Add(reader.ReadString());
+            list_0_69489.Add(reader.ReadString());
         }
-        obj.Emoticons = list_0_67395;
+        obj.Emoticons = list_0_69489;
         return obj;
     }
 }
@@ -39274,13 +39274,13 @@ public sealed class EmojiKeywordsDifference : IEmojiKeywordsDifference
         obj.FromVersion = reader.ReadInt32();
         obj.Version = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_19649 = reader.ReadInt32();
-        var list_0_19649 = new List<IEmojiKeyword>(count_0_19649);
-        for (var i_0_19649 = 0; i_0_19649 < count_0_19649; i_0_19649++)
+        var count_0_10292 = reader.ReadInt32();
+        var list_0_10292 = new List<IEmojiKeyword>(count_0_10292);
+        for (var i_0_10292 = 0; i_0_10292 < count_0_10292; i_0_10292++)
         {
-            list_0_19649.Add((IEmojiKeyword)TLRegistry.Read(reader));
+            list_0_10292.Add((IEmojiKeyword)TLRegistry.Read(reader));
         }
-        obj.Keywords = list_0_19649;
+        obj.Keywords = list_0_10292;
         return obj;
     }
 }
@@ -39553,13 +39553,13 @@ public sealed class UrlAuthResultRequest : IUrlAuthResult
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_78213 = reader.ReadInt32();
-            var list_0_78213 = new List<string>(count_0_78213);
-            for (var i_0_78213 = 0; i_0_78213 < count_0_78213; i_0_78213++)
+            var count_0_4009 = reader.ReadInt32();
+            var list_0_4009 = new List<string>(count_0_4009);
+            for (var i_0_4009 = 0; i_0_4009 < count_0_4009; i_0_4009++)
             {
-                list_0_78213.Add(reader.ReadString());
+                list_0_4009.Add(reader.ReadString());
             }
-            obj.MatchCodes = list_0_78213;
+            obj.MatchCodes = list_0_4009;
         }
         if ((flags & (1 << 4)) != 0)
         {
@@ -39846,13 +39846,13 @@ public sealed class Theme : ITheme
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_36286 = reader.ReadInt32();
-            var list_0_36286 = new List<IThemeSettings>(count_0_36286);
-            for (var i_0_36286 = 0; i_0_36286 < count_0_36286; i_0_36286++)
+            var count_0_75280 = reader.ReadInt32();
+            var list_0_75280 = new List<IThemeSettings>(count_0_75280);
+            for (var i_0_75280 = 0; i_0_75280 < count_0_75280; i_0_75280++)
             {
-                list_0_36286.Add((IThemeSettings)TLRegistry.Read(reader));
+                list_0_75280.Add((IThemeSettings)TLRegistry.Read(reader));
             }
-            obj.Settings = list_0_36286;
+            obj.Settings = list_0_75280;
         }
         if ((flags & (1 << 6)) != 0)
         {
@@ -39905,13 +39905,13 @@ public sealed class AccountThemes : IAccountThemes
         var obj = new AccountThemes();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_85355 = reader.ReadInt32();
-        var list_0_85355 = new List<ITheme>(count_0_85355);
-        for (var i_0_85355 = 0; i_0_85355 < count_0_85355; i_0_85355++)
+        var count_0_9554 = reader.ReadInt32();
+        var list_0_9554 = new List<ITheme>(count_0_9554);
+        for (var i_0_9554 = 0; i_0_9554 < count_0_9554; i_0_9554++)
         {
-            list_0_85355.Add((ITheme)TLRegistry.Read(reader));
+            list_0_9554.Add((ITheme)TLRegistry.Read(reader));
         }
-        obj.Themes = list_0_85355;
+        obj.Themes = list_0_9554;
         return obj;
     }
 }
@@ -40038,29 +40038,29 @@ public sealed class MessagesInactiveChats : IMessagesInactiveChats
     {
         var obj = new MessagesInactiveChats();
         _ = reader.ReadUInt32();
-        var count_0_45940 = reader.ReadInt32();
-        var list_0_45940 = new List<int>(count_0_45940);
-        for (var i_0_45940 = 0; i_0_45940 < count_0_45940; i_0_45940++)
+        var count_0_15854 = reader.ReadInt32();
+        var list_0_15854 = new List<int>(count_0_15854);
+        for (var i_0_15854 = 0; i_0_15854 < count_0_15854; i_0_15854++)
         {
-            list_0_45940.Add(reader.ReadInt32());
+            list_0_15854.Add(reader.ReadInt32());
         }
-        obj.Dates = list_0_45940;
+        obj.Dates = list_0_15854;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -40205,13 +40205,13 @@ public sealed class InputThemeSettings : IInputThemeSettings
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_62723 = reader.ReadInt32();
-            var list_0_62723 = new List<int>(count_0_62723);
-            for (var i_0_62723 = 0; i_0_62723 < count_0_62723; i_0_62723++)
+            var count_0_62053 = reader.ReadInt32();
+            var list_0_62053 = new List<int>(count_0_62053);
+            for (var i_0_62053 = 0; i_0_62053 < count_0_62053; i_0_62053++)
             {
-                list_0_62723.Add(reader.ReadInt32());
+                list_0_62053.Add(reader.ReadInt32());
             }
-            obj.MessageColors = list_0_62723;
+            obj.MessageColors = list_0_62053;
         }
         if ((flags & (1 << 1)) != 0)
         {
@@ -40279,13 +40279,13 @@ public sealed class ThemeSettings : IThemeSettings
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_62723 = reader.ReadInt32();
-            var list_0_62723 = new List<int>(count_0_62723);
-            for (var i_0_62723 = 0; i_0_62723 < count_0_62723; i_0_62723++)
+            var count_0_62053 = reader.ReadInt32();
+            var list_0_62053 = new List<int>(count_0_62053);
+            for (var i_0_62053 = 0; i_0_62053 < count_0_62053; i_0_62053++)
             {
-                list_0_62723.Add(reader.ReadInt32());
+                list_0_62053.Add(reader.ReadInt32());
             }
-            obj.MessageColors = list_0_62723;
+            obj.MessageColors = list_0_62053;
         }
         if ((flags & (1 << 1)) != 0)
         {
@@ -40330,13 +40330,13 @@ public sealed class WebPageAttributeTheme : IWebPageAttribute
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_66958 = reader.ReadInt32();
-            var list_0_66958 = new List<IDocument>(count_0_66958);
-            for (var i_0_66958 = 0; i_0_66958 < count_0_66958; i_0_66958++)
+            var count_0_3927 = reader.ReadInt32();
+            var list_0_3927 = new List<IDocument>(count_0_3927);
+            for (var i_0_3927 = 0; i_0_3927 < count_0_3927; i_0_3927++)
             {
-                list_0_66958.Add((IDocument)TLRegistry.Read(reader));
+                list_0_3927.Add((IDocument)TLRegistry.Read(reader));
             }
-            obj.Documents = list_0_66958;
+            obj.Documents = list_0_3927;
         }
         if ((flags & (1 << 1)) != 0)
         {
@@ -40410,13 +40410,13 @@ public sealed class WebPageAttributeStickerSet : IWebPageAttribute
         obj.Emojis = (flags & (1 << 0)) != 0;
         obj.TextColor = (flags & (1 << 1)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_90835 = reader.ReadInt32();
-        var list_0_90835 = new List<IDocument>(count_0_90835);
-        for (var i_0_90835 = 0; i_0_90835 < count_0_90835; i_0_90835++)
+        var count_0_5288 = reader.ReadInt32();
+        var list_0_5288 = new List<IDocument>(count_0_5288);
+        for (var i_0_5288 = 0; i_0_5288 < count_0_5288; i_0_5288++)
         {
-            list_0_90835.Add((IDocument)TLRegistry.Read(reader));
+            list_0_5288.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Stickers = list_0_90835;
+        obj.Stickers = list_0_5288;
         return obj;
     }
 }
@@ -40460,13 +40460,13 @@ public sealed class WebPageAttributeStarGiftCollection : IWebPageAttribute
     {
         var obj = new WebPageAttributeStarGiftCollection();
         _ = reader.ReadUInt32();
-        var count_0_41987 = reader.ReadInt32();
-        var list_0_41987 = new List<IDocument>(count_0_41987);
-        for (var i_0_41987 = 0; i_0_41987 < count_0_41987; i_0_41987++)
+        var count_0_26179 = reader.ReadInt32();
+        var list_0_26179 = new List<IDocument>(count_0_26179);
+        for (var i_0_26179 = 0; i_0_26179 < count_0_26179; i_0_26179++)
         {
-            list_0_41987.Add((IDocument)TLRegistry.Read(reader));
+            list_0_26179.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Icons = list_0_41987;
+        obj.Icons = list_0_26179;
         return obj;
     }
 }
@@ -40558,29 +40558,29 @@ public sealed class MessagesVotesList : IMessagesVotesList
         var flags = reader.ReadInt32();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_75498 = reader.ReadInt32();
-        var list_0_75498 = new List<IMessagePeerVote>(count_0_75498);
-        for (var i_0_75498 = 0; i_0_75498 < count_0_75498; i_0_75498++)
+        var count_0_71434 = reader.ReadInt32();
+        var list_0_71434 = new List<IMessagePeerVote>(count_0_71434);
+        for (var i_0_71434 = 0; i_0_71434 < count_0_71434; i_0_71434++)
         {
-            list_0_75498.Add((IMessagePeerVote)TLRegistry.Read(reader));
+            list_0_71434.Add((IMessagePeerVote)TLRegistry.Read(reader));
         }
-        obj.Votes = list_0_75498;
+        obj.Votes = list_0_71434;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
@@ -40634,13 +40634,13 @@ public sealed class PaymentsBankCardData : IPaymentsBankCardData
         var obj = new PaymentsBankCardData();
         obj.Title = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_91505 = reader.ReadInt32();
-        var list_0_91505 = new List<IBankCardOpenUrl>(count_0_91505);
-        for (var i_0_91505 = 0; i_0_91505 < count_0_91505; i_0_91505++)
+        var count_0_15550 = reader.ReadInt32();
+        var list_0_15550 = new List<IBankCardOpenUrl>(count_0_15550);
+        for (var i_0_15550 = 0; i_0_15550 < count_0_15550; i_0_15550++)
         {
-            list_0_91505.Add((IBankCardOpenUrl)TLRegistry.Read(reader));
+            list_0_15550.Add((IBankCardOpenUrl)TLRegistry.Read(reader));
         }
-        obj.OpenUrls = list_0_91505;
+        obj.OpenUrls = list_0_15550;
         return obj;
     }
 }
@@ -40735,29 +40735,29 @@ public sealed class DialogFilter : IDialogFilter
             obj.Color = reader.ReadInt32();
         }
         _ = reader.ReadUInt32();
-        var count_0_31139 = reader.ReadInt32();
-        var list_0_31139 = new List<IInputPeer>(count_0_31139);
-        for (var i_0_31139 = 0; i_0_31139 < count_0_31139; i_0_31139++)
+        var count_0_46672 = reader.ReadInt32();
+        var list_0_46672 = new List<IInputPeer>(count_0_46672);
+        for (var i_0_46672 = 0; i_0_46672 < count_0_46672; i_0_46672++)
         {
-            list_0_31139.Add((IInputPeer)TLRegistry.Read(reader));
+            list_0_46672.Add((IInputPeer)TLRegistry.Read(reader));
         }
-        obj.PinnedPeers = list_0_31139;
+        obj.PinnedPeers = list_0_46672;
         _ = reader.ReadUInt32();
-        var count_0_94547 = reader.ReadInt32();
-        var list_0_94547 = new List<IInputPeer>(count_0_94547);
-        for (var i_0_94547 = 0; i_0_94547 < count_0_94547; i_0_94547++)
+        var count_0_11403 = reader.ReadInt32();
+        var list_0_11403 = new List<IInputPeer>(count_0_11403);
+        for (var i_0_11403 = 0; i_0_11403 < count_0_11403; i_0_11403++)
         {
-            list_0_94547.Add((IInputPeer)TLRegistry.Read(reader));
+            list_0_11403.Add((IInputPeer)TLRegistry.Read(reader));
         }
-        obj.IncludePeers = list_0_94547;
+        obj.IncludePeers = list_0_11403;
         _ = reader.ReadUInt32();
-        var count_0_96439 = reader.ReadInt32();
-        var list_0_96439 = new List<IInputPeer>(count_0_96439);
-        for (var i_0_96439 = 0; i_0_96439 < count_0_96439; i_0_96439++)
+        var count_0_12500 = reader.ReadInt32();
+        var list_0_12500 = new List<IInputPeer>(count_0_12500);
+        for (var i_0_12500 = 0; i_0_12500 < count_0_12500; i_0_12500++)
         {
-            list_0_96439.Add((IInputPeer)TLRegistry.Read(reader));
+            list_0_12500.Add((IInputPeer)TLRegistry.Read(reader));
         }
-        obj.ExcludePeers = list_0_96439;
+        obj.ExcludePeers = list_0_12500;
         return obj;
     }
 }
@@ -40840,21 +40840,21 @@ public sealed class DialogFilterChatlist : IDialogFilter
             obj.Color = reader.ReadInt32();
         }
         _ = reader.ReadUInt32();
-        var count_0_31139 = reader.ReadInt32();
-        var list_0_31139 = new List<IInputPeer>(count_0_31139);
-        for (var i_0_31139 = 0; i_0_31139 < count_0_31139; i_0_31139++)
+        var count_0_46672 = reader.ReadInt32();
+        var list_0_46672 = new List<IInputPeer>(count_0_46672);
+        for (var i_0_46672 = 0; i_0_46672 < count_0_46672; i_0_46672++)
         {
-            list_0_31139.Add((IInputPeer)TLRegistry.Read(reader));
+            list_0_46672.Add((IInputPeer)TLRegistry.Read(reader));
         }
-        obj.PinnedPeers = list_0_31139;
+        obj.PinnedPeers = list_0_46672;
         _ = reader.ReadUInt32();
-        var count_0_94547 = reader.ReadInt32();
-        var list_0_94547 = new List<IInputPeer>(count_0_94547);
-        for (var i_0_94547 = 0; i_0_94547 < count_0_94547; i_0_94547++)
+        var count_0_11403 = reader.ReadInt32();
+        var list_0_11403 = new List<IInputPeer>(count_0_11403);
+        for (var i_0_11403 = 0; i_0_11403 < count_0_11403; i_0_11403++)
         {
-            list_0_94547.Add((IInputPeer)TLRegistry.Read(reader));
+            list_0_11403.Add((IInputPeer)TLRegistry.Read(reader));
         }
-        obj.IncludePeers = list_0_94547;
+        obj.IncludePeers = list_0_11403;
         return obj;
     }
 }
@@ -41100,13 +41100,13 @@ public sealed class StatsBroadcastStats : IStatsBroadcastStats
         obj.StoryInteractionsGraph = (IStatsGraph)TLRegistry.Read(reader);
         obj.StoryReactionsByEmotionGraph = (IStatsGraph)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_89948 = reader.ReadInt32();
-        var list_0_89948 = new List<IPostInteractionCounters>(count_0_89948);
-        for (var i_0_89948 = 0; i_0_89948 < count_0_89948; i_0_89948++)
+        var count_0_21150 = reader.ReadInt32();
+        var list_0_21150 = new List<IPostInteractionCounters>(count_0_21150);
+        for (var i_0_21150 = 0; i_0_21150 < count_0_21150; i_0_21150++)
         {
-            list_0_89948.Add((IPostInteractionCounters)TLRegistry.Read(reader));
+            list_0_21150.Add((IPostInteractionCounters)TLRegistry.Read(reader));
         }
-        obj.RecentPostsInteractions = list_0_89948;
+        obj.RecentPostsInteractions = list_0_21150;
         return obj;
     }
 }
@@ -41216,41 +41216,41 @@ public sealed class HelpPromoData : IHelpPromoData
             obj.PsaMessage = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_73741 = reader.ReadInt32();
-        var list_0_73741 = new List<string>(count_0_73741);
-        for (var i_0_73741 = 0; i_0_73741 < count_0_73741; i_0_73741++)
+        var count_0_52282 = reader.ReadInt32();
+        var list_0_52282 = new List<string>(count_0_52282);
+        for (var i_0_52282 = 0; i_0_52282 < count_0_52282; i_0_52282++)
         {
-            list_0_73741.Add(reader.ReadString());
+            list_0_52282.Add(reader.ReadString());
         }
-        obj.PendingSuggestions = list_0_73741;
+        obj.PendingSuggestions = list_0_52282;
         _ = reader.ReadUInt32();
-        var count_0_62439 = reader.ReadInt32();
-        var list_0_62439 = new List<string>(count_0_62439);
-        for (var i_0_62439 = 0; i_0_62439 < count_0_62439; i_0_62439++)
+        var count_0_19917 = reader.ReadInt32();
+        var list_0_19917 = new List<string>(count_0_19917);
+        for (var i_0_19917 = 0; i_0_19917 < count_0_19917; i_0_19917++)
         {
-            list_0_62439.Add(reader.ReadString());
+            list_0_19917.Add(reader.ReadString());
         }
-        obj.DismissedSuggestions = list_0_62439;
+        obj.DismissedSuggestions = list_0_19917;
         if ((flags & (1 << 4)) != 0)
         {
             obj.CustomPendingSuggestion = (IPendingSuggestion)TLRegistry.Read(reader);
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -41319,13 +41319,13 @@ public sealed class VideoSizeEmojiMarkup : IVideoSize
         var obj = new VideoSizeEmojiMarkup();
         obj.EmojiId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_25077 = reader.ReadInt32();
-        var list_0_25077 = new List<int>(count_0_25077);
-        for (var i_0_25077 = 0; i_0_25077 < count_0_25077; i_0_25077++)
+        var count_0_191 = reader.ReadInt32();
+        var list_0_191 = new List<int>(count_0_191);
+        for (var i_0_191 = 0; i_0_191 < count_0_191; i_0_191++)
         {
-            list_0_25077.Add(reader.ReadInt32());
+            list_0_191.Add(reader.ReadInt32());
         }
-        obj.BackgroundColors = list_0_25077;
+        obj.BackgroundColors = list_0_191;
         return obj;
     }
 }
@@ -41356,13 +41356,13 @@ public sealed class VideoSizeStickerMarkup : IVideoSize
         obj.Stickerset = (IInputStickerSet)TLRegistry.Read(reader);
         obj.StickerId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_25077 = reader.ReadInt32();
-        var list_0_25077 = new List<int>(count_0_25077);
-        for (var i_0_25077 = 0; i_0_25077 < count_0_25077; i_0_25077++)
+        var count_0_191 = reader.ReadInt32();
+        var list_0_191 = new List<int>(count_0_191);
+        for (var i_0_191 = 0; i_0_191 < count_0_191; i_0_191++)
         {
-            list_0_25077.Add(reader.ReadInt32());
+            list_0_191.Add(reader.ReadInt32());
         }
-        obj.BackgroundColors = list_0_25077;
+        obj.BackgroundColors = list_0_191;
         return obj;
     }
 }
@@ -41522,37 +41522,37 @@ public sealed class StatsMegagroupStats : IStatsMegagroupStats
         obj.TopHoursGraph = (IStatsGraph)TLRegistry.Read(reader);
         obj.WeekdaysGraph = (IStatsGraph)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_39603 = reader.ReadInt32();
-        var list_0_39603 = new List<IStatsGroupTopPoster>(count_0_39603);
-        for (var i_0_39603 = 0; i_0_39603 < count_0_39603; i_0_39603++)
+        var count_0_23341 = reader.ReadInt32();
+        var list_0_23341 = new List<IStatsGroupTopPoster>(count_0_23341);
+        for (var i_0_23341 = 0; i_0_23341 < count_0_23341; i_0_23341++)
         {
-            list_0_39603.Add((IStatsGroupTopPoster)TLRegistry.Read(reader));
+            list_0_23341.Add((IStatsGroupTopPoster)TLRegistry.Read(reader));
         }
-        obj.TopPosters = list_0_39603;
+        obj.TopPosters = list_0_23341;
         _ = reader.ReadUInt32();
-        var count_0_70603 = reader.ReadInt32();
-        var list_0_70603 = new List<IStatsGroupTopAdmin>(count_0_70603);
-        for (var i_0_70603 = 0; i_0_70603 < count_0_70603; i_0_70603++)
+        var count_0_17153 = reader.ReadInt32();
+        var list_0_17153 = new List<IStatsGroupTopAdmin>(count_0_17153);
+        for (var i_0_17153 = 0; i_0_17153 < count_0_17153; i_0_17153++)
         {
-            list_0_70603.Add((IStatsGroupTopAdmin)TLRegistry.Read(reader));
+            list_0_17153.Add((IStatsGroupTopAdmin)TLRegistry.Read(reader));
         }
-        obj.TopAdmins = list_0_70603;
+        obj.TopAdmins = list_0_17153;
         _ = reader.ReadUInt32();
-        var count_0_20657 = reader.ReadInt32();
-        var list_0_20657 = new List<IStatsGroupTopInviter>(count_0_20657);
-        for (var i_0_20657 = 0; i_0_20657 < count_0_20657; i_0_20657++)
+        var count_0_955 = reader.ReadInt32();
+        var list_0_955 = new List<IStatsGroupTopInviter>(count_0_955);
+        for (var i_0_955 = 0; i_0_955 < count_0_955; i_0_955++)
         {
-            list_0_20657.Add((IStatsGroupTopInviter)TLRegistry.Read(reader));
+            list_0_955.Add((IStatsGroupTopInviter)TLRegistry.Read(reader));
         }
-        obj.TopInviters = list_0_20657;
+        obj.TopInviters = list_0_955;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -41657,24 +41657,24 @@ public sealed class HelpCountryCode : IHelpCountryCode
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_59917 = reader.ReadInt32();
-            var list_0_59917 = new List<string>(count_0_59917);
-            for (var i_0_59917 = 0; i_0_59917 < count_0_59917; i_0_59917++)
+            var count_0_99291 = reader.ReadInt32();
+            var list_0_99291 = new List<string>(count_0_99291);
+            for (var i_0_99291 = 0; i_0_99291 < count_0_99291; i_0_99291++)
             {
-                list_0_59917.Add(reader.ReadString());
+                list_0_99291.Add(reader.ReadString());
             }
-            obj.Prefixes = list_0_59917;
+            obj.Prefixes = list_0_99291;
         }
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_65808 = reader.ReadInt32();
-            var list_0_65808 = new List<string>(count_0_65808);
-            for (var i_0_65808 = 0; i_0_65808 < count_0_65808; i_0_65808++)
+            var count_0_34822 = reader.ReadInt32();
+            var list_0_34822 = new List<string>(count_0_34822);
+            for (var i_0_34822 = 0; i_0_34822 < count_0_34822; i_0_34822++)
             {
-                list_0_65808.Add(reader.ReadString());
+                list_0_34822.Add(reader.ReadString());
             }
-            obj.Patterns = list_0_65808;
+            obj.Patterns = list_0_34822;
         }
         return obj;
     }
@@ -41722,13 +41722,13 @@ public sealed class HelpCountry : IHelpCountry
             obj.Name = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_11554 = reader.ReadInt32();
-        var list_0_11554 = new List<IHelpCountryCode>(count_0_11554);
-        for (var i_0_11554 = 0; i_0_11554 < count_0_11554; i_0_11554++)
+        var count_0_43230 = reader.ReadInt32();
+        var list_0_43230 = new List<IHelpCountryCode>(count_0_43230);
+        for (var i_0_43230 = 0; i_0_43230 < count_0_43230; i_0_43230++)
         {
-            list_0_11554.Add((IHelpCountryCode)TLRegistry.Read(reader));
+            list_0_43230.Add((IHelpCountryCode)TLRegistry.Read(reader));
         }
-        obj.CountryCodes = list_0_11554;
+        obj.CountryCodes = list_0_43230;
         return obj;
     }
 }
@@ -41771,13 +41771,13 @@ public sealed class HelpCountriesList : IHelpCountriesList
     {
         var obj = new HelpCountriesList();
         _ = reader.ReadUInt32();
-        var count_0_95878 = reader.ReadInt32();
-        var list_0_95878 = new List<IHelpCountry>(count_0_95878);
-        for (var i_0_95878 = 0; i_0_95878 < count_0_95878; i_0_95878++)
+        var count_0_54134 = reader.ReadInt32();
+        var list_0_54134 = new List<IHelpCountry>(count_0_54134);
+        for (var i_0_54134 = 0; i_0_54134 < count_0_54134; i_0_54134++)
         {
-            list_0_95878.Add((IHelpCountry)TLRegistry.Read(reader));
+            list_0_54134.Add((IHelpCountry)TLRegistry.Read(reader));
         }
-        obj.Countries = list_0_95878;
+        obj.Countries = list_0_54134;
         obj.Hash = reader.ReadInt32();
         return obj;
     }
@@ -41866,29 +41866,29 @@ public sealed class MessagesMessageViews : IMessagesMessageViews
     {
         var obj = new MessagesMessageViews();
         _ = reader.ReadUInt32();
-        var count_0_36330 = reader.ReadInt32();
-        var list_0_36330 = new List<IMessageViews>(count_0_36330);
-        for (var i_0_36330 = 0; i_0_36330 < count_0_36330; i_0_36330++)
+        var count_0_50210 = reader.ReadInt32();
+        var list_0_50210 = new List<IMessageViews>(count_0_50210);
+        for (var i_0_50210 = 0; i_0_50210 < count_0_50210; i_0_50210++)
         {
-            list_0_36330.Add((IMessageViews)TLRegistry.Read(reader));
+            list_0_50210.Add((IMessageViews)TLRegistry.Read(reader));
         }
-        obj.Views = list_0_36330;
+        obj.Views = list_0_50210;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -41950,13 +41950,13 @@ public sealed class MessagesDiscussionMessage : IMessagesDiscussionMessage
         var obj = new MessagesDiscussionMessage();
         var flags = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         if ((flags & (1 << 0)) != 0)
         {
             obj.MaxId = reader.ReadInt32();
@@ -41971,21 +41971,21 @@ public sealed class MessagesDiscussionMessage : IMessagesDiscussionMessage
         }
         obj.UnreadCount = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -42120,13 +42120,13 @@ public sealed class MessageReplyHeader : IMessageReplyHeader
         if ((flags & (1 << 7)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_40238 = reader.ReadInt32();
-            var list_0_40238 = new List<IMessageEntity>(count_0_40238);
-            for (var i_0_40238 = 0; i_0_40238 < count_0_40238; i_0_40238++)
+            var count_0_95438 = reader.ReadInt32();
+            var list_0_95438 = new List<IMessageEntity>(count_0_95438);
+            for (var i_0_95438 = 0; i_0_95438 < count_0_95438; i_0_95438++)
             {
-                list_0_40238.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_95438.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.QuoteEntities = list_0_40238;
+            obj.QuoteEntities = list_0_95438;
         }
         if ((flags & (1 << 10)) != 0)
         {
@@ -42143,13 +42143,13 @@ public sealed class MessageReplyHeader : IMessageReplyHeader
         if ((flags & (1 << 14)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_38765 = reader.ReadInt32();
-            var list_0_38765 = new List<IRichText>(count_0_38765);
-            for (var i_0_38765 = 0; i_0_38765 < count_0_38765; i_0_38765++)
+            var count_0_16743 = reader.ReadInt32();
+            var list_0_16743 = new List<IRichText>(count_0_16743);
+            for (var i_0_16743 = 0; i_0_16743 < count_0_16743; i_0_16743++)
             {
-                list_0_38765.Add((IRichText)TLRegistry.Read(reader));
+                list_0_16743.Add((IRichText)TLRegistry.Read(reader));
             }
-            obj.QuoteRich = list_0_38765;
+            obj.QuoteRich = list_0_16743;
         }
         return obj;
     }
@@ -42233,13 +42233,13 @@ public sealed class MessageReplies : IMessageReplies
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_70334 = reader.ReadInt32();
-            var list_0_70334 = new List<IPeer>(count_0_70334);
-            for (var i_0_70334 = 0; i_0_70334 < count_0_70334; i_0_70334++)
+            var count_0_73567 = reader.ReadInt32();
+            var list_0_73567 = new List<IPeer>(count_0_73567);
+            for (var i_0_73567 = 0; i_0_73567 < count_0_73567; i_0_73567++)
             {
-                list_0_70334.Add((IPeer)TLRegistry.Read(reader));
+                list_0_73567.Add((IPeer)TLRegistry.Read(reader));
             }
-            obj.RecentRepliers = list_0_70334;
+            obj.RecentRepliers = list_0_73567;
         }
         if ((flags & (1 << 0)) != 0)
         {
@@ -42706,30 +42706,30 @@ public sealed class PhoneGroupCall : IPhoneGroupCall
         var obj = new PhoneGroupCall();
         obj.Call = (IGroupCall)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_33451 = reader.ReadInt32();
-        var list_0_33451 = new List<IGroupCallParticipant>(count_0_33451);
-        for (var i_0_33451 = 0; i_0_33451 < count_0_33451; i_0_33451++)
+        var count_0_844 = reader.ReadInt32();
+        var list_0_844 = new List<IGroupCallParticipant>(count_0_844);
+        for (var i_0_844 = 0; i_0_844 < count_0_844; i_0_844++)
         {
-            list_0_33451.Add((IGroupCallParticipant)TLRegistry.Read(reader));
+            list_0_844.Add((IGroupCallParticipant)TLRegistry.Read(reader));
         }
-        obj.Participants = list_0_33451;
+        obj.Participants = list_0_844;
         obj.ParticipantsNextOffset = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -42775,30 +42775,30 @@ public sealed class PhoneGroupParticipants : IPhoneGroupParticipants
         var obj = new PhoneGroupParticipants();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_33451 = reader.ReadInt32();
-        var list_0_33451 = new List<IGroupCallParticipant>(count_0_33451);
-        for (var i_0_33451 = 0; i_0_33451 < count_0_33451; i_0_33451++)
+        var count_0_844 = reader.ReadInt32();
+        var list_0_844 = new List<IGroupCallParticipant>(count_0_844);
+        for (var i_0_844 = 0; i_0_844 < count_0_844; i_0_844++)
         {
-            list_0_33451.Add((IGroupCallParticipant)TLRegistry.Read(reader));
+            list_0_844.Add((IGroupCallParticipant)TLRegistry.Read(reader));
         }
-        obj.Participants = list_0_33451;
+        obj.Participants = list_0_844;
         obj.NextOffset = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         obj.Version = reader.ReadInt32();
         return obj;
     }
@@ -42983,13 +42983,13 @@ public sealed class MessagesAffectedFoundMessages : IMessagesAffectedFoundMessag
         obj.PtsCount = reader.ReadInt32();
         obj.Offset = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<int>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<int>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add(reader.ReadInt32());
+            list_0_97857.Add(reader.ReadInt32());
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         return obj;
     }
 }
@@ -43075,21 +43075,21 @@ public sealed class MessagesExportedChatInvites : IMessagesExportedChatInvites
         var obj = new MessagesExportedChatInvites();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_22812 = reader.ReadInt32();
-        var list_0_22812 = new List<IExportedChatInvite>(count_0_22812);
-        for (var i_0_22812 = 0; i_0_22812 < count_0_22812; i_0_22812++)
+        var count_0_50413 = reader.ReadInt32();
+        var list_0_50413 = new List<IExportedChatInvite>(count_0_50413);
+        for (var i_0_50413 = 0; i_0_50413 < count_0_50413; i_0_50413++)
         {
-            list_0_22812.Add((IExportedChatInvite)TLRegistry.Read(reader));
+            list_0_50413.Add((IExportedChatInvite)TLRegistry.Read(reader));
         }
-        obj.Invites = list_0_22812;
+        obj.Invites = list_0_50413;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -43117,13 +43117,13 @@ public sealed class MessagesExportedChatInvite : IMessagesExportedChatInvite
         var obj = new MessagesExportedChatInvite();
         obj.Invite = (IExportedChatInvite)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -43154,13 +43154,13 @@ public sealed class MessagesExportedChatInviteReplaced : IMessagesExportedChatIn
         obj.Invite = (IExportedChatInvite)TLRegistry.Read(reader);
         obj.NewInvite = (IExportedChatInvite)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -43195,21 +43195,21 @@ public sealed class MessagesChatInviteImporters : IMessagesChatInviteImporters
         var obj = new MessagesChatInviteImporters();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_40103 = reader.ReadInt32();
-        var list_0_40103 = new List<IChatInviteImporter>(count_0_40103);
-        for (var i_0_40103 = 0; i_0_40103 < count_0_40103; i_0_40103++)
+        var count_0_17679 = reader.ReadInt32();
+        var list_0_17679 = new List<IChatInviteImporter>(count_0_17679);
+        for (var i_0_17679 = 0; i_0_17679 < count_0_17679; i_0_17679++)
         {
-            list_0_40103.Add((IChatInviteImporter)TLRegistry.Read(reader));
+            list_0_17679.Add((IChatInviteImporter)TLRegistry.Read(reader));
         }
-        obj.Importers = list_0_40103;
+        obj.Importers = list_0_17679;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -43266,21 +43266,21 @@ public sealed class MessagesChatAdminsWithInvites : IMessagesChatAdminsWithInvit
     {
         var obj = new MessagesChatAdminsWithInvites();
         _ = reader.ReadUInt32();
-        var count_0_34631 = reader.ReadInt32();
-        var list_0_34631 = new List<IChatAdminWithInvites>(count_0_34631);
-        for (var i_0_34631 = 0; i_0_34631 < count_0_34631; i_0_34631++)
+        var count_0_46109 = reader.ReadInt32();
+        var list_0_46109 = new List<IChatAdminWithInvites>(count_0_46109);
+        for (var i_0_46109 = 0; i_0_46109 < count_0_46109; i_0_46109++)
         {
-            list_0_34631.Add((IChatAdminWithInvites)TLRegistry.Read(reader));
+            list_0_46109.Add((IChatAdminWithInvites)TLRegistry.Read(reader));
         }
-        obj.Admins = list_0_34631;
+        obj.Admins = list_0_46109;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -43338,29 +43338,29 @@ public sealed class PhoneJoinAsPeers : IPhoneJoinAsPeers
     {
         var obj = new PhoneJoinAsPeers();
         _ = reader.ReadUInt32();
-        var count_0_84432 = reader.ReadInt32();
-        var list_0_84432 = new List<IPeer>(count_0_84432);
-        for (var i_0_84432 = 0; i_0_84432 < count_0_84432; i_0_84432++)
+        var count_0_59397 = reader.ReadInt32();
+        var list_0_59397 = new List<IPeer>(count_0_59397);
+        for (var i_0_59397 = 0; i_0_59397 < count_0_59397; i_0_59397++)
         {
-            list_0_84432.Add((IPeer)TLRegistry.Read(reader));
+            list_0_59397.Add((IPeer)TLRegistry.Read(reader));
         }
-        obj.Peers = list_0_84432;
+        obj.Peers = list_0_59397;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -43407,13 +43407,13 @@ public sealed class GroupCallParticipantVideoSourceGroup : IGroupCallParticipant
         var obj = new GroupCallParticipantVideoSourceGroup();
         obj.Semantics = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_85921 = reader.ReadInt32();
-        var list_0_85921 = new List<int>(count_0_85921);
-        for (var i_0_85921 = 0; i_0_85921 < count_0_85921; i_0_85921++)
+        var count_0_94874 = reader.ReadInt32();
+        var list_0_94874 = new List<int>(count_0_94874);
+        for (var i_0_94874 = 0; i_0_94874 < count_0_94874; i_0_94874++)
         {
-            list_0_85921.Add(reader.ReadInt32());
+            list_0_94874.Add(reader.ReadInt32());
         }
-        obj.Sources = list_0_85921;
+        obj.Sources = list_0_94874;
         return obj;
     }
 }
@@ -43453,13 +43453,13 @@ public sealed class GroupCallParticipantVideo : IGroupCallParticipantVideo
         obj.Paused = (flags & (1 << 0)) != 0;
         obj.Endpoint = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_24849 = reader.ReadInt32();
-        var list_0_24849 = new List<IGroupCallParticipantVideoSourceGroup>(count_0_24849);
-        for (var i_0_24849 = 0; i_0_24849 < count_0_24849; i_0_24849++)
+        var count_0_843 = reader.ReadInt32();
+        var list_0_843 = new List<IGroupCallParticipantVideoSourceGroup>(count_0_843);
+        for (var i_0_843 = 0; i_0_843 < count_0_843; i_0_843++)
         {
-            list_0_24849.Add((IGroupCallParticipantVideoSourceGroup)TLRegistry.Read(reader));
+            list_0_843.Add((IGroupCallParticipantVideoSourceGroup)TLRegistry.Read(reader));
         }
-        obj.SourceGroups = list_0_24849;
+        obj.SourceGroups = list_0_843;
         if ((flags & (1 << 1)) != 0)
         {
             obj.AudioSource = reader.ReadInt32();
@@ -43707,13 +43707,13 @@ public sealed class ChatThemeUniqueGift : IChatTheme
         var obj = new ChatThemeUniqueGift();
         obj.Gift = (IStarGift)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_36319 = reader.ReadInt32();
-        var list_0_36319 = new List<IThemeSettings>(count_0_36319);
-        for (var i_0_36319 = 0; i_0_36319 < count_0_36319; i_0_36319++)
+        var count_0_54416 = reader.ReadInt32();
+        var list_0_54416 = new List<IThemeSettings>(count_0_54416);
+        for (var i_0_54416 = 0; i_0_54416 < count_0_54416; i_0_54416++)
         {
-            list_0_36319.Add((IThemeSettings)TLRegistry.Read(reader));
+            list_0_54416.Add((IThemeSettings)TLRegistry.Read(reader));
         }
-        obj.ThemeSettings = list_0_36319;
+        obj.ThemeSettings = list_0_54416;
         return obj;
     }
 }
@@ -43780,29 +43780,29 @@ public sealed class AccountChatThemes : IAccountChatThemes
         var flags = reader.ReadInt32();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_85355 = reader.ReadInt32();
-        var list_0_85355 = new List<IChatTheme>(count_0_85355);
-        for (var i_0_85355 = 0; i_0_85355 < count_0_85355; i_0_85355++)
+        var count_0_9554 = reader.ReadInt32();
+        var list_0_9554 = new List<IChatTheme>(count_0_9554);
+        for (var i_0_9554 = 0; i_0_9554 < count_0_9554; i_0_9554++)
         {
-            list_0_85355.Add((IChatTheme)TLRegistry.Read(reader));
+            list_0_9554.Add((IChatTheme)TLRegistry.Read(reader));
         }
-        obj.Themes = list_0_85355;
+        obj.Themes = list_0_9554;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
@@ -43902,13 +43902,13 @@ public sealed class SponsoredMessage : ISponsoredMessage
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 6)) != 0)
         {
@@ -44020,29 +44020,29 @@ public sealed class MessagesSponsoredMessages : IMessagesSponsoredMessages
             obj.FirstAfterPosts = reader.ReadInt32();
         }
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<ISponsoredMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<ISponsoredMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((ISponsoredMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((ISponsoredMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -44157,37 +44157,37 @@ public sealed class MessagesSearchResultsCalendar : IMessagesSearchResultsCalend
             obj.OffsetIdOffset = reader.ReadInt32();
         }
         _ = reader.ReadUInt32();
-        var count_0_73838 = reader.ReadInt32();
-        var list_0_73838 = new List<ISearchResultsCalendarPeriod>(count_0_73838);
-        for (var i_0_73838 = 0; i_0_73838 < count_0_73838; i_0_73838++)
+        var count_0_74568 = reader.ReadInt32();
+        var list_0_74568 = new List<ISearchResultsCalendarPeriod>(count_0_74568);
+        for (var i_0_74568 = 0; i_0_74568 < count_0_74568; i_0_74568++)
         {
-            list_0_73838.Add((ISearchResultsCalendarPeriod)TLRegistry.Read(reader));
+            list_0_74568.Add((ISearchResultsCalendarPeriod)TLRegistry.Read(reader));
         }
-        obj.Periods = list_0_73838;
+        obj.Periods = list_0_74568;
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -44240,13 +44240,13 @@ public sealed class MessagesSearchResultsPositions : IMessagesSearchResultsPosit
         var obj = new MessagesSearchResultsPositions();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_13377 = reader.ReadInt32();
-        var list_0_13377 = new List<ISearchResultsPosition>(count_0_13377);
-        for (var i_0_13377 = 0; i_0_13377 < count_0_13377; i_0_13377++)
+        var count_0_58420 = reader.ReadInt32();
+        var list_0_58420 = new List<ISearchResultsPosition>(count_0_58420);
+        for (var i_0_58420 = 0; i_0_58420 < count_0_58420; i_0_58420++)
         {
-            list_0_13377.Add((ISearchResultsPosition)TLRegistry.Read(reader));
+            list_0_58420.Add((ISearchResultsPosition)TLRegistry.Read(reader));
         }
-        obj.Positions = list_0_13377;
+        obj.Positions = list_0_58420;
         return obj;
     }
 }
@@ -44285,29 +44285,29 @@ public sealed class ChannelsSendAsPeers : IChannelsSendAsPeers
     {
         var obj = new ChannelsSendAsPeers();
         _ = reader.ReadUInt32();
-        var count_0_84432 = reader.ReadInt32();
-        var list_0_84432 = new List<ISendAsPeer>(count_0_84432);
-        for (var i_0_84432 = 0; i_0_84432 < count_0_84432; i_0_84432++)
+        var count_0_59397 = reader.ReadInt32();
+        var list_0_59397 = new List<ISendAsPeer>(count_0_59397);
+        for (var i_0_59397 = 0; i_0_59397 < count_0_59397; i_0_59397++)
         {
-            list_0_84432.Add((ISendAsPeer)TLRegistry.Read(reader));
+            list_0_59397.Add((ISendAsPeer)TLRegistry.Read(reader));
         }
-        obj.Peers = list_0_84432;
+        obj.Peers = list_0_59397;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -44342,21 +44342,21 @@ public sealed class UsersUserFull : IUsersUserFull
         var obj = new UsersUserFull();
         obj.FullUser = (IUserFull)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -44391,21 +44391,21 @@ public sealed class MessagesPeerSettings : IMessagesPeerSettings
         var obj = new MessagesPeerSettings();
         obj.Settings = (IPeerSettings)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -44528,34 +44528,34 @@ public sealed class MessageReactions : IMessageReactions
         obj.CanSeeList = (flags & (1 << 2)) != 0;
         obj.ReactionsAsTags = (flags & (1 << 3)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_96659 = reader.ReadInt32();
-        var list_0_96659 = new List<IReactionCount>(count_0_96659);
-        for (var i_0_96659 = 0; i_0_96659 < count_0_96659; i_0_96659++)
+        var count_0_23357 = reader.ReadInt32();
+        var list_0_23357 = new List<IReactionCount>(count_0_23357);
+        for (var i_0_23357 = 0; i_0_23357 < count_0_23357; i_0_23357++)
         {
-            list_0_96659.Add((IReactionCount)TLRegistry.Read(reader));
+            list_0_23357.Add((IReactionCount)TLRegistry.Read(reader));
         }
-        obj.Results = list_0_96659;
+        obj.Results = list_0_23357;
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_17527 = reader.ReadInt32();
-            var list_0_17527 = new List<IMessagePeerReaction>(count_0_17527);
-            for (var i_0_17527 = 0; i_0_17527 < count_0_17527; i_0_17527++)
+            var count_0_79158 = reader.ReadInt32();
+            var list_0_79158 = new List<IMessagePeerReaction>(count_0_79158);
+            for (var i_0_79158 = 0; i_0_79158 < count_0_79158; i_0_79158++)
             {
-                list_0_17527.Add((IMessagePeerReaction)TLRegistry.Read(reader));
+                list_0_79158.Add((IMessagePeerReaction)TLRegistry.Read(reader));
             }
-            obj.RecentReactions = list_0_17527;
+            obj.RecentReactions = list_0_79158;
         }
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_82665 = reader.ReadInt32();
-            var list_0_82665 = new List<IMessageReactor>(count_0_82665);
-            for (var i_0_82665 = 0; i_0_82665 < count_0_82665; i_0_82665++)
+            var count_0_42332 = reader.ReadInt32();
+            var list_0_42332 = new List<IMessageReactor>(count_0_42332);
+            for (var i_0_42332 = 0; i_0_42332 < count_0_42332; i_0_42332++)
             {
-                list_0_82665.Add((IMessageReactor)TLRegistry.Read(reader));
+                list_0_42332.Add((IMessageReactor)TLRegistry.Read(reader));
             }
-            obj.TopReactors = list_0_82665;
+            obj.TopReactors = list_0_42332;
         }
         return obj;
     }
@@ -44607,29 +44607,29 @@ public sealed class MessagesMessageReactionsList : IMessagesMessageReactionsList
         var flags = reader.ReadInt32();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_69446 = reader.ReadInt32();
-        var list_0_69446 = new List<IMessagePeerReaction>(count_0_69446);
-        for (var i_0_69446 = 0; i_0_69446 < count_0_69446; i_0_69446++)
+        var count_0_71404 = reader.ReadInt32();
+        var list_0_71404 = new List<IMessagePeerReaction>(count_0_71404);
+        for (var i_0_71404 = 0; i_0_71404 < count_0_71404; i_0_71404++)
         {
-            list_0_69446.Add((IMessagePeerReaction)TLRegistry.Read(reader));
+            list_0_71404.Add((IMessagePeerReaction)TLRegistry.Read(reader));
         }
-        obj.Reactions = list_0_69446;
+        obj.Reactions = list_0_71404;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
@@ -44743,13 +44743,13 @@ public sealed class MessagesAvailableReactions : IMessagesAvailableReactions
         var obj = new MessagesAvailableReactions();
         obj.Hash = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_69446 = reader.ReadInt32();
-        var list_0_69446 = new List<IAvailableReaction>(count_0_69446);
-        for (var i_0_69446 = 0; i_0_69446 < count_0_69446; i_0_69446++)
+        var count_0_71404 = reader.ReadInt32();
+        var list_0_71404 = new List<IAvailableReaction>(count_0_71404);
+        for (var i_0_71404 = 0; i_0_71404 < count_0_71404; i_0_71404++)
         {
-            list_0_69446.Add((IAvailableReaction)TLRegistry.Read(reader));
+            list_0_71404.Add((IAvailableReaction)TLRegistry.Read(reader));
         }
-        obj.Reactions = list_0_69446;
+        obj.Reactions = list_0_71404;
         return obj;
     }
 }
@@ -44836,13 +44836,13 @@ public sealed class PhoneGroupCallStreamChannels : IPhoneGroupCallStreamChannels
     {
         var obj = new PhoneGroupCallStreamChannels();
         _ = reader.ReadUInt32();
-        var count_0_42455 = reader.ReadInt32();
-        var list_0_42455 = new List<IGroupCallStreamChannel>(count_0_42455);
-        for (var i_0_42455 = 0; i_0_42455 < count_0_42455; i_0_42455++)
+        var count_0_72181 = reader.ReadInt32();
+        var list_0_72181 = new List<IGroupCallStreamChannel>(count_0_72181);
+        for (var i_0_72181 = 0; i_0_72181 < count_0_72181; i_0_72181++)
         {
-            list_0_42455.Add((IGroupCallStreamChannel)TLRegistry.Read(reader));
+            list_0_72181.Add((IGroupCallStreamChannel)TLRegistry.Read(reader));
         }
-        obj.Channels = list_0_42455;
+        obj.Channels = list_0_72181;
         return obj;
     }
 }
@@ -44926,13 +44926,13 @@ public sealed class AttachMenuBotIcon : IAttachMenuBotIcon
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_84870 = reader.ReadInt32();
-            var list_0_84870 = new List<IAttachMenuBotIconColor>(count_0_84870);
-            for (var i_0_84870 = 0; i_0_84870 < count_0_84870; i_0_84870++)
+            var count_0_8330 = reader.ReadInt32();
+            var list_0_8330 = new List<IAttachMenuBotIconColor>(count_0_8330);
+            for (var i_0_8330 = 0; i_0_8330 < count_0_8330; i_0_8330++)
             {
-                list_0_84870.Add((IAttachMenuBotIconColor)TLRegistry.Read(reader));
+                list_0_8330.Add((IAttachMenuBotIconColor)TLRegistry.Read(reader));
             }
-            obj.Colors = list_0_84870;
+            obj.Colors = list_0_8330;
         }
         return obj;
     }
@@ -44998,22 +44998,22 @@ public sealed class AttachMenuBot : IAttachMenuBot
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_44510 = reader.ReadInt32();
-            var list_0_44510 = new List<IAttachMenuPeerType>(count_0_44510);
-            for (var i_0_44510 = 0; i_0_44510 < count_0_44510; i_0_44510++)
+            var count_0_83349 = reader.ReadInt32();
+            var list_0_83349 = new List<IAttachMenuPeerType>(count_0_83349);
+            for (var i_0_83349 = 0; i_0_83349 < count_0_83349; i_0_83349++)
             {
-                list_0_44510.Add((IAttachMenuPeerType)TLRegistry.Read(reader));
+                list_0_83349.Add((IAttachMenuPeerType)TLRegistry.Read(reader));
             }
-            obj.PeerTypes = list_0_44510;
+            obj.PeerTypes = list_0_83349;
         }
         _ = reader.ReadUInt32();
-        var count_0_41987 = reader.ReadInt32();
-        var list_0_41987 = new List<IAttachMenuBotIcon>(count_0_41987);
-        for (var i_0_41987 = 0; i_0_41987 < count_0_41987; i_0_41987++)
+        var count_0_26179 = reader.ReadInt32();
+        var list_0_26179 = new List<IAttachMenuBotIcon>(count_0_26179);
+        for (var i_0_26179 = 0; i_0_26179 < count_0_26179; i_0_26179++)
         {
-            list_0_41987.Add((IAttachMenuBotIcon)TLRegistry.Read(reader));
+            list_0_26179.Add((IAttachMenuBotIcon)TLRegistry.Read(reader));
         }
-        obj.Icons = list_0_41987;
+        obj.Icons = list_0_26179;
         return obj;
     }
 }
@@ -45064,21 +45064,21 @@ public sealed class AttachMenuBots : IAttachMenuBots
         var obj = new AttachMenuBots();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_66810 = reader.ReadInt32();
-        var list_0_66810 = new List<IAttachMenuBot>(count_0_66810);
-        for (var i_0_66810 = 0; i_0_66810 < count_0_66810; i_0_66810++)
+        var count_0_35162 = reader.ReadInt32();
+        var list_0_35162 = new List<IAttachMenuBot>(count_0_35162);
+        for (var i_0_35162 = 0; i_0_35162 < count_0_35162; i_0_35162++)
         {
-            list_0_66810.Add((IAttachMenuBot)TLRegistry.Read(reader));
+            list_0_35162.Add((IAttachMenuBot)TLRegistry.Read(reader));
         }
-        obj.Bots = list_0_66810;
+        obj.Bots = list_0_35162;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -45106,13 +45106,13 @@ public sealed class AttachMenuBotsBot : IAttachMenuBotsBot
         var obj = new AttachMenuBotsBot();
         obj.Bot = (IAttachMenuBot)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -45280,13 +45280,13 @@ public sealed class AccountSavedRingtones : IAccountSavedRingtones
         var obj = new AccountSavedRingtones();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_99661 = reader.ReadInt32();
-        var list_0_99661 = new List<IDocument>(count_0_99661);
-        for (var i_0_99661 = 0; i_0_99661 < count_0_99661; i_0_99661++)
+        var count_0_84308 = reader.ReadInt32();
+        var list_0_84308 = new List<IDocument>(count_0_84308);
+        for (var i_0_84308 = 0; i_0_84308 < count_0_84308; i_0_84308++)
         {
-            list_0_99661.Add((IDocument)TLRegistry.Read(reader));
+            list_0_84308.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Ringtones = list_0_99661;
+        obj.Ringtones = list_0_84308;
         return obj;
     }
 }
@@ -45995,45 +45995,45 @@ public sealed class HelpPremiumPromo : IHelpPremiumPromo
         var obj = new HelpPremiumPromo();
         obj.StatusText = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_33406 = reader.ReadInt32();
-        var list_0_33406 = new List<IMessageEntity>(count_0_33406);
-        for (var i_0_33406 = 0; i_0_33406 < count_0_33406; i_0_33406++)
+        var count_0_44811 = reader.ReadInt32();
+        var list_0_44811 = new List<IMessageEntity>(count_0_44811);
+        for (var i_0_44811 = 0; i_0_44811 < count_0_44811; i_0_44811++)
         {
-            list_0_33406.Add((IMessageEntity)TLRegistry.Read(reader));
+            list_0_44811.Add((IMessageEntity)TLRegistry.Read(reader));
         }
-        obj.StatusEntities = list_0_33406;
+        obj.StatusEntities = list_0_44811;
         _ = reader.ReadUInt32();
-        var count_0_52046 = reader.ReadInt32();
-        var list_0_52046 = new List<string>(count_0_52046);
-        for (var i_0_52046 = 0; i_0_52046 < count_0_52046; i_0_52046++)
+        var count_0_13009 = reader.ReadInt32();
+        var list_0_13009 = new List<string>(count_0_13009);
+        for (var i_0_13009 = 0; i_0_13009 < count_0_13009; i_0_13009++)
         {
-            list_0_52046.Add(reader.ReadString());
+            list_0_13009.Add(reader.ReadString());
         }
-        obj.VideoSections = list_0_52046;
+        obj.VideoSections = list_0_13009;
         _ = reader.ReadUInt32();
-        var count_0_21452 = reader.ReadInt32();
-        var list_0_21452 = new List<IDocument>(count_0_21452);
-        for (var i_0_21452 = 0; i_0_21452 < count_0_21452; i_0_21452++)
+        var count_0_38721 = reader.ReadInt32();
+        var list_0_38721 = new List<IDocument>(count_0_38721);
+        for (var i_0_38721 = 0; i_0_38721 < count_0_38721; i_0_38721++)
         {
-            list_0_21452.Add((IDocument)TLRegistry.Read(reader));
+            list_0_38721.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Videos = list_0_21452;
+        obj.Videos = list_0_38721;
         _ = reader.ReadUInt32();
-        var count_0_76997 = reader.ReadInt32();
-        var list_0_76997 = new List<IPremiumSubscriptionOption>(count_0_76997);
-        for (var i_0_76997 = 0; i_0_76997 < count_0_76997; i_0_76997++)
+        var count_0_47452 = reader.ReadInt32();
+        var list_0_47452 = new List<IPremiumSubscriptionOption>(count_0_47452);
+        for (var i_0_47452 = 0; i_0_47452 < count_0_47452; i_0_47452++)
         {
-            list_0_76997.Add((IPremiumSubscriptionOption)TLRegistry.Read(reader));
+            list_0_47452.Add((IPremiumSubscriptionOption)TLRegistry.Read(reader));
         }
-        obj.PeriodOptions = list_0_76997;
+        obj.PeriodOptions = list_0_47452;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -46127,13 +46127,13 @@ public sealed class InputStorePaymentPremiumGiftCode : IInputStorePaymentPurpose
         var obj = new InputStorePaymentPremiumGiftCode();
         var flags = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IInputUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IInputUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IInputUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IInputUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         if ((flags & (1 << 0)) != 0)
         {
             obj.BoostPeer = (IInputPeer)TLRegistry.Read(reader);
@@ -46211,24 +46211,24 @@ public sealed class InputStorePaymentPremiumGiveaway : IInputStorePaymentPurpose
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_31919 = reader.ReadInt32();
-            var list_0_31919 = new List<IInputPeer>(count_0_31919);
-            for (var i_0_31919 = 0; i_0_31919 < count_0_31919; i_0_31919++)
+            var count_0_17176 = reader.ReadInt32();
+            var list_0_17176 = new List<IInputPeer>(count_0_17176);
+            for (var i_0_17176 = 0; i_0_17176 < count_0_17176; i_0_17176++)
             {
-                list_0_31919.Add((IInputPeer)TLRegistry.Read(reader));
+                list_0_17176.Add((IInputPeer)TLRegistry.Read(reader));
             }
-            obj.AdditionalPeers = list_0_31919;
+            obj.AdditionalPeers = list_0_17176;
         }
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_95152 = reader.ReadInt32();
-            var list_0_95152 = new List<string>(count_0_95152);
-            for (var i_0_95152 = 0; i_0_95152 < count_0_95152; i_0_95152++)
+            var count_0_6090 = reader.ReadInt32();
+            var list_0_6090 = new List<string>(count_0_6090);
+            for (var i_0_6090 = 0; i_0_6090 < count_0_6090; i_0_6090++)
             {
-                list_0_95152.Add(reader.ReadString());
+                list_0_6090.Add(reader.ReadString());
             }
-            obj.CountriesIso2 = list_0_95152;
+            obj.CountriesIso2 = list_0_6090;
         }
         if ((flags & (1 << 4)) != 0)
         {
@@ -46376,24 +46376,24 @@ public sealed class InputStorePaymentStarsGiveaway : IInputStorePaymentPurpose
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_31919 = reader.ReadInt32();
-            var list_0_31919 = new List<IInputPeer>(count_0_31919);
-            for (var i_0_31919 = 0; i_0_31919 < count_0_31919; i_0_31919++)
+            var count_0_17176 = reader.ReadInt32();
+            var list_0_17176 = new List<IInputPeer>(count_0_17176);
+            for (var i_0_17176 = 0; i_0_17176 < count_0_17176; i_0_17176++)
             {
-                list_0_31919.Add((IInputPeer)TLRegistry.Read(reader));
+                list_0_17176.Add((IInputPeer)TLRegistry.Read(reader));
             }
-            obj.AdditionalPeers = list_0_31919;
+            obj.AdditionalPeers = list_0_17176;
         }
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_95152 = reader.ReadInt32();
-            var list_0_95152 = new List<string>(count_0_95152);
-            for (var i_0_95152 = 0; i_0_95152 < count_0_95152; i_0_95152++)
+            var count_0_6090 = reader.ReadInt32();
+            var list_0_6090 = new List<string>(count_0_6090);
+            for (var i_0_6090 = 0; i_0_6090 < count_0_6090; i_0_6090++)
             {
-                list_0_95152.Add(reader.ReadString());
+                list_0_6090.Add(reader.ReadString());
             }
-            obj.CountriesIso2 = list_0_95152;
+            obj.CountriesIso2 = list_0_6090;
         }
         if ((flags & (1 << 4)) != 0)
         {
@@ -46642,13 +46642,13 @@ public sealed class AccountEmojiStatuses : IAccountEmojiStatuses
         var obj = new AccountEmojiStatuses();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_27939 = reader.ReadInt32();
-        var list_0_27939 = new List<IEmojiStatus>(count_0_27939);
-        for (var i_0_27939 = 0; i_0_27939 < count_0_27939; i_0_27939++)
+        var count_0_21979 = reader.ReadInt32();
+        var list_0_21979 = new List<IEmojiStatus>(count_0_21979);
+        for (var i_0_21979 = 0; i_0_21979 < count_0_21979; i_0_21979++)
         {
-            list_0_27939.Add((IEmojiStatus)TLRegistry.Read(reader));
+            list_0_21979.Add((IEmojiStatus)TLRegistry.Read(reader));
         }
-        obj.Statuses = list_0_27939;
+        obj.Statuses = list_0_21979;
         return obj;
     }
 }
@@ -46781,13 +46781,13 @@ public sealed class ChatReactionsSome : IChatReactions
     {
         var obj = new ChatReactionsSome();
         _ = reader.ReadUInt32();
-        var count_0_69446 = reader.ReadInt32();
-        var list_0_69446 = new List<IReaction>(count_0_69446);
-        for (var i_0_69446 = 0; i_0_69446 < count_0_69446; i_0_69446++)
+        var count_0_71404 = reader.ReadInt32();
+        var list_0_71404 = new List<IReaction>(count_0_71404);
+        for (var i_0_71404 = 0; i_0_71404 < count_0_71404; i_0_71404++)
         {
-            list_0_69446.Add((IReaction)TLRegistry.Read(reader));
+            list_0_71404.Add((IReaction)TLRegistry.Read(reader));
         }
-        obj.Reactions = list_0_69446;
+        obj.Reactions = list_0_71404;
         return obj;
     }
 }
@@ -46831,13 +46831,13 @@ public sealed class MessagesReactions : IMessagesReactions
         var obj = new MessagesReactions();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_69446 = reader.ReadInt32();
-        var list_0_69446 = new List<IReaction>(count_0_69446);
-        for (var i_0_69446 = 0; i_0_69446 < count_0_69446; i_0_69446++)
+        var count_0_71404 = reader.ReadInt32();
+        var list_0_71404 = new List<IReaction>(count_0_71404);
+        for (var i_0_71404 = 0; i_0_71404 < count_0_71404; i_0_71404++)
         {
-            list_0_69446.Add((IReaction)TLRegistry.Read(reader));
+            list_0_71404.Add((IReaction)TLRegistry.Read(reader));
         }
-        obj.Reactions = list_0_69446;
+        obj.Reactions = list_0_71404;
         return obj;
     }
 }
@@ -47177,13 +47177,13 @@ public sealed class StickerKeyword : IStickerKeyword
         var obj = new StickerKeyword();
         obj.DocumentId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_50306 = reader.ReadInt32();
-        var list_0_50306 = new List<string>(count_0_50306);
-        for (var i_0_50306 = 0; i_0_50306 < count_0_50306; i_0_50306++)
+        var count_0_18454 = reader.ReadInt32();
+        var list_0_18454 = new List<string>(count_0_18454);
+        for (var i_0_18454 = 0; i_0_18454 < count_0_18454; i_0_18454++)
         {
-            list_0_50306.Add(reader.ReadString());
+            list_0_18454.Add(reader.ReadString());
         }
-        obj.Keyword = list_0_50306;
+        obj.Keyword = list_0_18454;
         return obj;
     }
 }
@@ -47404,47 +47404,47 @@ public sealed class MessagesForumTopics : IMessagesForumTopics
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_94052 = reader.ReadInt32();
-            var list_0_94052 = new List<long>(count_0_94052);
-            for (var i_0_94052 = 0; i_0_94052 < count_0_94052; i_0_94052++)
+            var count_0_91353 = reader.ReadInt32();
+            var list_0_91353 = new List<long>(count_0_91353);
+            for (var i_0_91353 = 0; i_0_91353 < count_0_91353; i_0_91353++)
             {
-                list_0_94052.Add(reader.ReadInt64());
+                list_0_91353.Add(reader.ReadInt64());
             }
-            obj.TopIcons = list_0_94052;
+            obj.TopIcons = list_0_91353;
         }
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_34501 = reader.ReadInt32();
-        var list_0_34501 = new List<IForumTopic>(count_0_34501);
-        for (var i_0_34501 = 0; i_0_34501 < count_0_34501; i_0_34501++)
+        var count_0_8835 = reader.ReadInt32();
+        var list_0_8835 = new List<IForumTopic>(count_0_8835);
+        for (var i_0_8835 = 0; i_0_8835 < count_0_8835; i_0_8835++)
         {
-            list_0_34501.Add((IForumTopic)TLRegistry.Read(reader));
+            list_0_8835.Add((IForumTopic)TLRegistry.Read(reader));
         }
-        obj.Topics = list_0_34501;
+        obj.Topics = list_0_8835;
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         obj.Pts = reader.ReadInt32();
         return obj;
     }
@@ -47728,13 +47728,13 @@ public sealed class EmojiList : IEmojiList
         var obj = new EmojiList();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_2335 = reader.ReadInt32();
-        var list_0_2335 = new List<long>(count_0_2335);
-        for (var i_0_2335 = 0; i_0_2335 < count_0_2335; i_0_2335++)
+        var count_0_79788 = reader.ReadInt32();
+        var list_0_79788 = new List<long>(count_0_79788);
+        for (var i_0_79788 = 0; i_0_79788 < count_0_79788; i_0_79788++)
         {
-            list_0_2335.Add(reader.ReadInt64());
+            list_0_79788.Add(reader.ReadInt64());
         }
-        obj.DocumentId = list_0_2335;
+        obj.DocumentId = list_0_79788;
         return obj;
     }
 }
@@ -47765,13 +47765,13 @@ public sealed class EmojiGroup : IEmojiGroup
         obj.Title = reader.ReadString();
         obj.IconEmojiId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_67395 = reader.ReadInt32();
-        var list_0_67395 = new List<string>(count_0_67395);
-        for (var i_0_67395 = 0; i_0_67395 < count_0_67395; i_0_67395++)
+        var count_0_69489 = reader.ReadInt32();
+        var list_0_69489 = new List<string>(count_0_69489);
+        for (var i_0_69489 = 0; i_0_69489 < count_0_69489; i_0_69489++)
         {
-            list_0_67395.Add(reader.ReadString());
+            list_0_69489.Add(reader.ReadString());
         }
-        obj.Emoticons = list_0_67395;
+        obj.Emoticons = list_0_69489;
         return obj;
     }
 }
@@ -47802,13 +47802,13 @@ public sealed class EmojiGroupGreeting : IEmojiGroup
         obj.Title = reader.ReadString();
         obj.IconEmojiId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_67395 = reader.ReadInt32();
-        var list_0_67395 = new List<string>(count_0_67395);
-        for (var i_0_67395 = 0; i_0_67395 < count_0_67395; i_0_67395++)
+        var count_0_69489 = reader.ReadInt32();
+        var list_0_69489 = new List<string>(count_0_69489);
+        for (var i_0_69489 = 0; i_0_69489 < count_0_69489; i_0_69489++)
         {
-            list_0_67395.Add(reader.ReadString());
+            list_0_69489.Add(reader.ReadString());
         }
-        obj.Emoticons = list_0_67395;
+        obj.Emoticons = list_0_69489;
         return obj;
     }
 }
@@ -47874,13 +47874,13 @@ public sealed class MessagesEmojiGroups : IMessagesEmojiGroups
         var obj = new MessagesEmojiGroups();
         obj.Hash = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_23313 = reader.ReadInt32();
-        var list_0_23313 = new List<IEmojiGroup>(count_0_23313);
-        for (var i_0_23313 = 0; i_0_23313 < count_0_23313; i_0_23313++)
+        var count_0_15445 = reader.ReadInt32();
+        var list_0_15445 = new List<IEmojiGroup>(count_0_15445);
+        for (var i_0_15445 = 0; i_0_15445 < count_0_15445; i_0_15445++)
         {
-            list_0_23313.Add((IEmojiGroup)TLRegistry.Read(reader));
+            list_0_15445.Add((IEmojiGroup)TLRegistry.Read(reader));
         }
-        obj.Groups = list_0_23313;
+        obj.Groups = list_0_15445;
         return obj;
     }
 }
@@ -47908,13 +47908,13 @@ public sealed class TextWithEntities : ITextWithEntities
         var obj = new TextWithEntities();
         obj.Text = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_61607 = reader.ReadInt32();
-        var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-        for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+        var count_0_19911 = reader.ReadInt32();
+        var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+        for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
         {
-            list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+            list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
         }
-        obj.Entities = list_0_61607;
+        obj.Entities = list_0_19911;
         return obj;
     }
 }
@@ -47939,13 +47939,13 @@ public sealed class MessagesTranslateResult : IMessagesTranslatedText
     {
         var obj = new MessagesTranslateResult();
         _ = reader.ReadUInt32();
-        var count_0_88983 = reader.ReadInt32();
-        var list_0_88983 = new List<ITextWithEntities>(count_0_88983);
-        for (var i_0_88983 = 0; i_0_88983 < count_0_88983; i_0_88983++)
+        var count_0_32915 = reader.ReadInt32();
+        var list_0_32915 = new List<ITextWithEntities>(count_0_32915);
+        for (var i_0_32915 = 0; i_0_32915 < count_0_32915; i_0_32915++)
         {
-            list_0_88983.Add((ITextWithEntities)TLRegistry.Read(reader));
+            list_0_32915.Add((ITextWithEntities)TLRegistry.Read(reader));
         }
-        obj.Result = list_0_88983;
+        obj.Result = list_0_32915;
         return obj;
     }
 }
@@ -48050,29 +48050,29 @@ public sealed class AccountAutoSaveSettings : IAccountAutoSaveSettings
         obj.ChatsSettings = (IAutoSaveSettings)TLRegistry.Read(reader);
         obj.BroadcastsSettings = (IAutoSaveSettings)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_65654 = reader.ReadInt32();
-        var list_0_65654 = new List<IAutoSaveException>(count_0_65654);
-        for (var i_0_65654 = 0; i_0_65654 < count_0_65654; i_0_65654++)
+        var count_0_52641 = reader.ReadInt32();
+        var list_0_52641 = new List<IAutoSaveException>(count_0_52641);
+        for (var i_0_52641 = 0; i_0_52641 < count_0_52641; i_0_52641++)
         {
-            list_0_65654.Add((IAutoSaveException)TLRegistry.Read(reader));
+            list_0_52641.Add((IAutoSaveException)TLRegistry.Read(reader));
         }
-        obj.Exceptions = list_0_65654;
+        obj.Exceptions = list_0_52641;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -48348,13 +48348,13 @@ public sealed class ExportedChatlistInvite : IExportedChatlistInvite
         obj.Title = reader.ReadString();
         obj.Url = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_84432 = reader.ReadInt32();
-        var list_0_84432 = new List<IPeer>(count_0_84432);
-        for (var i_0_84432 = 0; i_0_84432 < count_0_84432; i_0_84432++)
+        var count_0_59397 = reader.ReadInt32();
+        var list_0_59397 = new List<IPeer>(count_0_59397);
+        for (var i_0_59397 = 0; i_0_59397 < count_0_59397; i_0_59397++)
         {
-            list_0_84432.Add((IPeer)TLRegistry.Read(reader));
+            list_0_59397.Add((IPeer)TLRegistry.Read(reader));
         }
-        obj.Peers = list_0_84432;
+        obj.Peers = list_0_59397;
         return obj;
     }
 }
@@ -48415,29 +48415,29 @@ public sealed class ChatlistsExportedInvites : IChatlistsExportedInvites
     {
         var obj = new ChatlistsExportedInvites();
         _ = reader.ReadUInt32();
-        var count_0_22812 = reader.ReadInt32();
-        var list_0_22812 = new List<IExportedChatlistInvite>(count_0_22812);
-        for (var i_0_22812 = 0; i_0_22812 < count_0_22812; i_0_22812++)
+        var count_0_50413 = reader.ReadInt32();
+        var list_0_50413 = new List<IExportedChatlistInvite>(count_0_50413);
+        for (var i_0_50413 = 0; i_0_50413 < count_0_50413; i_0_50413++)
         {
-            list_0_22812.Add((IExportedChatlistInvite)TLRegistry.Read(reader));
+            list_0_50413.Add((IExportedChatlistInvite)TLRegistry.Read(reader));
         }
-        obj.Invites = list_0_22812;
+        obj.Invites = list_0_50413;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -48486,37 +48486,37 @@ public sealed class ChatlistsChatlistInviteAlready : IChatlistsChatlistInvite
         var obj = new ChatlistsChatlistInviteAlready();
         obj.FilterId = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_57953 = reader.ReadInt32();
-        var list_0_57953 = new List<IPeer>(count_0_57953);
-        for (var i_0_57953 = 0; i_0_57953 < count_0_57953; i_0_57953++)
+        var count_0_73337 = reader.ReadInt32();
+        var list_0_73337 = new List<IPeer>(count_0_73337);
+        for (var i_0_73337 = 0; i_0_73337 < count_0_73337; i_0_73337++)
         {
-            list_0_57953.Add((IPeer)TLRegistry.Read(reader));
+            list_0_73337.Add((IPeer)TLRegistry.Read(reader));
         }
-        obj.MissingPeers = list_0_57953;
+        obj.MissingPeers = list_0_73337;
         _ = reader.ReadUInt32();
-        var count_0_14281 = reader.ReadInt32();
-        var list_0_14281 = new List<IPeer>(count_0_14281);
-        for (var i_0_14281 = 0; i_0_14281 < count_0_14281; i_0_14281++)
+        var count_0_91484 = reader.ReadInt32();
+        var list_0_91484 = new List<IPeer>(count_0_91484);
+        for (var i_0_91484 = 0; i_0_91484 < count_0_91484; i_0_91484++)
         {
-            list_0_14281.Add((IPeer)TLRegistry.Read(reader));
+            list_0_91484.Add((IPeer)TLRegistry.Read(reader));
         }
-        obj.AlreadyPeers = list_0_14281;
+        obj.AlreadyPeers = list_0_91484;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -48574,29 +48574,29 @@ public sealed class ChatlistsChatlistInvite : IChatlistsChatlistInvite
             obj.Emoticon = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_84432 = reader.ReadInt32();
-        var list_0_84432 = new List<IPeer>(count_0_84432);
-        for (var i_0_84432 = 0; i_0_84432 < count_0_84432; i_0_84432++)
+        var count_0_59397 = reader.ReadInt32();
+        var list_0_59397 = new List<IPeer>(count_0_59397);
+        for (var i_0_59397 = 0; i_0_59397 < count_0_59397; i_0_59397++)
         {
-            list_0_84432.Add((IPeer)TLRegistry.Read(reader));
+            list_0_59397.Add((IPeer)TLRegistry.Read(reader));
         }
-        obj.Peers = list_0_84432;
+        obj.Peers = list_0_59397;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -48635,29 +48635,29 @@ public sealed class ChatlistsChatlistUpdates : IChatlistsChatlistUpdates
     {
         var obj = new ChatlistsChatlistUpdates();
         _ = reader.ReadUInt32();
-        var count_0_57953 = reader.ReadInt32();
-        var list_0_57953 = new List<IPeer>(count_0_57953);
-        for (var i_0_57953 = 0; i_0_57953 < count_0_57953; i_0_57953++)
+        var count_0_73337 = reader.ReadInt32();
+        var list_0_73337 = new List<IPeer>(count_0_73337);
+        for (var i_0_73337 = 0; i_0_73337 < count_0_73337; i_0_73337++)
         {
-            list_0_57953.Add((IPeer)TLRegistry.Read(reader));
+            list_0_73337.Add((IPeer)TLRegistry.Read(reader));
         }
-        obj.MissingPeers = list_0_57953;
+        obj.MissingPeers = list_0_73337;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -48759,13 +48759,13 @@ public sealed class MessagePeerVoteMultiple : IMessagePeerVote
         var obj = new MessagePeerVoteMultiple();
         obj.Peer = (IPeer)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_800 = reader.ReadInt32();
-        var list_0_800 = new List<byte[]>(count_0_800);
-        for (var i_0_800 = 0; i_0_800 < count_0_800; i_0_800++)
+        var count_0_59805 = reader.ReadInt32();
+        var list_0_59805 = new List<byte[]>(count_0_59805);
+        for (var i_0_59805 = 0; i_0_59805 < count_0_59805; i_0_59805++)
         {
-            list_0_800.Add(reader.ReadBytes());
+            list_0_59805.Add(reader.ReadBytes());
         }
-        obj.Options = list_0_800;
+        obj.Options = list_0_59805;
         obj.Date = reader.ReadInt32();
         return obj;
     }
@@ -48833,13 +48833,13 @@ public sealed class StoryViews : IStoryViews
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_69446 = reader.ReadInt32();
-            var list_0_69446 = new List<IReactionCount>(count_0_69446);
-            for (var i_0_69446 = 0; i_0_69446 < count_0_69446; i_0_69446++)
+            var count_0_71404 = reader.ReadInt32();
+            var list_0_71404 = new List<IReactionCount>(count_0_71404);
+            for (var i_0_71404 = 0; i_0_71404 < count_0_71404; i_0_71404++)
             {
-                list_0_69446.Add((IReactionCount)TLRegistry.Read(reader));
+                list_0_71404.Add((IReactionCount)TLRegistry.Read(reader));
             }
-            obj.Reactions = list_0_69446;
+            obj.Reactions = list_0_71404;
         }
         if ((flags & (1 << 4)) != 0)
         {
@@ -48848,13 +48848,13 @@ public sealed class StoryViews : IStoryViews
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_93161 = reader.ReadInt32();
-            var list_0_93161 = new List<long>(count_0_93161);
-            for (var i_0_93161 = 0; i_0_93161 < count_0_93161; i_0_93161++)
+            var count_0_63602 = reader.ReadInt32();
+            var list_0_63602 = new List<long>(count_0_63602);
+            for (var i_0_63602 = 0; i_0_63602 < count_0_63602; i_0_63602++)
             {
-                list_0_93161.Add(reader.ReadInt64());
+                list_0_63602.Add(reader.ReadInt64());
             }
-            obj.RecentViewers = list_0_93161;
+            obj.RecentViewers = list_0_63602;
         }
         return obj;
     }
@@ -49061,36 +49061,36 @@ public sealed class StoryItem : IStoryItem
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         obj.Media = (IMessageMedia)TLRegistry.Read(reader);
         if ((flags & (1 << 14)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_97847 = reader.ReadInt32();
-            var list_0_97847 = new List<IMediaArea>(count_0_97847);
-            for (var i_0_97847 = 0; i_0_97847 < count_0_97847; i_0_97847++)
+            var count_0_69278 = reader.ReadInt32();
+            var list_0_69278 = new List<IMediaArea>(count_0_69278);
+            for (var i_0_69278 = 0; i_0_69278 < count_0_69278; i_0_69278++)
             {
-                list_0_97847.Add((IMediaArea)TLRegistry.Read(reader));
+                list_0_69278.Add((IMediaArea)TLRegistry.Read(reader));
             }
-            obj.MediaAreas = list_0_97847;
+            obj.MediaAreas = list_0_69278;
         }
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_93428 = reader.ReadInt32();
-            var list_0_93428 = new List<IPrivacyRule>(count_0_93428);
-            for (var i_0_93428 = 0; i_0_93428 < count_0_93428; i_0_93428++)
+            var count_0_8905 = reader.ReadInt32();
+            var list_0_8905 = new List<IPrivacyRule>(count_0_8905);
+            for (var i_0_8905 = 0; i_0_8905 < count_0_8905; i_0_8905++)
             {
-                list_0_93428.Add((IPrivacyRule)TLRegistry.Read(reader));
+                list_0_8905.Add((IPrivacyRule)TLRegistry.Read(reader));
             }
-            obj.Privacy = list_0_93428;
+            obj.Privacy = list_0_8905;
         }
         if ((flags & (1 << 3)) != 0)
         {
@@ -49103,13 +49103,13 @@ public sealed class StoryItem : IStoryItem
         if ((flags & (1 << 19)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_38276 = reader.ReadInt32();
-            var list_0_38276 = new List<int>(count_0_38276);
-            for (var i_0_38276 = 0; i_0_38276 < count_0_38276; i_0_38276++)
+            var count_0_14575 = reader.ReadInt32();
+            var list_0_14575 = new List<int>(count_0_14575);
+            for (var i_0_14575 = 0; i_0_14575 < count_0_14575; i_0_14575++)
             {
-                list_0_38276.Add(reader.ReadInt32());
+                list_0_14575.Add(reader.ReadInt32());
             }
-            obj.Albums = list_0_38276;
+            obj.Albums = list_0_14575;
         }
         if ((flags & (1 << 20)) != 0)
         {
@@ -49192,29 +49192,29 @@ public sealed class StoriesAllStories : IStoriesAllStories
         obj.Count = reader.ReadInt32();
         obj.State = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_96490 = reader.ReadInt32();
-        var list_0_96490 = new List<IPeerStories>(count_0_96490);
-        for (var i_0_96490 = 0; i_0_96490 < count_0_96490; i_0_96490++)
+        var count_0_44919 = reader.ReadInt32();
+        var list_0_44919 = new List<IPeerStories>(count_0_44919);
+        for (var i_0_44919 = 0; i_0_44919 < count_0_44919; i_0_44919++)
         {
-            list_0_96490.Add((IPeerStories)TLRegistry.Read(reader));
+            list_0_44919.Add((IPeerStories)TLRegistry.Read(reader));
         }
-        obj.PeerStories = list_0_96490;
+        obj.PeerStories = list_0_44919;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         obj.StealthMode = (IStoriesStealthMode)TLRegistry.Read(reader);
         return obj;
     }
@@ -49271,40 +49271,40 @@ public sealed class StoriesStories : IStoriesStories
         var flags = reader.ReadInt32();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_69975 = reader.ReadInt32();
-        var list_0_69975 = new List<IStoryItem>(count_0_69975);
-        for (var i_0_69975 = 0; i_0_69975 < count_0_69975; i_0_69975++)
+        var count_0_35249 = reader.ReadInt32();
+        var list_0_35249 = new List<IStoryItem>(count_0_35249);
+        for (var i_0_35249 = 0; i_0_35249 < count_0_35249; i_0_35249++)
         {
-            list_0_69975.Add((IStoryItem)TLRegistry.Read(reader));
+            list_0_35249.Add((IStoryItem)TLRegistry.Read(reader));
         }
-        obj.Stories = list_0_69975;
+        obj.Stories = list_0_35249;
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_80880 = reader.ReadInt32();
-            var list_0_80880 = new List<int>(count_0_80880);
-            for (var i_0_80880 = 0; i_0_80880 < count_0_80880; i_0_80880++)
+            var count_0_52351 = reader.ReadInt32();
+            var list_0_52351 = new List<int>(count_0_52351);
+            for (var i_0_52351 = 0; i_0_52351 < count_0_52351; i_0_52351++)
             {
-                list_0_80880.Add(reader.ReadInt32());
+                list_0_52351.Add(reader.ReadInt32());
             }
-            obj.PinnedToTop = list_0_80880;
+            obj.PinnedToTop = list_0_52351;
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -49464,29 +49464,29 @@ public sealed class StoriesStoryViewsList : IStoriesStoryViewsList
         obj.ForwardsCount = reader.ReadInt32();
         obj.ReactionsCount = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_36330 = reader.ReadInt32();
-        var list_0_36330 = new List<IStoryView>(count_0_36330);
-        for (var i_0_36330 = 0; i_0_36330 < count_0_36330; i_0_36330++)
+        var count_0_50210 = reader.ReadInt32();
+        var list_0_50210 = new List<IStoryView>(count_0_50210);
+        for (var i_0_50210 = 0; i_0_50210 < count_0_50210; i_0_50210++)
         {
-            list_0_36330.Add((IStoryView)TLRegistry.Read(reader));
+            list_0_50210.Add((IStoryView)TLRegistry.Read(reader));
         }
-        obj.Views = list_0_36330;
+        obj.Views = list_0_50210;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
@@ -49522,21 +49522,21 @@ public sealed class StoriesStoryViews : IStoriesStoryViews
     {
         var obj = new StoriesStoryViews();
         _ = reader.ReadUInt32();
-        var count_0_36330 = reader.ReadInt32();
-        var list_0_36330 = new List<IStoryViews>(count_0_36330);
-        for (var i_0_36330 = 0; i_0_36330 < count_0_36330; i_0_36330++)
+        var count_0_50210 = reader.ReadInt32();
+        var list_0_50210 = new List<IStoryViews>(count_0_50210);
+        for (var i_0_50210 = 0; i_0_50210 < count_0_50210; i_0_50210++)
         {
-            list_0_36330.Add((IStoryViews)TLRegistry.Read(reader));
+            list_0_50210.Add((IStoryViews)TLRegistry.Read(reader));
         }
-        obj.Views = list_0_36330;
+        obj.Views = list_0_50210;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -49638,13 +49638,13 @@ public sealed class InputReplyToMessage : IInputReplyTo
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_40238 = reader.ReadInt32();
-            var list_0_40238 = new List<IMessageEntity>(count_0_40238);
-            for (var i_0_40238 = 0; i_0_40238 < count_0_40238; i_0_40238++)
+            var count_0_95438 = reader.ReadInt32();
+            var list_0_95438 = new List<IMessageEntity>(count_0_95438);
+            for (var i_0_95438 = 0; i_0_95438 < count_0_95438; i_0_95438++)
             {
-                list_0_40238.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_95438.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.QuoteEntities = list_0_40238;
+            obj.QuoteEntities = list_0_95438;
         }
         if ((flags & (1 << 4)) != 0)
         {
@@ -49665,13 +49665,13 @@ public sealed class InputReplyToMessage : IInputReplyTo
         if ((flags & (1 << 8)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_38765 = reader.ReadInt32();
-            var list_0_38765 = new List<IRichText>(count_0_38765);
-            for (var i_0_38765 = 0; i_0_38765 < count_0_38765; i_0_38765++)
+            var count_0_16743 = reader.ReadInt32();
+            var list_0_16743 = new List<IRichText>(count_0_16743);
+            for (var i_0_16743 = 0; i_0_16743 < count_0_16743; i_0_16743++)
             {
-                list_0_38765.Add((IRichText)TLRegistry.Read(reader));
+                list_0_16743.Add((IRichText)TLRegistry.Read(reader));
             }
-            obj.QuoteRich = list_0_38765;
+            obj.QuoteRich = list_0_16743;
         }
         return obj;
     }
@@ -50125,13 +50125,13 @@ public sealed class PeerStories : IPeerStories
             obj.MaxReadId = reader.ReadInt32();
         }
         _ = reader.ReadUInt32();
-        var count_0_69975 = reader.ReadInt32();
-        var list_0_69975 = new List<IStoryItem>(count_0_69975);
-        for (var i_0_69975 = 0; i_0_69975 < count_0_69975; i_0_69975++)
+        var count_0_35249 = reader.ReadInt32();
+        var list_0_35249 = new List<IStoryItem>(count_0_35249);
+        for (var i_0_35249 = 0; i_0_35249 < count_0_35249; i_0_35249++)
         {
-            list_0_69975.Add((IStoryItem)TLRegistry.Read(reader));
+            list_0_35249.Add((IStoryItem)TLRegistry.Read(reader));
         }
-        obj.Stories = list_0_69975;
+        obj.Stories = list_0_35249;
         return obj;
     }
 }
@@ -50166,21 +50166,21 @@ public sealed class StoriesPeerStories : IStoriesPeerStories
         var obj = new StoriesPeerStories();
         obj.Stories = (IPeerStories)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -50215,21 +50215,21 @@ public sealed class MessagesWebPage : IMessagesWebPage
         var obj = new MessagesWebPage();
         obj.Webpage = (IWebPage)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -50364,21 +50364,21 @@ public sealed class PaymentsCheckedGiftCode : IPaymentsCheckedGiftCode
             obj.UsedDate = reader.ReadInt32();
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -50690,25 +50690,25 @@ public sealed class PremiumBoostsList : IPremiumBoostsList
         var flags = reader.ReadInt32();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_25553 = reader.ReadInt32();
-        var list_0_25553 = new List<IBoost>(count_0_25553);
-        for (var i_0_25553 = 0; i_0_25553 < count_0_25553; i_0_25553++)
+        var count_0_36539 = reader.ReadInt32();
+        var list_0_36539 = new List<IBoost>(count_0_36539);
+        for (var i_0_36539 = 0; i_0_36539 < count_0_36539; i_0_36539++)
         {
-            list_0_25553.Add((IBoost)TLRegistry.Read(reader));
+            list_0_36539.Add((IBoost)TLRegistry.Read(reader));
         }
-        obj.Boosts = list_0_25553;
+        obj.Boosts = list_0_36539;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -50795,29 +50795,29 @@ public sealed class PremiumMyBoosts : IPremiumMyBoosts
     {
         var obj = new PremiumMyBoosts();
         _ = reader.ReadUInt32();
-        var count_0_86794 = reader.ReadInt32();
-        var list_0_86794 = new List<IMyBoost>(count_0_86794);
-        for (var i_0_86794 = 0; i_0_86794 < count_0_86794; i_0_86794++)
+        var count_0_7348 = reader.ReadInt32();
+        var list_0_7348 = new List<IMyBoost>(count_0_7348);
+        for (var i_0_7348 = 0; i_0_7348 < count_0_7348; i_0_7348++)
         {
-            list_0_86794.Add((IMyBoost)TLRegistry.Read(reader));
+            list_0_7348.Add((IMyBoost)TLRegistry.Read(reader));
         }
-        obj.MyBoosts = list_0_86794;
+        obj.MyBoosts = list_0_7348;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -50907,24 +50907,24 @@ public sealed class PremiumBoostsStatus : IPremiumBoostsStatus
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_71613 = reader.ReadInt32();
-            var list_0_71613 = new List<IPrepaidGiveaway>(count_0_71613);
-            for (var i_0_71613 = 0; i_0_71613 < count_0_71613; i_0_71613++)
+            var count_0_74428 = reader.ReadInt32();
+            var list_0_74428 = new List<IPrepaidGiveaway>(count_0_74428);
+            for (var i_0_74428 = 0; i_0_74428 < count_0_74428; i_0_74428++)
             {
-                list_0_71613.Add((IPrepaidGiveaway)TLRegistry.Read(reader));
+                list_0_74428.Add((IPrepaidGiveaway)TLRegistry.Read(reader));
             }
-            obj.PrepaidGiveaways = list_0_71613;
+            obj.PrepaidGiveaways = list_0_74428;
         }
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_32601 = reader.ReadInt32();
-            var list_0_32601 = new List<int>(count_0_32601);
-            for (var i_0_32601 = 0; i_0_32601 < count_0_32601; i_0_32601++)
+            var count_0_9061 = reader.ReadInt32();
+            var list_0_9061 = new List<int>(count_0_9061);
+            for (var i_0_9061 = 0; i_0_9061 < count_0_9061; i_0_9061++)
             {
-                list_0_32601.Add(reader.ReadInt32());
+                list_0_9061.Add(reader.ReadInt32());
             }
-            obj.MyBoostSlots = list_0_32601;
+            obj.MyBoostSlots = list_0_9061;
         }
         return obj;
     }
@@ -51147,33 +51147,33 @@ public sealed class StatsPublicForwards : IStatsPublicForwards
         var flags = reader.ReadInt32();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_78530 = reader.ReadInt32();
-        var list_0_78530 = new List<IPublicForward>(count_0_78530);
-        for (var i_0_78530 = 0; i_0_78530 < count_0_78530; i_0_78530++)
+        var count_0_97630 = reader.ReadInt32();
+        var list_0_97630 = new List<IPublicForward>(count_0_97630);
+        for (var i_0_97630 = 0; i_0_97630 < count_0_97630; i_0_97630++)
         {
-            list_0_78530.Add((IPublicForward)TLRegistry.Read(reader));
+            list_0_97630.Add((IPublicForward)TLRegistry.Read(reader));
         }
-        obj.Forwards = list_0_78530;
+        obj.Forwards = list_0_97630;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -51269,13 +51269,13 @@ public sealed class PeerColorCollectible : IPeerColor
         obj.BackgroundEmojiId = reader.ReadInt64();
         obj.AccentColor = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_84870 = reader.ReadInt32();
-        var list_0_84870 = new List<int>(count_0_84870);
-        for (var i_0_84870 = 0; i_0_84870 < count_0_84870; i_0_84870++)
+        var count_0_8330 = reader.ReadInt32();
+        var list_0_8330 = new List<int>(count_0_8330);
+        for (var i_0_8330 = 0; i_0_8330 < count_0_8330; i_0_8330++)
         {
-            list_0_84870.Add(reader.ReadInt32());
+            list_0_8330.Add(reader.ReadInt32());
         }
-        obj.Colors = list_0_84870;
+        obj.Colors = list_0_8330;
         if ((flags & (1 << 0)) != 0)
         {
             obj.DarkAccentColor = reader.ReadInt32();
@@ -51283,13 +51283,13 @@ public sealed class PeerColorCollectible : IPeerColor
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_41152 = reader.ReadInt32();
-            var list_0_41152 = new List<int>(count_0_41152);
-            for (var i_0_41152 = 0; i_0_41152 < count_0_41152; i_0_41152++)
+            var count_0_16103 = reader.ReadInt32();
+            var list_0_16103 = new List<int>(count_0_16103);
+            for (var i_0_16103 = 0; i_0_16103 < count_0_16103; i_0_16103++)
             {
-                list_0_41152.Add(reader.ReadInt32());
+                list_0_16103.Add(reader.ReadInt32());
             }
-            obj.DarkColors = list_0_41152;
+            obj.DarkColors = list_0_16103;
         }
         return obj;
     }
@@ -51334,13 +51334,13 @@ public sealed class HelpPeerColorSet : IHelpPeerColorSet
     {
         var obj = new HelpPeerColorSet();
         _ = reader.ReadUInt32();
-        var count_0_84870 = reader.ReadInt32();
-        var list_0_84870 = new List<int>(count_0_84870);
-        for (var i_0_84870 = 0; i_0_84870 < count_0_84870; i_0_84870++)
+        var count_0_8330 = reader.ReadInt32();
+        var list_0_8330 = new List<int>(count_0_8330);
+        for (var i_0_8330 = 0; i_0_8330 < count_0_8330; i_0_8330++)
         {
-            list_0_84870.Add(reader.ReadInt32());
+            list_0_8330.Add(reader.ReadInt32());
         }
-        obj.Colors = list_0_84870;
+        obj.Colors = list_0_8330;
         return obj;
     }
 }
@@ -51379,29 +51379,29 @@ public sealed class HelpPeerColorProfileSet : IHelpPeerColorSet
     {
         var obj = new HelpPeerColorProfileSet();
         _ = reader.ReadUInt32();
-        var count_0_67543 = reader.ReadInt32();
-        var list_0_67543 = new List<int>(count_0_67543);
-        for (var i_0_67543 = 0; i_0_67543 < count_0_67543; i_0_67543++)
+        var count_0_12143 = reader.ReadInt32();
+        var list_0_12143 = new List<int>(count_0_12143);
+        for (var i_0_12143 = 0; i_0_12143 < count_0_12143; i_0_12143++)
         {
-            list_0_67543.Add(reader.ReadInt32());
+            list_0_12143.Add(reader.ReadInt32());
         }
-        obj.PaletteColors = list_0_67543;
+        obj.PaletteColors = list_0_12143;
         _ = reader.ReadUInt32();
-        var count_0_82874 = reader.ReadInt32();
-        var list_0_82874 = new List<int>(count_0_82874);
-        for (var i_0_82874 = 0; i_0_82874 < count_0_82874; i_0_82874++)
+        var count_0_68043 = reader.ReadInt32();
+        var list_0_68043 = new List<int>(count_0_68043);
+        for (var i_0_68043 = 0; i_0_68043 < count_0_68043; i_0_68043++)
         {
-            list_0_82874.Add(reader.ReadInt32());
+            list_0_68043.Add(reader.ReadInt32());
         }
-        obj.BgColors = list_0_82874;
+        obj.BgColors = list_0_68043;
         _ = reader.ReadUInt32();
-        var count_0_92884 = reader.ReadInt32();
-        var list_0_92884 = new List<int>(count_0_92884);
-        for (var i_0_92884 = 0; i_0_92884 < count_0_92884; i_0_92884++)
+        var count_0_36335 = reader.ReadInt32();
+        var list_0_36335 = new List<int>(count_0_36335);
+        for (var i_0_36335 = 0; i_0_36335 < count_0_36335; i_0_36335++)
         {
-            list_0_92884.Add(reader.ReadInt32());
+            list_0_36335.Add(reader.ReadInt32());
         }
-        obj.StoryColors = list_0_92884;
+        obj.StoryColors = list_0_36335;
         return obj;
     }
 }
@@ -51510,13 +51510,13 @@ public sealed class HelpPeerColors : IHelpPeerColors
         var obj = new HelpPeerColors();
         obj.Hash = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_84870 = reader.ReadInt32();
-        var list_0_84870 = new List<IHelpPeerColorOption>(count_0_84870);
-        for (var i_0_84870 = 0; i_0_84870 < count_0_84870; i_0_84870++)
+        var count_0_8330 = reader.ReadInt32();
+        var list_0_8330 = new List<IHelpPeerColorOption>(count_0_8330);
+        for (var i_0_8330 = 0; i_0_8330 < count_0_8330; i_0_8330++)
         {
-            list_0_84870.Add((IHelpPeerColorOption)TLRegistry.Read(reader));
+            list_0_8330.Add((IHelpPeerColorOption)TLRegistry.Read(reader));
         }
-        obj.Colors = list_0_84870;
+        obj.Colors = list_0_8330;
         return obj;
     }
 }
@@ -51633,29 +51633,29 @@ public sealed class StoriesStoryReactionsList : IStoriesStoryReactionsList
         var flags = reader.ReadInt32();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_69446 = reader.ReadInt32();
-        var list_0_69446 = new List<IStoryReaction>(count_0_69446);
-        for (var i_0_69446 = 0; i_0_69446 < count_0_69446; i_0_69446++)
+        var count_0_71404 = reader.ReadInt32();
+        var list_0_71404 = new List<IStoryReaction>(count_0_71404);
+        for (var i_0_71404 = 0; i_0_71404 < count_0_71404; i_0_71404++)
         {
-            list_0_69446.Add((IStoryReaction)TLRegistry.Read(reader));
+            list_0_71404.Add((IStoryReaction)TLRegistry.Read(reader));
         }
-        obj.Reactions = list_0_69446;
+        obj.Reactions = list_0_71404;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
@@ -51786,37 +51786,37 @@ public sealed class MessagesSavedDialogs : IMessagesSavedDialogs
     {
         var obj = new MessagesSavedDialogs();
         _ = reader.ReadUInt32();
-        var count_0_19044 = reader.ReadInt32();
-        var list_0_19044 = new List<ISavedDialog>(count_0_19044);
-        for (var i_0_19044 = 0; i_0_19044 < count_0_19044; i_0_19044++)
+        var count_0_8051 = reader.ReadInt32();
+        var list_0_8051 = new List<ISavedDialog>(count_0_8051);
+        for (var i_0_8051 = 0; i_0_8051 < count_0_8051; i_0_8051++)
         {
-            list_0_19044.Add((ISavedDialog)TLRegistry.Read(reader));
+            list_0_8051.Add((ISavedDialog)TLRegistry.Read(reader));
         }
-        obj.Dialogs = list_0_19044;
+        obj.Dialogs = list_0_8051;
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -51865,37 +51865,37 @@ public sealed class MessagesSavedDialogsSlice : IMessagesSavedDialogs
         var obj = new MessagesSavedDialogsSlice();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_19044 = reader.ReadInt32();
-        var list_0_19044 = new List<ISavedDialog>(count_0_19044);
-        for (var i_0_19044 = 0; i_0_19044 < count_0_19044; i_0_19044++)
+        var count_0_8051 = reader.ReadInt32();
+        var list_0_8051 = new List<ISavedDialog>(count_0_8051);
+        for (var i_0_8051 = 0; i_0_8051 < count_0_8051; i_0_8051++)
         {
-            list_0_19044.Add((ISavedDialog)TLRegistry.Read(reader));
+            list_0_8051.Add((ISavedDialog)TLRegistry.Read(reader));
         }
-        obj.Dialogs = list_0_19044;
+        obj.Dialogs = list_0_8051;
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -51992,13 +51992,13 @@ public sealed class MessagesSavedReactionTags : IMessagesSavedReactionTags
     {
         var obj = new MessagesSavedReactionTags();
         _ = reader.ReadUInt32();
-        var count_0_32665 = reader.ReadInt32();
-        var list_0_32665 = new List<ISavedReactionTag>(count_0_32665);
-        for (var i_0_32665 = 0; i_0_32665 < count_0_32665; i_0_32665++)
+        var count_0_16040 = reader.ReadInt32();
+        var list_0_16040 = new List<ISavedReactionTag>(count_0_16040);
+        for (var i_0_16040 = 0; i_0_16040 < count_0_16040; i_0_16040++)
         {
-            list_0_32665.Add((ISavedReactionTag)TLRegistry.Read(reader));
+            list_0_16040.Add((ISavedReactionTag)TLRegistry.Read(reader));
         }
-        obj.Tags = list_0_32665;
+        obj.Tags = list_0_16040;
         obj.Hash = reader.ReadInt64();
         return obj;
     }
@@ -52171,13 +52171,13 @@ public sealed class BusinessWorkHours : IBusinessWorkHours
         obj.OpenNow = (flags & (1 << 0)) != 0;
         obj.TimezoneId = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_37758 = reader.ReadInt32();
-        var list_0_37758 = new List<IBusinessWeeklyOpen>(count_0_37758);
-        for (var i_0_37758 = 0; i_0_37758 < count_0_37758; i_0_37758++)
+        var count_0_22743 = reader.ReadInt32();
+        var list_0_22743 = new List<IBusinessWeeklyOpen>(count_0_22743);
+        for (var i_0_22743 = 0; i_0_22743 < count_0_22743; i_0_22743++)
         {
-            list_0_37758.Add((IBusinessWeeklyOpen)TLRegistry.Read(reader));
+            list_0_22743.Add((IBusinessWeeklyOpen)TLRegistry.Read(reader));
         }
-        obj.WeeklyOpen = list_0_37758;
+        obj.WeeklyOpen = list_0_22743;
         return obj;
     }
 }
@@ -52258,13 +52258,13 @@ public sealed class InputBusinessRecipients : IInputBusinessRecipients
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_26835 = reader.ReadInt32();
-            var list_0_26835 = new List<IInputUser>(count_0_26835);
-            for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+            var count_0_39089 = reader.ReadInt32();
+            var list_0_39089 = new List<IInputUser>(count_0_39089);
+            for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
             {
-                list_0_26835.Add((IInputUser)TLRegistry.Read(reader));
+                list_0_39089.Add((IInputUser)TLRegistry.Read(reader));
             }
-            obj.Users = list_0_26835;
+            obj.Users = list_0_39089;
         }
         return obj;
     }
@@ -52314,13 +52314,13 @@ public sealed class BusinessRecipients : IBusinessRecipients
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_26835 = reader.ReadInt32();
-            var list_0_26835 = new List<long>(count_0_26835);
-            for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+            var count_0_39089 = reader.ReadInt32();
+            var list_0_39089 = new List<long>(count_0_39089);
+            for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
             {
-                list_0_26835.Add(reader.ReadInt64());
+                list_0_39089.Add(reader.ReadInt64());
             }
-            obj.Users = list_0_26835;
+            obj.Users = list_0_39089;
         }
         return obj;
     }
@@ -52555,13 +52555,13 @@ public sealed class HelpTimezonesList : IHelpTimezonesList
     {
         var obj = new HelpTimezonesList();
         _ = reader.ReadUInt32();
-        var count_0_82457 = reader.ReadInt32();
-        var list_0_82457 = new List<ITimezone>(count_0_82457);
-        for (var i_0_82457 = 0; i_0_82457 < count_0_82457; i_0_82457++)
+        var count_0_68826 = reader.ReadInt32();
+        var list_0_68826 = new List<ITimezone>(count_0_68826);
+        for (var i_0_68826 = 0; i_0_68826 < count_0_68826; i_0_68826++)
         {
-            list_0_82457.Add((ITimezone)TLRegistry.Read(reader));
+            list_0_68826.Add((ITimezone)TLRegistry.Read(reader));
         }
-        obj.Timezones = list_0_82457;
+        obj.Timezones = list_0_68826;
         obj.Hash = reader.ReadInt32();
         return obj;
     }
@@ -52674,37 +52674,37 @@ public sealed class MessagesQuickReplies : IMessagesQuickReplies
     {
         var obj = new MessagesQuickReplies();
         _ = reader.ReadUInt32();
-        var count_0_12003 = reader.ReadInt32();
-        var list_0_12003 = new List<IQuickReply>(count_0_12003);
-        for (var i_0_12003 = 0; i_0_12003 < count_0_12003; i_0_12003++)
+        var count_0_57530 = reader.ReadInt32();
+        var list_0_57530 = new List<IQuickReply>(count_0_57530);
+        for (var i_0_57530 = 0; i_0_57530 < count_0_57530; i_0_57530++)
         {
-            list_0_12003.Add((IQuickReply)TLRegistry.Read(reader));
+            list_0_57530.Add((IQuickReply)TLRegistry.Read(reader));
         }
-        obj.QuickReplies = list_0_12003;
+        obj.QuickReplies = list_0_57530;
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -52810,21 +52810,21 @@ public sealed class AccountConnectedBots : IAccountConnectedBots
     {
         var obj = new AccountConnectedBots();
         _ = reader.ReadUInt32();
-        var count_0_8576 = reader.ReadInt32();
-        var list_0_8576 = new List<IConnectedBot>(count_0_8576);
-        for (var i_0_8576 = 0; i_0_8576 < count_0_8576; i_0_8576++)
+        var count_0_40597 = reader.ReadInt32();
+        var list_0_40597 = new List<IConnectedBot>(count_0_40597);
+        for (var i_0_40597 = 0; i_0_40597 < count_0_40597; i_0_40597++)
         {
-            list_0_8576.Add((IConnectedBot)TLRegistry.Read(reader));
+            list_0_40597.Add((IConnectedBot)TLRegistry.Read(reader));
         }
-        obj.ConnectedBots = list_0_8576;
+        obj.ConnectedBots = list_0_40597;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -52855,13 +52855,13 @@ public sealed class MessagesDialogFilters : IMessagesDialogFilters
         var flags = reader.ReadInt32();
         obj.TagsEnabled = (flags & (1 << 0)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_84593 = reader.ReadInt32();
-        var list_0_84593 = new List<IDialogFilter>(count_0_84593);
-        for (var i_0_84593 = 0; i_0_84593 < count_0_84593; i_0_84593++)
+        var count_0_39574 = reader.ReadInt32();
+        var list_0_39574 = new List<IDialogFilter>(count_0_39574);
+        for (var i_0_39574 = 0; i_0_39574 < count_0_39574; i_0_39574++)
         {
-            list_0_84593.Add((IDialogFilter)TLRegistry.Read(reader));
+            list_0_39574.Add((IDialogFilter)TLRegistry.Read(reader));
         }
-        obj.Filters = list_0_84593;
+        obj.Filters = list_0_39574;
         return obj;
     }
 }
@@ -53038,13 +53038,13 @@ public sealed class MessagesMyStickers : IMessagesMyStickers
         var obj = new MessagesMyStickers();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_30095 = reader.ReadInt32();
-        var list_0_30095 = new List<IStickerSetCovered>(count_0_30095);
-        for (var i_0_30095 = 0; i_0_30095 < count_0_30095; i_0_30095++)
+        var count_0_78323 = reader.ReadInt32();
+        var list_0_78323 = new List<IStickerSetCovered>(count_0_78323);
+        for (var i_0_78323 = 0; i_0_78323 < count_0_78323; i_0_78323++)
         {
-            list_0_30095.Add((IStickerSetCovered)TLRegistry.Read(reader));
+            list_0_78323.Add((IStickerSetCovered)TLRegistry.Read(reader));
         }
-        obj.Sets = list_0_30095;
+        obj.Sets = list_0_78323;
         return obj;
     }
 }
@@ -53176,24 +53176,24 @@ public sealed class InputBusinessBotRecipients : IInputBusinessBotRecipients
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_26835 = reader.ReadInt32();
-            var list_0_26835 = new List<IInputUser>(count_0_26835);
-            for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+            var count_0_39089 = reader.ReadInt32();
+            var list_0_39089 = new List<IInputUser>(count_0_39089);
+            for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
             {
-                list_0_26835.Add((IInputUser)TLRegistry.Read(reader));
+                list_0_39089.Add((IInputUser)TLRegistry.Read(reader));
             }
-            obj.Users = list_0_26835;
+            obj.Users = list_0_39089;
         }
         if ((flags & (1 << 6)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_2222 = reader.ReadInt32();
-            var list_0_2222 = new List<IInputUser>(count_0_2222);
-            for (var i_0_2222 = 0; i_0_2222 < count_0_2222; i_0_2222++)
+            var count_0_69888 = reader.ReadInt32();
+            var list_0_69888 = new List<IInputUser>(count_0_69888);
+            for (var i_0_69888 = 0; i_0_69888 < count_0_69888; i_0_69888++)
             {
-                list_0_2222.Add((IInputUser)TLRegistry.Read(reader));
+                list_0_69888.Add((IInputUser)TLRegistry.Read(reader));
             }
-            obj.ExcludeUsers = list_0_2222;
+            obj.ExcludeUsers = list_0_69888;
         }
         return obj;
     }
@@ -53254,24 +53254,24 @@ public sealed class BusinessBotRecipients : IBusinessBotRecipients
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_26835 = reader.ReadInt32();
-            var list_0_26835 = new List<long>(count_0_26835);
-            for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+            var count_0_39089 = reader.ReadInt32();
+            var list_0_39089 = new List<long>(count_0_39089);
+            for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
             {
-                list_0_26835.Add(reader.ReadInt64());
+                list_0_39089.Add(reader.ReadInt64());
             }
-            obj.Users = list_0_26835;
+            obj.Users = list_0_39089;
         }
         if ((flags & (1 << 6)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_2222 = reader.ReadInt32();
-            var list_0_2222 = new List<long>(count_0_2222);
-            for (var i_0_2222 = 0; i_0_2222 < count_0_2222; i_0_2222++)
+            var count_0_69888 = reader.ReadInt32();
+            var list_0_69888 = new List<long>(count_0_69888);
+            for (var i_0_69888 = 0; i_0_69888 < count_0_69888; i_0_69888++)
             {
-                list_0_2222.Add(reader.ReadInt64());
+                list_0_69888.Add(reader.ReadInt64());
             }
-            obj.ExcludeUsers = list_0_2222;
+            obj.ExcludeUsers = list_0_69888;
         }
         return obj;
     }
@@ -53326,21 +53326,21 @@ public sealed class ContactsContactBirthdays : IContactsContactBirthdays
     {
         var obj = new ContactsContactBirthdays();
         _ = reader.ReadUInt32();
-        var count_0_95226 = reader.ReadInt32();
-        var list_0_95226 = new List<IContactBirthday>(count_0_95226);
-        for (var i_0_95226 = 0; i_0_95226 < count_0_95226; i_0_95226++)
+        var count_0_81578 = reader.ReadInt32();
+        var list_0_81578 = new List<IContactBirthday>(count_0_81578);
+        for (var i_0_81578 = 0; i_0_81578 < count_0_81578; i_0_81578++)
         {
-            list_0_95226.Add((IContactBirthday)TLRegistry.Read(reader));
+            list_0_81578.Add((IContactBirthday)TLRegistry.Read(reader));
         }
-        obj.Contacts = list_0_95226;
+        obj.Contacts = list_0_81578;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -53396,13 +53396,13 @@ public sealed class MessagesInvitedUsers : IMessagesInvitedUsers
         var obj = new MessagesInvitedUsers();
         obj.Updates = (IUpdates)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_95175 = reader.ReadInt32();
-        var list_0_95175 = new List<IMissingInvitee>(count_0_95175);
-        for (var i_0_95175 = 0; i_0_95175 < count_0_95175; i_0_95175++)
+        var count_0_15374 = reader.ReadInt32();
+        var list_0_15374 = new List<IMissingInvitee>(count_0_15374);
+        for (var i_0_15374 = 0; i_0_15374 < count_0_15374; i_0_15374++)
         {
-            list_0_95175.Add((IMissingInvitee)TLRegistry.Read(reader));
+            list_0_15374.Add((IMissingInvitee)TLRegistry.Read(reader));
         }
-        obj.MissingInvitees = list_0_95175;
+        obj.MissingInvitees = list_0_15374;
         return obj;
     }
 }
@@ -53445,13 +53445,13 @@ public sealed class InputBusinessChatLink : IInputBusinessChatLink
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 1)) != 0)
         {
@@ -53504,13 +53504,13 @@ public sealed class BusinessChatLink : IBusinessChatLink
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 1)) != 0)
         {
@@ -53555,29 +53555,29 @@ public sealed class AccountBusinessChatLinks : IAccountBusinessChatLinks
     {
         var obj = new AccountBusinessChatLinks();
         _ = reader.ReadUInt32();
-        var count_0_9169 = reader.ReadInt32();
-        var list_0_9169 = new List<IBusinessChatLink>(count_0_9169);
-        for (var i_0_9169 = 0; i_0_9169 < count_0_9169; i_0_9169++)
+        var count_0_61532 = reader.ReadInt32();
+        var list_0_61532 = new List<IBusinessChatLink>(count_0_61532);
+        for (var i_0_61532 = 0; i_0_61532 < count_0_61532; i_0_61532++)
         {
-            list_0_9169.Add((IBusinessChatLink)TLRegistry.Read(reader));
+            list_0_61532.Add((IBusinessChatLink)TLRegistry.Read(reader));
         }
-        obj.Links = list_0_9169;
+        obj.Links = list_0_61532;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -53631,30 +53631,30 @@ public sealed class AccountResolvedBusinessChatLinks : IAccountResolvedBusinessC
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -53860,13 +53860,13 @@ public sealed class ChannelsSponsoredMessageReportResultChooseOption : IChannels
         var obj = new ChannelsSponsoredMessageReportResultChooseOption();
         obj.Title = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_800 = reader.ReadInt32();
-        var list_0_800 = new List<ISponsoredMessageReportOption>(count_0_800);
-        for (var i_0_800 = 0; i_0_800 < count_0_800; i_0_800++)
+        var count_0_59805 = reader.ReadInt32();
+        var list_0_59805 = new List<ISponsoredMessageReportOption>(count_0_59805);
+        for (var i_0_59805 = 0; i_0_59805 < count_0_59805; i_0_59805++)
         {
-            list_0_800.Add((ISponsoredMessageReportOption)TLRegistry.Read(reader));
+            list_0_59805.Add((ISponsoredMessageReportOption)TLRegistry.Read(reader));
         }
-        obj.Options = list_0_800;
+        obj.Options = list_0_59805;
         return obj;
     }
 }
@@ -54087,21 +54087,21 @@ public sealed class MessagesAvailableEffects : IMessagesAvailableEffects
         var obj = new MessagesAvailableEffects();
         obj.Hash = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_70211 = reader.ReadInt32();
-        var list_0_70211 = new List<IAvailableEffect>(count_0_70211);
-        for (var i_0_70211 = 0; i_0_70211 < count_0_70211; i_0_70211++)
+        var count_0_41090 = reader.ReadInt32();
+        var list_0_41090 = new List<IAvailableEffect>(count_0_41090);
+        for (var i_0_41090 = 0; i_0_41090 < count_0_41090; i_0_41090++)
         {
-            list_0_70211.Add((IAvailableEffect)TLRegistry.Read(reader));
+            list_0_41090.Add((IAvailableEffect)TLRegistry.Read(reader));
         }
-        obj.Effects = list_0_70211;
+        obj.Effects = list_0_41090;
         _ = reader.ReadUInt32();
-        var count_0_66958 = reader.ReadInt32();
-        var list_0_66958 = new List<IDocument>(count_0_66958);
-        for (var i_0_66958 = 0; i_0_66958 < count_0_66958; i_0_66958++)
+        var count_0_3927 = reader.ReadInt32();
+        var list_0_3927 = new List<IDocument>(count_0_3927);
+        for (var i_0_3927 = 0; i_0_3927 < count_0_3927; i_0_3927++)
         {
-            list_0_66958.Add((IDocument)TLRegistry.Read(reader));
+            list_0_3927.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Documents = list_0_66958;
+        obj.Documents = list_0_3927;
         return obj;
     }
 }
@@ -54542,13 +54542,13 @@ public sealed class StarsTransaction : IStarsTransaction
         if ((flags & (1 << 9)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_66813 = reader.ReadInt32();
-            var list_0_66813 = new List<IMessageMedia>(count_0_66813);
-            for (var i_0_66813 = 0; i_0_66813 < count_0_66813; i_0_66813++)
+            var count_0_43538 = reader.ReadInt32();
+            var list_0_43538 = new List<IMessageMedia>(count_0_43538);
+            for (var i_0_43538 = 0; i_0_43538 < count_0_43538; i_0_43538++)
             {
-                list_0_66813.Add((IMessageMedia)TLRegistry.Read(reader));
+                list_0_43538.Add((IMessageMedia)TLRegistry.Read(reader));
             }
-            obj.ExtendedMedia = list_0_66813;
+            obj.ExtendedMedia = list_0_43538;
         }
         if ((flags & (1 << 12)) != 0)
         {
@@ -54673,13 +54673,13 @@ public sealed class PaymentsStarsStatus : IPaymentsStarsStatus
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_74598 = reader.ReadInt32();
-            var list_0_74598 = new List<IStarsSubscription>(count_0_74598);
-            for (var i_0_74598 = 0; i_0_74598 < count_0_74598; i_0_74598++)
+            var count_0_51311 = reader.ReadInt32();
+            var list_0_51311 = new List<IStarsSubscription>(count_0_51311);
+            for (var i_0_51311 = 0; i_0_51311 < count_0_51311; i_0_51311++)
             {
-                list_0_74598.Add((IStarsSubscription)TLRegistry.Read(reader));
+                list_0_51311.Add((IStarsSubscription)TLRegistry.Read(reader));
             }
-            obj.Subscriptions = list_0_74598;
+            obj.Subscriptions = list_0_51311;
         }
         if ((flags & (1 << 2)) != 0)
         {
@@ -54692,34 +54692,34 @@ public sealed class PaymentsStarsStatus : IPaymentsStarsStatus
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_44610 = reader.ReadInt32();
-            var list_0_44610 = new List<IStarsTransaction>(count_0_44610);
-            for (var i_0_44610 = 0; i_0_44610 < count_0_44610; i_0_44610++)
+            var count_0_19359 = reader.ReadInt32();
+            var list_0_19359 = new List<IStarsTransaction>(count_0_19359);
+            for (var i_0_19359 = 0; i_0_19359 < count_0_19359; i_0_19359++)
             {
-                list_0_44610.Add((IStarsTransaction)TLRegistry.Read(reader));
+                list_0_19359.Add((IStarsTransaction)TLRegistry.Read(reader));
             }
-            obj.History = list_0_44610;
+            obj.History = list_0_19359;
         }
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -54792,33 +54792,33 @@ public sealed class StoriesFoundStories : IStoriesFoundStories
         var flags = reader.ReadInt32();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_69975 = reader.ReadInt32();
-        var list_0_69975 = new List<IFoundStory>(count_0_69975);
-        for (var i_0_69975 = 0; i_0_69975 < count_0_69975; i_0_69975++)
+        var count_0_35249 = reader.ReadInt32();
+        var list_0_35249 = new List<IFoundStory>(count_0_35249);
+        for (var i_0_35249 = 0; i_0_35249 < count_0_35249; i_0_35249++)
         {
-            list_0_69975.Add((IFoundStory)TLRegistry.Read(reader));
+            list_0_35249.Add((IFoundStory)TLRegistry.Read(reader));
         }
-        obj.Stories = list_0_69975;
+        obj.Stories = list_0_35249;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -55091,13 +55091,13 @@ public sealed class BotsPopularAppBots : IBotsPopularAppBots
             obj.NextOffset = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -55151,21 +55151,21 @@ public sealed class BotsPreviewInfo : IBotsPreviewInfo
     {
         var obj = new BotsPreviewInfo();
         _ = reader.ReadUInt32();
-        var count_0_79347 = reader.ReadInt32();
-        var list_0_79347 = new List<IBotPreviewMedia>(count_0_79347);
-        for (var i_0_79347 = 0; i_0_79347 < count_0_79347; i_0_79347++)
+        var count_0_74337 = reader.ReadInt32();
+        var list_0_74337 = new List<IBotPreviewMedia>(count_0_74337);
+        for (var i_0_74337 = 0; i_0_74337 < count_0_74337; i_0_74337++)
         {
-            list_0_79347.Add((IBotPreviewMedia)TLRegistry.Read(reader));
+            list_0_74337.Add((IBotPreviewMedia)TLRegistry.Read(reader));
         }
-        obj.Media = list_0_79347;
+        obj.Media = list_0_74337;
         _ = reader.ReadUInt32();
-        var count_0_44867 = reader.ReadInt32();
-        var list_0_44867 = new List<string>(count_0_44867);
-        for (var i_0_44867 = 0; i_0_44867 < count_0_44867; i_0_44867++)
+        var count_0_1195 = reader.ReadInt32();
+        var list_0_1195 = new List<string>(count_0_1195);
+        for (var i_0_1195 = 0; i_0_1195 < count_0_1195; i_0_1195++)
         {
-            list_0_44867.Add(reader.ReadString());
+            list_0_1195.Add(reader.ReadString());
         }
-        obj.LangCodes = list_0_44867;
+        obj.LangCodes = list_0_1195;
         return obj;
     }
 }
@@ -55367,13 +55367,13 @@ public sealed class StarsGiveawayOption : IStarsGiveawayOption
         obj.Currency = reader.ReadString();
         obj.Amount = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_16920 = reader.ReadInt32();
-        var list_0_16920 = new List<IStarsGiveawayWinnersOption>(count_0_16920);
-        for (var i_0_16920 = 0; i_0_16920 < count_0_16920; i_0_16920++)
+        var count_0_81980 = reader.ReadInt32();
+        var list_0_81980 = new List<IStarsGiveawayWinnersOption>(count_0_81980);
+        for (var i_0_81980 = 0; i_0_81980 < count_0_81980; i_0_81980++)
         {
-            list_0_16920.Add((IStarsGiveawayWinnersOption)TLRegistry.Read(reader));
+            list_0_81980.Add((IStarsGiveawayWinnersOption)TLRegistry.Read(reader));
         }
-        obj.Winners = list_0_16920;
+        obj.Winners = list_0_81980;
         return obj;
     }
 }
@@ -55818,13 +55818,13 @@ public sealed class StarGiftUnique : IStarGift
             obj.OwnerAddress = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_65770 = reader.ReadInt32();
-        var list_0_65770 = new List<IStarGiftAttribute>(count_0_65770);
-        for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+        var count_0_50536 = reader.ReadInt32();
+        var list_0_50536 = new List<IStarGiftAttribute>(count_0_50536);
+        for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
         {
-            list_0_65770.Add((IStarGiftAttribute)TLRegistry.Read(reader));
+            list_0_50536.Add((IStarGiftAttribute)TLRegistry.Read(reader));
         }
-        obj.Attributes = list_0_65770;
+        obj.Attributes = list_0_50536;
         obj.AvailabilityIssued = reader.ReadInt32();
         obj.AvailabilityTotal = reader.ReadInt32();
         if ((flags & (1 << 3)) != 0)
@@ -55834,13 +55834,13 @@ public sealed class StarGiftUnique : IStarGift
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_65310 = reader.ReadInt32();
-            var list_0_65310 = new List<IStarsAmount>(count_0_65310);
-            for (var i_0_65310 = 0; i_0_65310 < count_0_65310; i_0_65310++)
+            var count_0_411 = reader.ReadInt32();
+            var list_0_411 = new List<IStarsAmount>(count_0_411);
+            for (var i_0_411 = 0; i_0_411 < count_0_411; i_0_411++)
             {
-                list_0_65310.Add((IStarsAmount)TLRegistry.Read(reader));
+                list_0_411.Add((IStarsAmount)TLRegistry.Read(reader));
             }
-            obj.ResellAmount = list_0_65310;
+            obj.ResellAmount = list_0_411;
         }
         if ((flags & (1 << 5)) != 0)
         {
@@ -55935,29 +55935,29 @@ public sealed class PaymentsStarGifts : IPaymentsStarGifts
         var obj = new PaymentsStarGifts();
         obj.Hash = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_34480 = reader.ReadInt32();
-        var list_0_34480 = new List<IStarGift>(count_0_34480);
-        for (var i_0_34480 = 0; i_0_34480 < count_0_34480; i_0_34480++)
+        var count_0_99012 = reader.ReadInt32();
+        var list_0_99012 = new List<IStarGift>(count_0_99012);
+        for (var i_0_99012 = 0; i_0_99012 < count_0_99012; i_0_99012++)
         {
-            list_0_34480.Add((IStarGift)TLRegistry.Read(reader));
+            list_0_99012.Add((IStarGift)TLRegistry.Read(reader));
         }
-        obj.Gifts = list_0_34480;
+        obj.Gifts = list_0_99012;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -56007,13 +56007,13 @@ public sealed class ReportResultChooseOption : IReportResult
         var obj = new ReportResultChooseOption();
         obj.Title = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_800 = reader.ReadInt32();
-        var list_0_800 = new List<IMessageReportOption>(count_0_800);
-        for (var i_0_800 = 0; i_0_800 < count_0_800; i_0_800++)
+        var count_0_59805 = reader.ReadInt32();
+        var list_0_59805 = new List<IMessageReportOption>(count_0_59805);
+        for (var i_0_59805 = 0; i_0_59805 < count_0_59805; i_0_59805++)
         {
-            list_0_800.Add((IMessageReportOption)TLRegistry.Read(reader));
+            list_0_59805.Add((IMessageReportOption)TLRegistry.Read(reader));
         }
-        obj.Options = list_0_800;
+        obj.Options = list_0_59805;
         return obj;
     }
 }
@@ -56116,22 +56116,22 @@ public sealed class MessagesPreparedInlineMessage : IMessagesPreparedInlineMessa
         obj.QueryId = reader.ReadInt64();
         obj.Result = (IBotInlineResult)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_44510 = reader.ReadInt32();
-        var list_0_44510 = new List<IInlineQueryPeerType>(count_0_44510);
-        for (var i_0_44510 = 0; i_0_44510 < count_0_44510; i_0_44510++)
+        var count_0_83349 = reader.ReadInt32();
+        var list_0_83349 = new List<IInlineQueryPeerType>(count_0_83349);
+        for (var i_0_83349 = 0; i_0_83349 < count_0_83349; i_0_83349++)
         {
-            list_0_44510.Add((IInlineQueryPeerType)TLRegistry.Read(reader));
+            list_0_83349.Add((IInlineQueryPeerType)TLRegistry.Read(reader));
         }
-        obj.PeerTypes = list_0_44510;
+        obj.PeerTypes = list_0_83349;
         obj.CacheTime = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -56340,21 +56340,21 @@ public sealed class PaymentsConnectedStarRefBots : IPaymentsConnectedStarRefBots
         var obj = new PaymentsConnectedStarRefBots();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_8576 = reader.ReadInt32();
-        var list_0_8576 = new List<IConnectedBotStarRef>(count_0_8576);
-        for (var i_0_8576 = 0; i_0_8576 < count_0_8576; i_0_8576++)
+        var count_0_40597 = reader.ReadInt32();
+        var list_0_40597 = new List<IConnectedBotStarRef>(count_0_40597);
+        for (var i_0_40597 = 0; i_0_40597 < count_0_40597; i_0_40597++)
         {
-            list_0_8576.Add((IConnectedBotStarRef)TLRegistry.Read(reader));
+            list_0_40597.Add((IConnectedBotStarRef)TLRegistry.Read(reader));
         }
-        obj.ConnectedBots = list_0_8576;
+        obj.ConnectedBots = list_0_40597;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -56398,21 +56398,21 @@ public sealed class PaymentsSuggestedStarRefBots : IPaymentsSuggestedStarRefBots
         var flags = reader.ReadInt32();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_85828 = reader.ReadInt32();
-        var list_0_85828 = new List<IStarRefProgram>(count_0_85828);
-        for (var i_0_85828 = 0; i_0_85828 < count_0_85828; i_0_85828++)
+        var count_0_15203 = reader.ReadInt32();
+        var list_0_15203 = new List<IStarRefProgram>(count_0_15203);
+        for (var i_0_15203 = 0; i_0_15203 < count_0_15203; i_0_15203++)
         {
-            list_0_85828.Add((IStarRefProgram)TLRegistry.Read(reader));
+            list_0_15203.Add((IStarRefProgram)TLRegistry.Read(reader));
         }
-        obj.SuggestedBots = list_0_85828;
+        obj.SuggestedBots = list_0_15203;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
@@ -56527,13 +56527,13 @@ public sealed class MessagesFoundStickers : IMessagesFoundStickers
         }
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_90835 = reader.ReadInt32();
-        var list_0_90835 = new List<IDocument>(count_0_90835);
-        for (var i_0_90835 = 0; i_0_90835 < count_0_90835; i_0_90835++)
+        var count_0_5288 = reader.ReadInt32();
+        var list_0_5288 = new List<IDocument>(count_0_5288);
+        for (var i_0_5288 = 0; i_0_5288 < count_0_5288; i_0_5288++)
         {
-            list_0_90835.Add((IDocument)TLRegistry.Read(reader));
+            list_0_5288.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Stickers = list_0_90835;
+        obj.Stickers = list_0_5288;
         return obj;
     }
 }
@@ -56773,29 +56773,29 @@ public sealed class PaymentsStarGiftUpgradePreview : IPaymentsStarGiftUpgradePre
     {
         var obj = new PaymentsStarGiftUpgradePreview();
         _ = reader.ReadUInt32();
-        var count_0_89419 = reader.ReadInt32();
-        var list_0_89419 = new List<IStarGiftAttribute>(count_0_89419);
-        for (var i_0_89419 = 0; i_0_89419 < count_0_89419; i_0_89419++)
+        var count_0_27383 = reader.ReadInt32();
+        var list_0_27383 = new List<IStarGiftAttribute>(count_0_27383);
+        for (var i_0_27383 = 0; i_0_27383 < count_0_27383; i_0_27383++)
         {
-            list_0_89419.Add((IStarGiftAttribute)TLRegistry.Read(reader));
+            list_0_27383.Add((IStarGiftAttribute)TLRegistry.Read(reader));
         }
-        obj.SampleAttributes = list_0_89419;
+        obj.SampleAttributes = list_0_27383;
         _ = reader.ReadUInt32();
-        var count_0_59680 = reader.ReadInt32();
-        var list_0_59680 = new List<IStarGiftUpgradePrice>(count_0_59680);
-        for (var i_0_59680 = 0; i_0_59680 < count_0_59680; i_0_59680++)
+        var count_0_53146 = reader.ReadInt32();
+        var list_0_53146 = new List<IStarGiftUpgradePrice>(count_0_53146);
+        for (var i_0_53146 = 0; i_0_53146 < count_0_53146; i_0_53146++)
         {
-            list_0_59680.Add((IStarGiftUpgradePrice)TLRegistry.Read(reader));
+            list_0_53146.Add((IStarGiftUpgradePrice)TLRegistry.Read(reader));
         }
-        obj.Prices = list_0_59680;
+        obj.Prices = list_0_53146;
         _ = reader.ReadUInt32();
-        var count_0_81586 = reader.ReadInt32();
-        var list_0_81586 = new List<IStarGiftUpgradePrice>(count_0_81586);
-        for (var i_0_81586 = 0; i_0_81586 < count_0_81586; i_0_81586++)
+        var count_0_5353 = reader.ReadInt32();
+        var list_0_5353 = new List<IStarGiftUpgradePrice>(count_0_5353);
+        for (var i_0_5353 = 0; i_0_5353 < count_0_5353; i_0_5353++)
         {
-            list_0_81586.Add((IStarGiftUpgradePrice)TLRegistry.Read(reader));
+            list_0_5353.Add((IStarGiftUpgradePrice)TLRegistry.Read(reader));
         }
-        obj.NextPrices = list_0_81586;
+        obj.NextPrices = list_0_5353;
         return obj;
     }
 }
@@ -56820,13 +56820,13 @@ public sealed class UsersUsers : IUsersUsers
     {
         var obj = new UsersUsers();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -56854,13 +56854,13 @@ public sealed class UsersUsersSlice : IUsersUsers
         var obj = new UsersUsersSlice();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -56895,21 +56895,21 @@ public sealed class PaymentsUniqueStarGift : IPaymentsUniqueStarGift
         var obj = new PaymentsUniqueStarGift();
         obj.Gift = (IStarGift)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -56944,21 +56944,21 @@ public sealed class MessagesWebPagePreview : IMessagesWebPagePreview
         var obj = new MessagesWebPagePreview();
         obj.Media = (IMessageMedia)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -57140,13 +57140,13 @@ public sealed class SavedStarGift : ISavedStarGift
         if ((flags & (1 << 15)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_28860 = reader.ReadInt32();
-            var list_0_28860 = new List<int>(count_0_28860);
-            for (var i_0_28860 = 0; i_0_28860 < count_0_28860; i_0_28860++)
+            var count_0_53504 = reader.ReadInt32();
+            var list_0_53504 = new List<int>(count_0_53504);
+            for (var i_0_53504 = 0; i_0_53504 < count_0_53504; i_0_53504++)
             {
-                list_0_28860.Add(reader.ReadInt32());
+                list_0_53504.Add(reader.ReadInt32());
             }
-            obj.CollectionId = list_0_28860;
+            obj.CollectionId = list_0_53504;
         }
         if ((flags & (1 << 16)) != 0)
         {
@@ -57224,33 +57224,33 @@ public sealed class PaymentsSavedStarGifts : IPaymentsSavedStarGifts
             obj.ChatNotificationsEnabled = reader.ReadBool();
         }
         _ = reader.ReadUInt32();
-        var count_0_34480 = reader.ReadInt32();
-        var list_0_34480 = new List<ISavedStarGift>(count_0_34480);
-        for (var i_0_34480 = 0; i_0_34480 < count_0_34480; i_0_34480++)
+        var count_0_99012 = reader.ReadInt32();
+        var list_0_99012 = new List<ISavedStarGift>(count_0_99012);
+        for (var i_0_99012 = 0; i_0_99012 < count_0_99012; i_0_99012++)
         {
-            list_0_34480.Add((ISavedStarGift)TLRegistry.Read(reader));
+            list_0_99012.Add((ISavedStarGift)TLRegistry.Read(reader));
         }
-        obj.Gifts = list_0_34480;
+        obj.Gifts = list_0_99012;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -57645,29 +57645,29 @@ public sealed class ContactsSponsoredPeers : IContactsSponsoredPeers
     {
         var obj = new ContactsSponsoredPeers();
         _ = reader.ReadUInt32();
-        var count_0_84432 = reader.ReadInt32();
-        var list_0_84432 = new List<ISponsoredPeer>(count_0_84432);
-        for (var i_0_84432 = 0; i_0_84432 < count_0_84432; i_0_84432++)
+        var count_0_59397 = reader.ReadInt32();
+        var list_0_59397 = new List<ISponsoredPeer>(count_0_59397);
+        for (var i_0_59397 = 0; i_0_59397 < count_0_59397; i_0_59397++)
         {
-            list_0_84432.Add((ISponsoredPeer)TLRegistry.Read(reader));
+            list_0_59397.Add((ISponsoredPeer)TLRegistry.Read(reader));
         }
-        obj.Peers = list_0_84432;
+        obj.Peers = list_0_59397;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -57825,13 +57825,13 @@ public sealed class PaymentsResaleStarGifts : IPaymentsResaleStarGifts
         var flags = reader.ReadInt32();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_34480 = reader.ReadInt32();
-        var list_0_34480 = new List<IStarGift>(count_0_34480);
-        for (var i_0_34480 = 0; i_0_34480 < count_0_34480; i_0_34480++)
+        var count_0_99012 = reader.ReadInt32();
+        var list_0_99012 = new List<IStarGift>(count_0_99012);
+        for (var i_0_99012 = 0; i_0_99012 < count_0_99012; i_0_99012++)
         {
-            list_0_34480.Add((IStarGift)TLRegistry.Read(reader));
+            list_0_99012.Add((IStarGift)TLRegistry.Read(reader));
         }
-        obj.Gifts = list_0_34480;
+        obj.Gifts = list_0_99012;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
@@ -57839,45 +57839,45 @@ public sealed class PaymentsResaleStarGifts : IPaymentsResaleStarGifts
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_65770 = reader.ReadInt32();
-            var list_0_65770 = new List<IStarGiftAttribute>(count_0_65770);
-            for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+            var count_0_50536 = reader.ReadInt32();
+            var list_0_50536 = new List<IStarGiftAttribute>(count_0_50536);
+            for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
             {
-                list_0_65770.Add((IStarGiftAttribute)TLRegistry.Read(reader));
+                list_0_50536.Add((IStarGiftAttribute)TLRegistry.Read(reader));
             }
-            obj.Attributes = list_0_65770;
+            obj.Attributes = list_0_50536;
         }
         if ((flags & (1 << 1)) != 0)
         {
             obj.AttributesHash = reader.ReadInt64();
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_18787 = reader.ReadInt32();
-            var list_0_18787 = new List<IStarGiftAttributeCounter>(count_0_18787);
-            for (var i_0_18787 = 0; i_0_18787 < count_0_18787; i_0_18787++)
+            var count_0_58369 = reader.ReadInt32();
+            var list_0_58369 = new List<IStarGiftAttributeCounter>(count_0_58369);
+            for (var i_0_58369 = 0; i_0_58369 < count_0_58369; i_0_58369++)
             {
-                list_0_18787.Add((IStarGiftAttributeCounter)TLRegistry.Read(reader));
+                list_0_58369.Add((IStarGiftAttributeCounter)TLRegistry.Read(reader));
             }
-            obj.Counters = list_0_18787;
+            obj.Counters = list_0_58369;
         }
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -57983,13 +57983,13 @@ public sealed class TodoList : ITodoList
         obj.OthersCanComplete = (flags & (1 << 1)) != 0;
         obj.Title = (ITextWithEntities)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_2882 = reader.ReadInt32();
-        var list_0_2882 = new List<ITodoItem>(count_0_2882);
-        for (var i_0_2882 = 0; i_0_2882 < count_0_2882; i_0_2882++)
+        var count_0_6636 = reader.ReadInt32();
+        var list_0_6636 = new List<ITodoItem>(count_0_6636);
+        for (var i_0_6636 = 0; i_0_6636 < count_0_6636; i_0_6636++)
         {
-            list_0_2882.Add((ITodoItem)TLRegistry.Read(reader));
+            list_0_6636.Add((ITodoItem)TLRegistry.Read(reader));
         }
-        obj.List = list_0_2882;
+        obj.List = list_0_6636;
         return obj;
     }
 }
@@ -58179,13 +58179,13 @@ public sealed class PaymentsStarGiftCollections : IPaymentsStarGiftCollections
     {
         var obj = new PaymentsStarGiftCollections();
         _ = reader.ReadUInt32();
-        var count_0_85276 = reader.ReadInt32();
-        var list_0_85276 = new List<IStarGiftCollection>(count_0_85276);
-        for (var i_0_85276 = 0; i_0_85276 < count_0_85276; i_0_85276++)
+        var count_0_73318 = reader.ReadInt32();
+        var list_0_73318 = new List<IStarGiftCollection>(count_0_73318);
+        for (var i_0_73318 = 0; i_0_73318 < count_0_73318; i_0_73318++)
         {
-            list_0_85276.Add((IStarGiftCollection)TLRegistry.Read(reader));
+            list_0_73318.Add((IStarGiftCollection)TLRegistry.Read(reader));
         }
-        obj.Collections = list_0_85276;
+        obj.Collections = list_0_73318;
         return obj;
     }
 }
@@ -58274,13 +58274,13 @@ public sealed class StoriesAlbums : IStoriesAlbums
         var obj = new StoriesAlbums();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_38276 = reader.ReadInt32();
-        var list_0_38276 = new List<IStoryAlbum>(count_0_38276);
-        for (var i_0_38276 = 0; i_0_38276 < count_0_38276; i_0_38276++)
+        var count_0_14575 = reader.ReadInt32();
+        var list_0_14575 = new List<IStoryAlbum>(count_0_14575);
+        for (var i_0_14575 = 0; i_0_14575 < count_0_14575; i_0_14575++)
         {
-            list_0_38276.Add((IStoryAlbum)TLRegistry.Read(reader));
+            list_0_14575.Add((IStoryAlbum)TLRegistry.Read(reader));
         }
-        obj.Albums = list_0_38276;
+        obj.Albums = list_0_14575;
         return obj;
     }
 }
@@ -58606,13 +58606,13 @@ public sealed class UsersSavedMusic : IUsersSavedMusic
         var obj = new UsersSavedMusic();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_66958 = reader.ReadInt32();
-        var list_0_66958 = new List<IDocument>(count_0_66958);
-        for (var i_0_66958 = 0; i_0_66958 < count_0_66958; i_0_66958++)
+        var count_0_3927 = reader.ReadInt32();
+        var list_0_3927 = new List<IDocument>(count_0_3927);
+        for (var i_0_3927 = 0; i_0_3927 < count_0_3927; i_0_3927++)
         {
-            list_0_66958.Add((IDocument)TLRegistry.Read(reader));
+            list_0_3927.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Documents = list_0_66958;
+        obj.Documents = list_0_3927;
         return obj;
     }
 }
@@ -58653,13 +58653,13 @@ public sealed class AccountSavedMusicIds : IAccountSavedMusicIds
     {
         var obj = new AccountSavedMusicIds();
         _ = reader.ReadUInt32();
-        var count_0_59907 = reader.ReadInt32();
-        var list_0_59907 = new List<long>(count_0_59907);
-        for (var i_0_59907 = 0; i_0_59907 < count_0_59907; i_0_59907++)
+        var count_0_807 = reader.ReadInt32();
+        var list_0_807 = new List<long>(count_0_807);
+        for (var i_0_807 = 0; i_0_807 < count_0_807; i_0_807++)
         {
-            list_0_59907.Add(reader.ReadInt64());
+            list_0_807.Add(reader.ReadInt64());
         }
-        obj.Ids = list_0_59907;
+        obj.Ids = list_0_807;
         return obj;
     }
 }
@@ -58894,29 +58894,29 @@ public sealed class PhoneGroupCallStars : IPhoneGroupCallStars
         var obj = new PhoneGroupCallStars();
         obj.TotalStars = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_70612 = reader.ReadInt32();
-        var list_0_70612 = new List<IGroupCallDonor>(count_0_70612);
-        for (var i_0_70612 = 0; i_0_70612 < count_0_70612; i_0_70612++)
+        var count_0_14700 = reader.ReadInt32();
+        var list_0_14700 = new List<IGroupCallDonor>(count_0_14700);
+        for (var i_0_14700 = 0; i_0_14700 < count_0_14700; i_0_14700++)
         {
-            list_0_70612.Add((IGroupCallDonor)TLRegistry.Read(reader));
+            list_0_14700.Add((IGroupCallDonor)TLRegistry.Read(reader));
         }
-        obj.TopDonors = list_0_70612;
+        obj.TopDonors = list_0_14700;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -59050,34 +59050,34 @@ public sealed class StarGiftAuctionState : IStarGiftAuctionState
         obj.EndDate = reader.ReadInt32();
         obj.MinBidAmount = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_79995 = reader.ReadInt32();
-        var list_0_79995 = new List<IAuctionBidLevel>(count_0_79995);
-        for (var i_0_79995 = 0; i_0_79995 < count_0_79995; i_0_79995++)
+        var count_0_63710 = reader.ReadInt32();
+        var list_0_63710 = new List<IAuctionBidLevel>(count_0_63710);
+        for (var i_0_63710 = 0; i_0_63710 < count_0_63710; i_0_63710++)
         {
-            list_0_79995.Add((IAuctionBidLevel)TLRegistry.Read(reader));
+            list_0_63710.Add((IAuctionBidLevel)TLRegistry.Read(reader));
         }
-        obj.BidLevels = list_0_79995;
+        obj.BidLevels = list_0_63710;
         _ = reader.ReadUInt32();
-        var count_0_42998 = reader.ReadInt32();
-        var list_0_42998 = new List<long>(count_0_42998);
-        for (var i_0_42998 = 0; i_0_42998 < count_0_42998; i_0_42998++)
+        var count_0_43551 = reader.ReadInt32();
+        var list_0_43551 = new List<long>(count_0_43551);
+        for (var i_0_43551 = 0; i_0_43551 < count_0_43551; i_0_43551++)
         {
-            list_0_42998.Add(reader.ReadInt64());
+            list_0_43551.Add(reader.ReadInt64());
         }
-        obj.TopBidders = list_0_42998;
+        obj.TopBidders = list_0_43551;
         obj.NextRoundAt = reader.ReadInt32();
         obj.LastGiftNum = reader.ReadInt32();
         obj.GiftsLeft = reader.ReadInt32();
         obj.CurrentRound = reader.ReadInt32();
         obj.TotalRounds = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_19016 = reader.ReadInt32();
-        var list_0_19016 = new List<IStarGiftAuctionRound>(count_0_19016);
-        for (var i_0_19016 = 0; i_0_19016 < count_0_19016; i_0_19016++)
+        var count_0_21877 = reader.ReadInt32();
+        var list_0_21877 = new List<IStarGiftAuctionRound>(count_0_21877);
+        for (var i_0_21877 = 0; i_0_21877 < count_0_21877; i_0_21877++)
         {
-            list_0_19016.Add((IStarGiftAuctionRound)TLRegistry.Read(reader));
+            list_0_21877.Add((IStarGiftAuctionRound)TLRegistry.Read(reader));
         }
-        obj.Rounds = list_0_19016;
+        obj.Rounds = list_0_21877;
         return obj;
     }
 }
@@ -59244,21 +59244,21 @@ public sealed class PaymentsStarGiftAuctionState : IPaymentsStarGiftAuctionState
         obj.UserState = (IStarGiftAuctionUserState)TLRegistry.Read(reader);
         obj.Timeout = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         return obj;
     }
 }
@@ -59354,29 +59354,29 @@ public sealed class PaymentsStarGiftAuctionAcquiredGifts : IPaymentsStarGiftAuct
     {
         var obj = new PaymentsStarGiftAuctionAcquiredGifts();
         _ = reader.ReadUInt32();
-        var count_0_34480 = reader.ReadInt32();
-        var list_0_34480 = new List<IStarGiftAuctionAcquiredGift>(count_0_34480);
-        for (var i_0_34480 = 0; i_0_34480 < count_0_34480; i_0_34480++)
+        var count_0_99012 = reader.ReadInt32();
+        var list_0_99012 = new List<IStarGiftAuctionAcquiredGift>(count_0_99012);
+        for (var i_0_99012 = 0; i_0_99012 < count_0_99012; i_0_99012++)
         {
-            list_0_34480.Add((IStarGiftAuctionAcquiredGift)TLRegistry.Read(reader));
+            list_0_99012.Add((IStarGiftAuctionAcquiredGift)TLRegistry.Read(reader));
         }
-        obj.Gifts = list_0_34480;
+        obj.Gifts = list_0_99012;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         return obj;
     }
 }
@@ -59456,29 +59456,29 @@ public sealed class PaymentsStarGiftActiveAuctions : IPaymentsStarGiftActiveAuct
     {
         var obj = new PaymentsStarGiftActiveAuctions();
         _ = reader.ReadUInt32();
-        var count_0_10749 = reader.ReadInt32();
-        var list_0_10749 = new List<IStarGiftActiveAuctionState>(count_0_10749);
-        for (var i_0_10749 = 0; i_0_10749 < count_0_10749; i_0_10749++)
+        var count_0_86520 = reader.ReadInt32();
+        var list_0_86520 = new List<IStarGiftActiveAuctionState>(count_0_86520);
+        for (var i_0_86520 = 0; i_0_86520 < count_0_86520; i_0_86520++)
         {
-            list_0_10749.Add((IStarGiftActiveAuctionState)TLRegistry.Read(reader));
+            list_0_86520.Add((IStarGiftActiveAuctionState)TLRegistry.Read(reader));
         }
-        obj.Auctions = list_0_10749;
+        obj.Auctions = list_0_86520;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         return obj;
     }
 }
@@ -59589,13 +59589,13 @@ public sealed class AccountPasskeys : IAccountPasskeys
     {
         var obj = new AccountPasskeys();
         _ = reader.ReadUInt32();
-        var count_0_98422 = reader.ReadInt32();
-        var list_0_98422 = new List<IPasskey>(count_0_98422);
-        for (var i_0_98422 = 0; i_0_98422 < count_0_98422; i_0_98422++)
+        var count_0_71765 = reader.ReadInt32();
+        var list_0_71765 = new List<IPasskey>(count_0_71765);
+        for (var i_0_71765 = 0; i_0_71765 < count_0_71765; i_0_71765++)
         {
-            list_0_98422.Add((IPasskey)TLRegistry.Read(reader));
+            list_0_71765.Add((IPasskey)TLRegistry.Read(reader));
         }
-        obj.Passkeys = list_0_98422;
+        obj.Passkeys = list_0_71765;
         return obj;
     }
 }
@@ -59808,13 +59808,13 @@ public sealed class PaymentsStarGiftUpgradeAttributes : IPaymentsStarGiftUpgrade
     {
         var obj = new PaymentsStarGiftUpgradeAttributes();
         _ = reader.ReadUInt32();
-        var count_0_65770 = reader.ReadInt32();
-        var list_0_65770 = new List<IStarGiftAttribute>(count_0_65770);
-        for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+        var count_0_50536 = reader.ReadInt32();
+        var list_0_50536 = new List<IStarGiftAttribute>(count_0_50536);
+        for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
         {
-            list_0_65770.Add((IStarGiftAttribute)TLRegistry.Read(reader));
+            list_0_50536.Add((IStarGiftAttribute)TLRegistry.Read(reader));
         }
-        obj.Attributes = list_0_65770;
+        obj.Attributes = list_0_50536;
         return obj;
     }
 }
@@ -59898,13 +59898,13 @@ public sealed class MessagesEmojiGameDiceInfo : IMessagesEmojiGameInfo
         obj.PrevStake = reader.ReadInt64();
         obj.CurrentStreak = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_3668 = reader.ReadInt32();
-        var list_0_3668 = new List<int>(count_0_3668);
-        for (var i_0_3668 = 0; i_0_3668 < count_0_3668; i_0_3668++)
+        var count_0_89598 = reader.ReadInt32();
+        var list_0_89598 = new List<int>(count_0_89598);
+        for (var i_0_89598 = 0; i_0_89598 < count_0_89598; i_0_89598++)
         {
-            list_0_3668.Add(reader.ReadInt32());
+            list_0_89598.Add(reader.ReadInt32());
         }
-        obj.Params = list_0_3668;
+        obj.Params = list_0_89598;
         if ((flags & (1 << 0)) != 0)
         {
             obj.PlaysLeft = reader.ReadInt32();
@@ -60444,21 +60444,21 @@ public sealed class AicomposeTones : IAicomposeTones
         var obj = new AicomposeTones();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_52438 = reader.ReadInt32();
-        var list_0_52438 = new List<IAiComposeTone>(count_0_52438);
-        for (var i_0_52438 = 0; i_0_52438 < count_0_52438; i_0_52438++)
+        var count_0_89325 = reader.ReadInt32();
+        var list_0_89325 = new List<IAiComposeTone>(count_0_89325);
+        for (var i_0_89325 = 0; i_0_89325 < count_0_89325; i_0_89325++)
         {
-            list_0_52438.Add((IAiComposeTone)TLRegistry.Read(reader));
+            list_0_89325.Add((IAiComposeTone)TLRegistry.Read(reader));
         }
-        obj.Tones = list_0_52438;
+        obj.Tones = list_0_89325;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -60517,13 +60517,13 @@ public sealed class BotsAccessSettings : IBotsAccessSettings
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_82691 = reader.ReadInt32();
-            var list_0_82691 = new List<IUser>(count_0_82691);
-            for (var i_0_82691 = 0; i_0_82691 < count_0_82691; i_0_82691++)
+            var count_0_27159 = reader.ReadInt32();
+            var list_0_27159 = new List<IUser>(count_0_27159);
+            for (var i_0_27159 = 0; i_0_27159 < count_0_27159; i_0_27159++)
             {
-                list_0_82691.Add((IUser)TLRegistry.Read(reader));
+                list_0_27159.Add((IUser)TLRegistry.Read(reader));
             }
-            obj.AddUsers = list_0_82691;
+            obj.AddUsers = list_0_27159;
         }
         return obj;
     }
@@ -60574,13 +60574,13 @@ public sealed class MessagesChatInviteJoinResultWebView : IMessagesChatInviteJoi
         obj.BotId = reader.ReadInt64();
         obj.QueryId = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -60744,21 +60744,21 @@ public sealed class AccountWebBrowserSettings : IAccountWebBrowserSettings
         obj.OpenExternalBrowser = (flags & (1 << 0)) != 0;
         obj.DisplayCloseButton = (flags & (1 << 1)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_74702 = reader.ReadInt32();
-        var list_0_74702 = new List<IWebDomainException>(count_0_74702);
-        for (var i_0_74702 = 0; i_0_74702 < count_0_74702; i_0_74702++)
+        var count_0_96621 = reader.ReadInt32();
+        var list_0_96621 = new List<IWebDomainException>(count_0_96621);
+        for (var i_0_96621 = 0; i_0_96621 < count_0_96621; i_0_96621++)
         {
-            list_0_74702.Add((IWebDomainException)TLRegistry.Read(reader));
+            list_0_96621.Add((IWebDomainException)TLRegistry.Read(reader));
         }
-        obj.ExternalExceptions = list_0_74702;
+        obj.ExternalExceptions = list_0_96621;
         _ = reader.ReadUInt32();
-        var count_0_13792 = reader.ReadInt32();
-        var list_0_13792 = new List<IWebDomainException>(count_0_13792);
-        for (var i_0_13792 = 0; i_0_13792 < count_0_13792; i_0_13792++)
+        var count_0_56602 = reader.ReadInt32();
+        var list_0_56602 = new List<IWebDomainException>(count_0_56602);
+        for (var i_0_56602 = 0; i_0_56602 < count_0_56602; i_0_56602++)
         {
-            list_0_13792.Add((IWebDomainException)TLRegistry.Read(reader));
+            list_0_56602.Add((IWebDomainException)TLRegistry.Read(reader));
         }
-        obj.InappExceptions = list_0_13792;
+        obj.InappExceptions = list_0_56602;
         obj.Hash = reader.ReadInt64();
         return obj;
     }
@@ -60870,45 +60870,45 @@ public sealed class InputRichMessage : IInputRichMessage
         obj.Rtl = (flags & (1 << 0)) != 0;
         obj.Noautolink = (flags & (1 << 1)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<IPageBlock>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<IPageBlock>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_77298.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_3811 = reader.ReadInt32();
-            var list_0_3811 = new List<IInputPhoto>(count_0_3811);
-            for (var i_0_3811 = 0; i_0_3811 < count_0_3811; i_0_3811++)
+            var count_0_75993 = reader.ReadInt32();
+            var list_0_75993 = new List<IInputPhoto>(count_0_75993);
+            for (var i_0_75993 = 0; i_0_75993 < count_0_75993; i_0_75993++)
             {
-                list_0_3811.Add((IInputPhoto)TLRegistry.Read(reader));
+                list_0_75993.Add((IInputPhoto)TLRegistry.Read(reader));
             }
-            obj.Photos = list_0_3811;
+            obj.Photos = list_0_75993;
         }
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_66958 = reader.ReadInt32();
-            var list_0_66958 = new List<IInputDocument>(count_0_66958);
-            for (var i_0_66958 = 0; i_0_66958 < count_0_66958; i_0_66958++)
+            var count_0_3927 = reader.ReadInt32();
+            var list_0_3927 = new List<IInputDocument>(count_0_3927);
+            for (var i_0_3927 = 0; i_0_3927 < count_0_3927; i_0_3927++)
             {
-                list_0_66958.Add((IInputDocument)TLRegistry.Read(reader));
+                list_0_3927.Add((IInputDocument)TLRegistry.Read(reader));
             }
-            obj.Documents = list_0_66958;
+            obj.Documents = list_0_3927;
         }
         if ((flags & (1 << 4)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_26835 = reader.ReadInt32();
-            var list_0_26835 = new List<IInputUser>(count_0_26835);
-            for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+            var count_0_39089 = reader.ReadInt32();
+            var list_0_39089 = new List<IInputUser>(count_0_39089);
+            for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
             {
-                list_0_26835.Add((IInputUser)TLRegistry.Read(reader));
+                list_0_39089.Add((IInputUser)TLRegistry.Read(reader));
             }
-            obj.Users = list_0_26835;
+            obj.Users = list_0_39089;
         }
         return obj;
     }
@@ -60952,13 +60952,13 @@ public sealed class InputRichMessageHTML : IInputRichMessage
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_35578 = reader.ReadInt32();
-            var list_0_35578 = new List<IInputRichFile>(count_0_35578);
-            for (var i_0_35578 = 0; i_0_35578 < count_0_35578; i_0_35578++)
+            var count_0_57061 = reader.ReadInt32();
+            var list_0_57061 = new List<IInputRichFile>(count_0_57061);
+            for (var i_0_57061 = 0; i_0_57061 < count_0_57061; i_0_57061++)
             {
-                list_0_35578.Add((IInputRichFile)TLRegistry.Read(reader));
+                list_0_57061.Add((IInputRichFile)TLRegistry.Read(reader));
             }
-            obj.Files = list_0_35578;
+            obj.Files = list_0_57061;
         }
         return obj;
     }
@@ -61002,13 +61002,13 @@ public sealed class InputRichMessageMarkdown : IInputRichMessage
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_35578 = reader.ReadInt32();
-            var list_0_35578 = new List<IInputRichFile>(count_0_35578);
-            for (var i_0_35578 = 0; i_0_35578 < count_0_35578; i_0_35578++)
+            var count_0_57061 = reader.ReadInt32();
+            var list_0_57061 = new List<IInputRichFile>(count_0_57061);
+            for (var i_0_57061 = 0; i_0_57061 < count_0_57061; i_0_57061++)
             {
-                list_0_35578.Add((IInputRichFile)TLRegistry.Read(reader));
+                list_0_57061.Add((IInputRichFile)TLRegistry.Read(reader));
             }
-            obj.Files = list_0_35578;
+            obj.Files = list_0_57061;
         }
         return obj;
     }
@@ -61057,29 +61057,29 @@ public sealed class RichMessage : IRichMessage
         obj.Rtl = (flags & (1 << 0)) != 0;
         obj.Part = (flags & (1 << 1)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_58811 = reader.ReadInt32();
-        var list_0_58811 = new List<IPageBlock>(count_0_58811);
-        for (var i_0_58811 = 0; i_0_58811 < count_0_58811; i_0_58811++)
+        var count_0_77298 = reader.ReadInt32();
+        var list_0_77298 = new List<IPageBlock>(count_0_77298);
+        for (var i_0_77298 = 0; i_0_77298 < count_0_77298; i_0_77298++)
         {
-            list_0_58811.Add((IPageBlock)TLRegistry.Read(reader));
+            list_0_77298.Add((IPageBlock)TLRegistry.Read(reader));
         }
-        obj.Blocks = list_0_58811;
+        obj.Blocks = list_0_77298;
         _ = reader.ReadUInt32();
-        var count_0_3811 = reader.ReadInt32();
-        var list_0_3811 = new List<IPhoto>(count_0_3811);
-        for (var i_0_3811 = 0; i_0_3811 < count_0_3811; i_0_3811++)
+        var count_0_75993 = reader.ReadInt32();
+        var list_0_75993 = new List<IPhoto>(count_0_75993);
+        for (var i_0_75993 = 0; i_0_75993 < count_0_75993; i_0_75993++)
         {
-            list_0_3811.Add((IPhoto)TLRegistry.Read(reader));
+            list_0_75993.Add((IPhoto)TLRegistry.Read(reader));
         }
-        obj.Photos = list_0_3811;
+        obj.Photos = list_0_75993;
         _ = reader.ReadUInt32();
-        var count_0_66958 = reader.ReadInt32();
-        var list_0_66958 = new List<IDocument>(count_0_66958);
-        for (var i_0_66958 = 0; i_0_66958 < count_0_66958; i_0_66958++)
+        var count_0_3927 = reader.ReadInt32();
+        var list_0_3927 = new List<IDocument>(count_0_3927);
+        for (var i_0_3927 = 0; i_0_3927 < count_0_3927; i_0_3927++)
         {
-            list_0_66958.Add((IDocument)TLRegistry.Read(reader));
+            list_0_3927.Add((IDocument)TLRegistry.Read(reader));
         }
-        obj.Documents = list_0_66958;
+        obj.Documents = list_0_3927;
         return obj;
     }
 }
@@ -61196,33 +61196,33 @@ public sealed class CommunitiesPeerLinkRequests : ICommunitiesPeerLinkRequests
         var flags = reader.ReadInt32();
         obj.TotalCount = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_51604 = reader.ReadInt32();
-        var list_0_51604 = new List<ICommunityPeerRequest>(count_0_51604);
-        for (var i_0_51604 = 0; i_0_51604 < count_0_51604; i_0_51604++)
+        var count_0_20940 = reader.ReadInt32();
+        var list_0_20940 = new List<ICommunityPeerRequest>(count_0_20940);
+        for (var i_0_20940 = 0; i_0_20940 < count_0_20940; i_0_20940++)
         {
-            list_0_51604.Add((ICommunityPeerRequest)TLRegistry.Read(reader));
+            list_0_20940.Add((ICommunityPeerRequest)TLRegistry.Read(reader));
         }
-        obj.Requests = list_0_51604;
+        obj.Requests = list_0_20940;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -61339,13 +61339,13 @@ public sealed class EphemeralMessage : IEphemeralMessage
         if ((flags & (1 << 2)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_61607 = reader.ReadInt32();
-            var list_0_61607 = new List<IMessageEntity>(count_0_61607);
-            for (var i_0_61607 = 0; i_0_61607 < count_0_61607; i_0_61607++)
+            var count_0_19911 = reader.ReadInt32();
+            var list_0_19911 = new List<IMessageEntity>(count_0_19911);
+            for (var i_0_19911 = 0; i_0_19911 < count_0_19911; i_0_19911++)
             {
-                list_0_61607.Add((IMessageEntity)TLRegistry.Read(reader));
+                list_0_19911.Add((IMessageEntity)TLRegistry.Read(reader));
             }
-            obj.Entities = list_0_61607;
+            obj.Entities = list_0_19911;
         }
         if ((flags & (1 << 3)) != 0)
         {
@@ -61416,37 +61416,37 @@ public sealed class CommunitiesParticipantJoinedChats : ICommunitiesParticipantJ
     {
         var obj = new CommunitiesParticipantJoinedChats();
         _ = reader.ReadUInt32();
-        var count_0_41421 = reader.ReadInt32();
-        var list_0_41421 = new List<long>(count_0_41421);
-        for (var i_0_41421 = 0; i_0_41421 < count_0_41421; i_0_41421++)
+        var count_0_60945 = reader.ReadInt32();
+        var list_0_60945 = new List<long>(count_0_60945);
+        for (var i_0_60945 = 0; i_0_60945 < count_0_60945; i_0_60945++)
         {
-            list_0_41421.Add(reader.ReadInt64());
+            list_0_60945.Add(reader.ReadInt64());
         }
-        obj.CreatorChatIds = list_0_41421;
+        obj.CreatorChatIds = list_0_60945;
         _ = reader.ReadUInt32();
-        var count_0_71747 = reader.ReadInt32();
-        var list_0_71747 = new List<long>(count_0_71747);
-        for (var i_0_71747 = 0; i_0_71747 < count_0_71747; i_0_71747++)
+        var count_0_70969 = reader.ReadInt32();
+        var list_0_70969 = new List<long>(count_0_70969);
+        for (var i_0_70969 = 0; i_0_70969 < count_0_70969; i_0_70969++)
         {
-            list_0_71747.Add(reader.ReadInt64());
+            list_0_70969.Add(reader.ReadInt64());
         }
-        obj.JoinedChatIds = list_0_71747;
+        obj.JoinedChatIds = list_0_70969;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -61471,13 +61471,13 @@ public sealed class MessagesTranslatedRichMessage : IMessagesTranslatedRichMessa
     {
         var obj = new MessagesTranslatedRichMessage();
         _ = reader.ReadUInt32();
-        var count_0_88983 = reader.ReadInt32();
-        var list_0_88983 = new List<IRichMessage>(count_0_88983);
-        for (var i_0_88983 = 0; i_0_88983 < count_0_88983; i_0_88983++)
+        var count_0_32915 = reader.ReadInt32();
+        var list_0_32915 = new List<IRichMessage>(count_0_32915);
+        for (var i_0_32915 = 0; i_0_32915 < count_0_32915; i_0_32915++)
         {
-            list_0_88983.Add((IRichMessage)TLRegistry.Read(reader));
+            list_0_32915.Add((IRichMessage)TLRegistry.Read(reader));
         }
-        obj.Result = list_0_88983;
+        obj.Result = list_0_32915;
         return obj;
     }
 }
@@ -61872,13 +61872,13 @@ public sealed class InlineButtonTypeSwitchInline : IInlineButtonType
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_44510 = reader.ReadInt32();
-            var list_0_44510 = new List<IInlineQueryPeerType>(count_0_44510);
-            for (var i_0_44510 = 0; i_0_44510 < count_0_44510; i_0_44510++)
+            var count_0_83349 = reader.ReadInt32();
+            var list_0_83349 = new List<IInlineQueryPeerType>(count_0_83349);
+            for (var i_0_83349 = 0; i_0_83349 < count_0_83349; i_0_83349++)
             {
-                list_0_44510.Add((IInlineQueryPeerType)TLRegistry.Read(reader));
+                list_0_83349.Add((IInlineQueryPeerType)TLRegistry.Read(reader));
             }
-            obj.PeerTypes = list_0_44510;
+            obj.PeerTypes = list_0_83349;
         }
         return obj;
     }
@@ -62012,13 +62012,13 @@ public sealed class KeyboardInlineButtonRow : IKeyboardInlineButtonRow
     {
         var obj = new KeyboardInlineButtonRow();
         _ = reader.ReadUInt32();
-        var count_0_67908 = reader.ReadInt32();
-        var list_0_67908 = new List<IKeyboardInlineButton>(count_0_67908);
-        for (var i_0_67908 = 0; i_0_67908 < count_0_67908; i_0_67908++)
+        var count_0_82861 = reader.ReadInt32();
+        var list_0_82861 = new List<IKeyboardInlineButton>(count_0_82861);
+        for (var i_0_82861 = 0; i_0_82861 < count_0_82861; i_0_82861++)
         {
-            list_0_67908.Add((IKeyboardInlineButton)TLRegistry.Read(reader));
+            list_0_82861.Add((IKeyboardInlineButton)TLRegistry.Read(reader));
         }
-        obj.Buttons = list_0_67908;
+        obj.Buttons = list_0_82861;
         return obj;
     }
 }
@@ -62128,13 +62128,13 @@ public sealed class EphemeralWelcomeMessages : IEphemeralWelcomeMessages
         var obj = new EphemeralWelcomeMessages();
         obj.Hash = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IEphemeralMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IEphemeralMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IEphemeralMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IEphemeralMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         return obj;
     }
 }
@@ -62181,13 +62181,13 @@ public sealed class PaymentsCurrencyRates : IPaymentsCurrencyRates
     {
         var obj = new PaymentsCurrencyRates();
         _ = reader.ReadUInt32();
-        var count_0_86122 = reader.ReadInt32();
-        var list_0_86122 = new List<ICurrencyRate>(count_0_86122);
-        for (var i_0_86122 = 0; i_0_86122 < count_0_86122; i_0_86122++)
+        var count_0_49838 = reader.ReadInt32();
+        var list_0_49838 = new List<ICurrencyRate>(count_0_49838);
+        for (var i_0_49838 = 0; i_0_49838 < count_0_49838; i_0_49838++)
         {
-            list_0_86122.Add((ICurrencyRate)TLRegistry.Read(reader));
+            list_0_49838.Add((ICurrencyRate)TLRegistry.Read(reader));
         }
-        obj.Rates = list_0_86122;
+        obj.Rates = list_0_49838;
         return obj;
     }
 }
@@ -62296,13 +62296,13 @@ public sealed class OnrampProviderInfo : IOnrampProviderInfo
         obj.Id = reader.ReadString();
         obj.Name = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_32724 = reader.ReadInt32();
-        var list_0_32724 = new List<string>(count_0_32724);
-        for (var i_0_32724 = 0; i_0_32724 < count_0_32724; i_0_32724++)
+        var count_0_77505 = reader.ReadInt32();
+        var list_0_77505 = new List<string>(count_0_77505);
+        for (var i_0_77505 = 0; i_0_77505 < count_0_77505; i_0_77505++)
         {
-            list_0_32724.Add(reader.ReadString());
+            list_0_77505.Add(reader.ReadString());
         }
-        obj.CryptoCurrencies = list_0_32724;
+        obj.CryptoCurrencies = list_0_77505;
         return obj;
     }
 }
@@ -62349,13 +62349,13 @@ public sealed class OnrampAvailability : IOnrampAvailability
             obj.State = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_69339 = reader.ReadInt32();
-        var list_0_69339 = new List<IOnrampMethodAvailability>(count_0_69339);
-        for (var i_0_69339 = 0; i_0_69339 < count_0_69339; i_0_69339++)
+        var count_0_38692 = reader.ReadInt32();
+        var list_0_38692 = new List<IOnrampMethodAvailability>(count_0_38692);
+        for (var i_0_38692 = 0; i_0_38692 < count_0_38692; i_0_38692++)
         {
-            list_0_69339.Add((IOnrampMethodAvailability)TLRegistry.Read(reader));
+            list_0_38692.Add((IOnrampMethodAvailability)TLRegistry.Read(reader));
         }
-        obj.Methods = list_0_69339;
+        obj.Methods = list_0_38692;
         return obj;
     }
 }
@@ -62592,21 +62592,21 @@ public sealed class WalletUserAddresses : IWalletUserAddresses
     {
         var obj = new WalletUserAddresses();
         _ = reader.ReadUInt32();
-        var count_0_4158 = reader.ReadInt32();
-        var list_0_4158 = new List<IWalletUserAddress>(count_0_4158);
-        for (var i_0_4158 = 0; i_0_4158 < count_0_4158; i_0_4158++)
+        var count_0_11543 = reader.ReadInt32();
+        var list_0_11543 = new List<IWalletUserAddress>(count_0_11543);
+        for (var i_0_11543 = 0; i_0_11543 < count_0_11543; i_0_11543++)
         {
-            list_0_4158.Add((IWalletUserAddress)TLRegistry.Read(reader));
+            list_0_11543.Add((IWalletUserAddress)TLRegistry.Read(reader));
         }
-        obj.Addresses = list_0_4158;
+        obj.Addresses = list_0_11543;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -62952,33 +62952,33 @@ public sealed class WalletTransactions : IWalletTransactions
         var flags = reader.ReadInt32();
         obj.Balance = reader.ReadInt64();
         _ = reader.ReadUInt32();
-        var count_0_44720 = reader.ReadInt32();
-        var list_0_44720 = new List<IWalletTransaction>(count_0_44720);
-        for (var i_0_44720 = 0; i_0_44720 < count_0_44720; i_0_44720++)
+        var count_0_64145 = reader.ReadInt32();
+        var list_0_64145 = new List<IWalletTransaction>(count_0_64145);
+        for (var i_0_64145 = 0; i_0_64145 < count_0_64145; i_0_64145++)
         {
-            list_0_44720.Add((IWalletTransaction)TLRegistry.Read(reader));
+            list_0_64145.Add((IWalletTransaction)TLRegistry.Read(reader));
         }
-        obj.Transactions = list_0_44720;
+        obj.Transactions = list_0_64145;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
         }
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -63006,13 +63006,13 @@ public sealed class WalletSecretPhraseParts : IWalletSecretPhraseParts
         var obj = new WalletSecretPhraseParts();
         obj.Token = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_11767 = reader.ReadInt32();
-        var list_0_11767 = new List<int>(count_0_11767);
-        for (var i_0_11767 = 0; i_0_11767 < count_0_11767; i_0_11767++)
+        var count_0_26979 = reader.ReadInt32();
+        var list_0_26979 = new List<int>(count_0_26979);
+        for (var i_0_26979 = 0; i_0_26979 < count_0_26979; i_0_26979++)
         {
-            list_0_11767.Add(reader.ReadInt32());
+            list_0_26979.Add(reader.ReadInt32());
         }
-        obj.Dcs = list_0_11767;
+        obj.Dcs = list_0_26979;
         return obj;
     }
 }
@@ -63376,13 +63376,13 @@ public sealed class WalletTonConnectPending : IWalletTonConnectPending
         var obj = new WalletTonConnectPending();
         obj.Session = (ITonConnectSession)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_51604 = reader.ReadInt32();
-        var list_0_51604 = new List<ITonConnectRequest>(count_0_51604);
-        for (var i_0_51604 = 0; i_0_51604 < count_0_51604; i_0_51604++)
+        var count_0_20940 = reader.ReadInt32();
+        var list_0_20940 = new List<ITonConnectRequest>(count_0_20940);
+        for (var i_0_20940 = 0; i_0_20940 < count_0_20940; i_0_20940++)
         {
-            list_0_51604.Add((ITonConnectRequest)TLRegistry.Read(reader));
+            list_0_20940.Add((ITonConnectRequest)TLRegistry.Read(reader));
         }
-        obj.Requests = list_0_51604;
+        obj.Requests = list_0_20940;
         return obj;
     }
 }
@@ -63407,13 +63407,13 @@ public sealed class WalletTonConnectSessions : IWalletTonConnectSessions
     {
         var obj = new WalletTonConnectSessions();
         _ = reader.ReadUInt32();
-        var count_0_7326 = reader.ReadInt32();
-        var list_0_7326 = new List<ITonConnectSession>(count_0_7326);
-        for (var i_0_7326 = 0; i_0_7326 < count_0_7326; i_0_7326++)
+        var count_0_72175 = reader.ReadInt32();
+        var list_0_72175 = new List<ITonConnectSession>(count_0_72175);
+        for (var i_0_72175 = 0; i_0_72175 < count_0_72175; i_0_72175++)
         {
-            list_0_7326.Add((ITonConnectSession)TLRegistry.Read(reader));
+            list_0_72175.Add((ITonConnectSession)TLRegistry.Read(reader));
         }
-        obj.Sessions = list_0_7326;
+        obj.Sessions = list_0_72175;
         return obj;
     }
 }
@@ -63585,13 +63585,13 @@ public sealed class WalletNftItem : IWalletNftItem
         if ((flags & (1 << 7)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_65770 = reader.ReadInt32();
-            var list_0_65770 = new List<IWalletNftAttribute>(count_0_65770);
-            for (var i_0_65770 = 0; i_0_65770 < count_0_65770; i_0_65770++)
+            var count_0_50536 = reader.ReadInt32();
+            var list_0_50536 = new List<IWalletNftAttribute>(count_0_50536);
+            for (var i_0_50536 = 0; i_0_50536 < count_0_50536; i_0_50536++)
             {
-                list_0_65770.Add((IWalletNftAttribute)TLRegistry.Read(reader));
+                list_0_50536.Add((IWalletNftAttribute)TLRegistry.Read(reader));
             }
-            obj.Attributes = list_0_65770;
+            obj.Attributes = list_0_50536;
         }
         if ((flags & (1 << 8)) != 0)
         {
@@ -63634,13 +63634,13 @@ public sealed class WalletNftItems : IWalletNftItems
         var obj = new WalletNftItems();
         var flags = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_10992 = reader.ReadInt32();
-        var list_0_10992 = new List<IWalletNftItem>(count_0_10992);
-        for (var i_0_10992 = 0; i_0_10992 < count_0_10992; i_0_10992++)
+        var count_0_15811 = reader.ReadInt32();
+        var list_0_15811 = new List<IWalletNftItem>(count_0_15811);
+        for (var i_0_15811 = 0; i_0_15811 < count_0_15811; i_0_15811++)
         {
-            list_0_10992.Add((IWalletNftItem)TLRegistry.Read(reader));
+            list_0_15811.Add((IWalletNftItem)TLRegistry.Read(reader));
         }
-        obj.Items = list_0_10992;
+        obj.Items = list_0_15811;
         if ((flags & (1 << 0)) != 0)
         {
             obj.NextOffset = reader.ReadString();
@@ -63789,13 +63789,13 @@ public sealed class ShareThemeEmojiBackdrop : IShareTheme
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_34046 = reader.ReadInt32();
-            var list_0_34046 = new List<IReaction>(count_0_34046);
-            for (var i_0_34046 = 0; i_0_34046 < count_0_34046; i_0_34046++)
+            var count_0_11729 = reader.ReadInt32();
+            var list_0_11729 = new List<IReaction>(count_0_11729);
+            for (var i_0_11729 = 0; i_0_11729 < count_0_11729; i_0_11729++)
             {
-                list_0_34046.Add((IReaction)TLRegistry.Read(reader));
+                list_0_11729.Add((IReaction)TLRegistry.Read(reader));
             }
-            obj.Emojis = list_0_34046;
+            obj.Emojis = list_0_11729;
         }
         return obj;
     }
@@ -63912,13 +63912,13 @@ public sealed class ShareThemeBackdrops : IShareThemeBackdrops
         var obj = new ShareThemeBackdrops();
         obj.Hash = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_61482 = reader.ReadInt32();
-        var list_0_61482 = new List<IShareThemeBackdropOption>(count_0_61482);
-        for (var i_0_61482 = 0; i_0_61482 < count_0_61482; i_0_61482++)
+        var count_0_23116 = reader.ReadInt32();
+        var list_0_23116 = new List<IShareThemeBackdropOption>(count_0_23116);
+        for (var i_0_23116 = 0; i_0_23116 < count_0_23116; i_0_23116++)
         {
-            list_0_61482.Add((IShareThemeBackdropOption)TLRegistry.Read(reader));
+            list_0_23116.Add((IShareThemeBackdropOption)TLRegistry.Read(reader));
         }
-        obj.Backdrops = list_0_61482;
+        obj.Backdrops = list_0_23116;
         return obj;
     }
 }
@@ -64006,13 +64006,13 @@ public sealed class WalletCard : IWalletCard
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_90835 = reader.ReadInt32();
-            var list_0_90835 = new List<IWalletCardSticker>(count_0_90835);
-            for (var i_0_90835 = 0; i_0_90835 < count_0_90835; i_0_90835++)
+            var count_0_5288 = reader.ReadInt32();
+            var list_0_5288 = new List<IWalletCardSticker>(count_0_5288);
+            for (var i_0_5288 = 0; i_0_5288 < count_0_5288; i_0_5288++)
             {
-                list_0_90835.Add((IWalletCardSticker)TLRegistry.Read(reader));
+                list_0_5288.Add((IWalletCardSticker)TLRegistry.Read(reader));
             }
-            obj.Stickers = list_0_90835;
+            obj.Stickers = list_0_5288;
         }
         if ((flags & (1 << 1)) != 0)
         {
@@ -64595,23 +64595,23 @@ public sealed class PaymentsStarGiftOnchainFixedSalePayload : IPaymentsStarGiftO
         var flags = reader.ReadInt32();
         obj.SaleAddress = reader.ReadString();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IPaymentsStarGiftOnchainOfferTxMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IPaymentsStarGiftOnchainOfferTxMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IPaymentsStarGiftOnchainOfferTxMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IPaymentsStarGiftOnchainOfferTxMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_79917 = reader.ReadInt32();
-            var list_0_79917 = new List<IPaymentsStarGiftOnchainOfferTxMessage>(count_0_79917);
-            for (var i_0_79917 = 0; i_0_79917 < count_0_79917; i_0_79917++)
+            var count_0_77979 = reader.ReadInt32();
+            var list_0_77979 = new List<IPaymentsStarGiftOnchainOfferTxMessage>(count_0_77979);
+            for (var i_0_77979 = 0; i_0_77979 < count_0_77979; i_0_77979++)
             {
-                list_0_79917.Add((IPaymentsStarGiftOnchainOfferTxMessage)TLRegistry.Read(reader));
+                list_0_77979.Add((IPaymentsStarGiftOnchainOfferTxMessage)TLRegistry.Read(reader));
             }
-            obj.GaslessMessages = list_0_79917;
+            obj.GaslessMessages = list_0_77979;
         }
         return obj;
     }
@@ -64831,13 +64831,13 @@ public sealed class TranscriptionModel : ITranscriptionModel
         var obj = new TranscriptionModel();
         obj.Document = (IDocument)TLRegistry.Read(reader);
         _ = reader.ReadUInt32();
-        var count_0_61164 = reader.ReadInt32();
-        var list_0_61164 = new List<string>(count_0_61164);
-        for (var i_0_61164 = 0; i_0_61164 < count_0_61164; i_0_61164++)
+        var count_0_67976 = reader.ReadInt32();
+        var list_0_67976 = new List<string>(count_0_67976);
+        for (var i_0_67976 = 0; i_0_67976 < count_0_67976; i_0_67976++)
         {
-            list_0_61164.Add(reader.ReadString());
+            list_0_67976.Add(reader.ReadString());
         }
-        obj.Languages = list_0_61164;
+        obj.Languages = list_0_67976;
         obj.Version = reader.ReadInt32();
         return obj;
     }
@@ -65015,29 +65015,29 @@ public sealed class FeedFeedMessages : IFeedFeedMessages
             obj.ReadMaxPosition = (IFeedPosition)TLRegistry.Read(reader);
         }
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         return obj;
     }
 }
@@ -65081,13 +65081,13 @@ public sealed class FeedItemMessageGroup : IFeedItem
     {
         var obj = new FeedItemMessageGroup();
         _ = reader.ReadUInt32();
-        var count_0_8357 = reader.ReadInt32();
-        var list_0_8357 = new List<IMessage>(count_0_8357);
-        for (var i_0_8357 = 0; i_0_8357 < count_0_8357; i_0_8357++)
+        var count_0_97857 = reader.ReadInt32();
+        var list_0_97857 = new List<IMessage>(count_0_97857);
+        for (var i_0_97857 = 0; i_0_97857 < count_0_97857; i_0_97857++)
         {
-            list_0_8357.Add((IMessage)TLRegistry.Read(reader));
+            list_0_97857.Add((IMessage)TLRegistry.Read(reader));
         }
-        obj.Messages = list_0_8357;
+        obj.Messages = list_0_97857;
         return obj;
     }
 }
@@ -65151,29 +65151,29 @@ public sealed class FeedForYouFeed : IFeedForYouFeed
         var obj = new FeedForYouFeed();
         var flags = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_10992 = reader.ReadInt32();
-        var list_0_10992 = new List<IFeedItem>(count_0_10992);
-        for (var i_0_10992 = 0; i_0_10992 < count_0_10992; i_0_10992++)
+        var count_0_15811 = reader.ReadInt32();
+        var list_0_15811 = new List<IFeedItem>(count_0_15811);
+        for (var i_0_15811 = 0; i_0_15811 < count_0_15811; i_0_15811++)
         {
-            list_0_10992.Add((IFeedItem)TLRegistry.Read(reader));
+            list_0_15811.Add((IFeedItem)TLRegistry.Read(reader));
         }
-        obj.Items = list_0_10992;
+        obj.Items = list_0_15811;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         if ((flags & (1 << 0)) != 0)
         {
             obj.RecommendationId = reader.ReadInt64();
@@ -65270,21 +65270,21 @@ public sealed class FeedInterestCategories : IFeedInterestCategories
     {
         var obj = new FeedInterestCategories();
         _ = reader.ReadUInt32();
-        var count_0_53293 = reader.ReadInt32();
-        var list_0_53293 = new List<IFeedInterestCategory>(count_0_53293);
-        for (var i_0_53293 = 0; i_0_53293 < count_0_53293; i_0_53293++)
+        var count_0_62406 = reader.ReadInt32();
+        var list_0_62406 = new List<IFeedInterestCategory>(count_0_62406);
+        for (var i_0_62406 = 0; i_0_62406 < count_0_62406; i_0_62406++)
         {
-            list_0_53293.Add((IFeedInterestCategory)TLRegistry.Read(reader));
+            list_0_62406.Add((IFeedInterestCategory)TLRegistry.Read(reader));
         }
-        obj.Categories = list_0_53293;
+        obj.Categories = list_0_62406;
         _ = reader.ReadUInt32();
-        var count_0_89708 = reader.ReadInt32();
-        var list_0_89708 = new List<int>(count_0_89708);
-        for (var i_0_89708 = 0; i_0_89708 < count_0_89708; i_0_89708++)
+        var count_0_37135 = reader.ReadInt32();
+        var list_0_37135 = new List<int>(count_0_37135);
+        for (var i_0_37135 = 0; i_0_37135 < count_0_37135; i_0_37135++)
         {
-            list_0_89708.Add(reader.ReadInt32());
+            list_0_37135.Add(reader.ReadInt32());
         }
-        obj.Selected = list_0_89708;
+        obj.Selected = list_0_37135;
         return obj;
     }
 }
@@ -65758,13 +65758,13 @@ public sealed class InputSimBindDiagnosticEvent : IInputSimBindDiagnosticEvent
         if ((flags & (1 << 0)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_74598 = reader.ReadInt32();
-            var list_0_74598 = new List<IInputSimBindDiagnosticSubscription>(count_0_74598);
-            for (var i_0_74598 = 0; i_0_74598 < count_0_74598; i_0_74598++)
+            var count_0_51311 = reader.ReadInt32();
+            var list_0_51311 = new List<IInputSimBindDiagnosticSubscription>(count_0_51311);
+            for (var i_0_51311 = 0; i_0_51311 < count_0_51311; i_0_51311++)
             {
-                list_0_74598.Add((IInputSimBindDiagnosticSubscription)TLRegistry.Read(reader));
+                list_0_51311.Add((IInputSimBindDiagnosticSubscription)TLRegistry.Read(reader));
             }
-            obj.Subscriptions = list_0_74598;
+            obj.Subscriptions = list_0_51311;
         }
         if ((flags & (1 << 1)) != 0)
         {
@@ -65888,13 +65888,13 @@ public sealed class AccountSimBindChallenge : IAccountSimBindChallenge
         obj.Token = reader.ReadString();
         obj.Expires = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_68256 = reader.ReadInt32();
-        var list_0_68256 = new List<string>(count_0_68256);
-        for (var i_0_68256 = 0; i_0_68256 < count_0_68256; i_0_68256++)
+        var count_0_69844 = reader.ReadInt32();
+        var list_0_69844 = new List<string>(count_0_69844);
+        for (var i_0_69844 = 0; i_0_69844 < count_0_69844; i_0_69844++)
         {
-            list_0_68256.Add(reader.ReadString());
+            list_0_69844.Add(reader.ReadString());
         }
-        obj.Numbers = list_0_68256;
+        obj.Numbers = list_0_69844;
         return obj;
     }
 }
@@ -65931,13 +65931,13 @@ public sealed class FeedSourcesSettings : IFeedSourcesSettings
         if ((flags & (1 << 1)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_89626 = reader.ReadInt32();
-            var list_0_89626 = new List<int>(count_0_89626);
-            for (var i_0_89626 = 0; i_0_89626 < count_0_89626; i_0_89626++)
+            var count_0_4982 = reader.ReadInt32();
+            var list_0_4982 = new List<int>(count_0_4982);
+            for (var i_0_4982 = 0; i_0_4982 < count_0_4982; i_0_4982++)
             {
-                list_0_89626.Add(reader.ReadInt32());
+                list_0_4982.Add(reader.ReadInt32());
             }
-            obj.FilterIds = list_0_89626;
+            obj.FilterIds = list_0_4982;
         }
         return obj;
     }
@@ -65992,13 +65992,13 @@ public sealed class FeedSettings : IFeedSettings
         obj.OpenAdded = (flags & (1 << 1)) != 0;
         obj.ExpandedView = (flags & (1 << 4)) != 0;
         _ = reader.ReadUInt32();
-        var count_0_89626 = reader.ReadInt32();
-        var list_0_89626 = new List<int>(count_0_89626);
-        for (var i_0_89626 = 0; i_0_89626 < count_0_89626; i_0_89626++)
+        var count_0_4982 = reader.ReadInt32();
+        var list_0_4982 = new List<int>(count_0_4982);
+        for (var i_0_4982 = 0; i_0_4982 < count_0_4982; i_0_4982++)
         {
-            list_0_89626.Add(reader.ReadInt32());
+            list_0_4982.Add(reader.ReadInt32());
         }
-        obj.FilterIds = list_0_89626;
+        obj.FilterIds = list_0_4982;
         if ((flags & (1 << 2)) != 0)
         {
             obj.ForYouTranslateToLang = reader.ReadString();
@@ -66006,13 +66006,13 @@ public sealed class FeedSettings : IFeedSettings
         if ((flags & (1 << 3)) != 0)
         {
             _ = reader.ReadUInt32();
-            var count_0_36838 = reader.ReadInt32();
-            var list_0_36838 = new List<string>(count_0_36838);
-            for (var i_0_36838 = 0; i_0_36838 < count_0_36838; i_0_36838++)
+            var count_0_84825 = reader.ReadInt32();
+            var list_0_84825 = new List<string>(count_0_84825);
+            for (var i_0_84825 = 0; i_0_84825 < count_0_84825; i_0_84825++)
             {
-                list_0_36838.Add(reader.ReadString());
+                list_0_84825.Add(reader.ReadString());
             }
-            obj.ForYouDoNotTranslateLangs = list_0_36838;
+            obj.ForYouDoNotTranslateLangs = list_0_84825;
         }
         return obj;
     }
@@ -66120,29 +66120,29 @@ public sealed class FeedHiddenChannels : IFeedHiddenChannels
         var obj = new FeedHiddenChannels();
         obj.Count = reader.ReadInt32();
         _ = reader.ReadUInt32();
-        var count_0_10992 = reader.ReadInt32();
-        var list_0_10992 = new List<IFeedHiddenChannel>(count_0_10992);
-        for (var i_0_10992 = 0; i_0_10992 < count_0_10992; i_0_10992++)
+        var count_0_15811 = reader.ReadInt32();
+        var list_0_15811 = new List<IFeedHiddenChannel>(count_0_15811);
+        for (var i_0_15811 = 0; i_0_15811 < count_0_15811; i_0_15811++)
         {
-            list_0_10992.Add((IFeedHiddenChannel)TLRegistry.Read(reader));
+            list_0_15811.Add((IFeedHiddenChannel)TLRegistry.Read(reader));
         }
-        obj.Items = list_0_10992;
+        obj.Items = list_0_15811;
         _ = reader.ReadUInt32();
-        var count_0_32687 = reader.ReadInt32();
-        var list_0_32687 = new List<IChat>(count_0_32687);
-        for (var i_0_32687 = 0; i_0_32687 < count_0_32687; i_0_32687++)
+        var count_0_43394 = reader.ReadInt32();
+        var list_0_43394 = new List<IChat>(count_0_43394);
+        for (var i_0_43394 = 0; i_0_43394 < count_0_43394; i_0_43394++)
         {
-            list_0_32687.Add((IChat)TLRegistry.Read(reader));
+            list_0_43394.Add((IChat)TLRegistry.Read(reader));
         }
-        obj.Chats = list_0_32687;
+        obj.Chats = list_0_43394;
         _ = reader.ReadUInt32();
-        var count_0_26835 = reader.ReadInt32();
-        var list_0_26835 = new List<IUser>(count_0_26835);
-        for (var i_0_26835 = 0; i_0_26835 < count_0_26835; i_0_26835++)
+        var count_0_39089 = reader.ReadInt32();
+        var list_0_39089 = new List<IUser>(count_0_39089);
+        for (var i_0_39089 = 0; i_0_39089 < count_0_39089; i_0_39089++)
         {
-            list_0_26835.Add((IUser)TLRegistry.Read(reader));
+            list_0_39089.Add((IUser)TLRegistry.Read(reader));
         }
-        obj.Users = list_0_26835;
+        obj.Users = list_0_39089;
         obj.NextOffset = reader.ReadString();
         return obj;
     }
