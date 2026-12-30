@@ -5,7 +5,7 @@ namespace PyroNet.TL.Schema;
 
 public sealed partial class AuthApi
 {
-    public Task<IAuthAuthorization> SignUpAsync(string phoneNumber, string phoneCodeHash, string firstName, string lastName, bool noJoinedNotifications = false, CancellationToken ct = default)
+    public Task<IAuthAuthorization> SignUpAsync(string phoneNumber, string phoneCodeHash, string firstName, string lastName, bool noJoinedNotifications = false, bool autoCodeEntry = false, CancellationToken ct = default)
     {
         var req = new AuthSignUpFunc
         {
@@ -14,6 +14,7 @@ public sealed partial class AuthApi
             FirstName = firstName,
             LastName = lastName,
             NoJoinedNotifications = noJoinedNotifications,
+            AutoCodeEntry = autoCodeEntry,
         };
         return _client.CallAsync(req, ct);
     }

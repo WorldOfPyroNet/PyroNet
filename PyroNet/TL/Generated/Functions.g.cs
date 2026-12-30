@@ -345,6 +345,7 @@ public sealed class AuthSignUpFunc : ITLMethod<IAuthAuthorization>
 {
     public uint ConstructorId => 0xaac7b717u;
     public bool NoJoinedNotifications { get; set; }
+    public bool AutoCodeEntry { get; set; }
     public string PhoneNumber { get; set; } = string.Empty;
     public string PhoneCodeHash { get; set; } = string.Empty;
     public string FirstName { get; set; } = string.Empty;
@@ -355,6 +356,7 @@ public sealed class AuthSignUpFunc : ITLMethod<IAuthAuthorization>
         writer.WriteUInt32(ConstructorId);
         var flags = 0;
         if (NoJoinedNotifications) flags |= 1 << 0;
+        if (AutoCodeEntry) flags |= 1 << 1;
         writer.WriteInt32(flags);
         writer.WriteString(PhoneNumber);
         writer.WriteString(PhoneCodeHash);
@@ -366,6 +368,7 @@ public sealed class AuthSignUpFunc : ITLMethod<IAuthAuthorization>
 public sealed class AuthSignInFunc : ITLMethod<IAuthAuthorization>
 {
     public uint ConstructorId => 0x8d52a951u;
+    public bool AutoCodeEntry { get; set; }
     public string PhoneNumber { get; set; } = string.Empty;
     public string PhoneCodeHash { get; set; } = string.Empty;
     public string? PhoneCode { get; set; }
@@ -375,6 +378,7 @@ public sealed class AuthSignInFunc : ITLMethod<IAuthAuthorization>
     {
         writer.WriteUInt32(ConstructorId);
         var flags = 0;
+        if (AutoCodeEntry) flags |= 1 << 2;
         if (PhoneCode is not null) flags |= 1 << 0;
         if (EmailVerification is not null) flags |= 1 << 1;
         writer.WriteInt32(flags);
@@ -2751,6 +2755,23 @@ public sealed class AccountDeleteWebBrowserSettingsExceptionsFunc : ITLMethod<IA
     }
 }
 
+public sealed class AccountReportSimBindDiagnosticsFunc : ITLMethod<IUpdates>
+{
+    public uint ConstructorId => 0x012573e2u;
+    public List<IInputSimBindDiagnosticEvent> Events { get; set; } = [];
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        writer.WriteUInt32(0x1cb5c415u);
+        writer.WriteInt32(Events.Count);
+        foreach (var item_0 in Events)
+        {
+            item_0.Write(writer);
+        }
+    }
+}
+
 public sealed class AccountRequestSimBindFunc : ITLMethod<IAuthSentCode>
 {
     public uint ConstructorId => 0x8fc93f87u;
@@ -2765,22 +2786,28 @@ public sealed class AccountRequestSimBindFunc : ITLMethod<IAuthSentCode>
 
 public sealed class AccountConfirmSimBindFunc : ITLMethod<IUpdates>
 {
-    public uint ConstructorId => 0x6dbb3e3eu;
+    public uint ConstructorId => 0x5a552844u;
     public string PhoneCodeHash { get; set; } = string.Empty;
     public string PhoneCode { get; set; } = string.Empty;
     public IInputSimInfo? Sim { get; set; }
+    public IInputSimStatus? Status { get; set; }
 
     public void Write(TLWriter writer)
     {
         writer.WriteUInt32(ConstructorId);
         var flags = 0;
         if (Sim is not null) flags |= 1 << 0;
+        if (Status is not null) flags |= 1 << 1;
         writer.WriteInt32(flags);
         writer.WriteString(PhoneCodeHash);
         writer.WriteString(PhoneCode);
         if (Sim is not null)
         {
             Sim.Write(writer);
+        }
+        if (Status is not null)
+        {
+            Status.Write(writer);
         }
     }
 }
@@ -2817,6 +2844,42 @@ public sealed class AccountGetSimBindStateFunc : ITLMethod<IUpdates>
     }
 }
 
+public sealed class AccountReportSimStatusFunc : ITLMethod<IUpdates>
+{
+    public uint ConstructorId => 0x22875ffeu;
+    public IInputSimStatus Status { get; set; } = null!;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        Status.Write(writer);
+    }
+}
+
+public sealed class AccountRequestSimBindNativeFunc : ITLMethod<IAccountSimBindNonce>
+{
+    public uint ConstructorId => 0x508ffc04u;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+    }
+}
+
+public sealed class AccountConfirmSimBindNativeFunc : ITLMethod<IUpdates>
+{
+    public uint ConstructorId => 0x7ae5536du;
+    public string Nonce { get; set; } = string.Empty;
+    public IInputSimStatus Status { get; set; } = null!;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        writer.WriteString(Nonce);
+        Status.Write(writer);
+    }
+}
+
 public sealed class AccountReportSimStateFunc : ITLMethod<IUpdates>
 {
     public uint ConstructorId => 0x03e968b8u;
@@ -2835,23 +2898,6 @@ public sealed class AccountReportSimStateFunc : ITLMethod<IUpdates>
         if (Sim is not null)
         {
             Sim.Write(writer);
-        }
-    }
-}
-
-public sealed class AccountReportSimBindDiagnosticsFunc : ITLMethod<IUpdates>
-{
-    public uint ConstructorId => 0x012573e2u;
-    public List<IInputSimBindDiagnosticEvent> Events { get; set; } = [];
-
-    public void Write(TLWriter writer)
-    {
-        writer.WriteUInt32(ConstructorId);
-        writer.WriteUInt32(0x1cb5c415u);
-        writer.WriteInt32(Events.Count);
-        foreach (var item_0 in Events)
-        {
-            item_0.Write(writer);
         }
     }
 }
@@ -3059,8 +3105,9 @@ public sealed class ContactsDeleteByPhonesFunc : ITLMethod<bool>
 
 public sealed class ContactsBlockFunc : ITLMethod<bool>
 {
-    public uint ConstructorId => 0x2e2e8734u;
+    public uint ConstructorId => 0x74cf44feu;
     public bool MyStoriesFrom { get; set; }
+    public int? UntilDate { get; set; }
     public IInputPeer Id { get; set; } = null!;
 
     public void Write(TLWriter writer)
@@ -3068,7 +3115,12 @@ public sealed class ContactsBlockFunc : ITLMethod<bool>
         writer.WriteUInt32(ConstructorId);
         var flags = 0;
         if (MyStoriesFrom) flags |= 1 << 0;
+        if (UntilDate is not null) flags |= 1 << 1;
         writer.WriteInt32(flags);
+        if (UntilDate is not null)
+        {
+            writer.WriteInt32(UntilDate.Value);
+        }
         Id.Write(writer);
     }
 }
@@ -3797,7 +3849,7 @@ public sealed class MessagesSendMessageFunc : ITLMethod<IUpdates>
 
 public sealed class MessagesSendMediaFunc : ITLMethod<IUpdates>
 {
-    public uint ConstructorId => 0x0330e77fu;
+    public uint ConstructorId => 0x57af76cau;
     public bool Silent { get; set; }
     public bool Background { get; set; }
     public bool ClearDraft { get; set; }
@@ -3805,10 +3857,12 @@ public sealed class MessagesSendMediaFunc : ITLMethod<IUpdates>
     public bool UpdateStickersetsOrder { get; set; }
     public bool InvertMedia { get; set; }
     public bool AllowPaidFloodskip { get; set; }
+    public bool Transcribed { get; set; }
     public IInputPeer Peer { get; set; } = null!;
     public IInputReplyTo? ReplyTo { get; set; }
     public IInputMedia Media { get; set; } = null!;
     public string Message { get; set; } = string.Empty;
+    public List<ITranscriptionTimestamp>? TranscriptionTimestamps { get; set; }
     public long RandomId { get; set; }
     public IReplyMarkup? ReplyMarkup { get; set; }
     public List<IMessageEntity>? Entities { get; set; }
@@ -3831,7 +3885,9 @@ public sealed class MessagesSendMediaFunc : ITLMethod<IUpdates>
         if (UpdateStickersetsOrder) flags |= 1 << 15;
         if (InvertMedia) flags |= 1 << 16;
         if (AllowPaidFloodskip) flags |= 1 << 19;
+        if (Transcribed) flags |= 1 << 25;
         if (ReplyTo is not null) flags |= 1 << 0;
+        if (TranscriptionTimestamps is not null) flags |= 1 << 26;
         if (ReplyMarkup is not null) flags |= 1 << 2;
         if (Entities is not null) flags |= 1 << 3;
         if (ScheduleDate is not null) flags |= 1 << 10;
@@ -3849,6 +3905,15 @@ public sealed class MessagesSendMediaFunc : ITLMethod<IUpdates>
         }
         Media.Write(writer);
         writer.WriteString(Message);
+        if (TranscriptionTimestamps is not null)
+        {
+            writer.WriteUInt32(0x1cb5c415u);
+            writer.WriteInt32(TranscriptionTimestamps.Count);
+            foreach (var item_0 in TranscriptionTimestamps)
+            {
+                item_0.Write(writer);
+            }
+        }
         writer.WriteInt64(RandomId);
         if (ReplyMarkup is not null)
         {
@@ -4834,12 +4899,14 @@ public sealed class MessagesGetMessageEditDataFunc : ITLMethod<IMessagesMessageE
 
 public sealed class MessagesEditMessageFunc : ITLMethod<IUpdates>
 {
-    public uint ConstructorId => 0xb106e66cu;
+    public uint ConstructorId => 0x56a3cbbdu;
     public bool NoWebpage { get; set; }
     public bool InvertMedia { get; set; }
+    public bool Transcribed { get; set; }
     public IInputPeer Peer { get; set; } = null!;
     public int Id { get; set; }
     public string? Message { get; set; }
+    public List<ITranscriptionTimestamp>? TranscriptionTimestamps { get; set; }
     public IInputMedia? Media { get; set; }
     public IReplyMarkup? ReplyMarkup { get; set; }
     public List<IMessageEntity>? Entities { get; set; }
@@ -4854,7 +4921,9 @@ public sealed class MessagesEditMessageFunc : ITLMethod<IUpdates>
         var flags = 0;
         if (NoWebpage) flags |= 1 << 1;
         if (InvertMedia) flags |= 1 << 16;
+        if (Transcribed) flags |= 1 << 24;
         if (Message is not null) flags |= 1 << 11;
+        if (TranscriptionTimestamps is not null) flags |= 1 << 25;
         if (Media is not null) flags |= 1 << 14;
         if (ReplyMarkup is not null) flags |= 1 << 2;
         if (Entities is not null) flags |= 1 << 3;
@@ -4868,6 +4937,15 @@ public sealed class MessagesEditMessageFunc : ITLMethod<IUpdates>
         if (Message is not null)
         {
             writer.WriteString(Message);
+        }
+        if (TranscriptionTimestamps is not null)
+        {
+            writer.WriteUInt32(0x1cb5c415u);
+            writer.WriteInt32(TranscriptionTimestamps.Count);
+            foreach (var item_0 in TranscriptionTimestamps)
+            {
+                item_0.Write(writer);
+            }
         }
         if (Media is not null)
         {
@@ -4907,11 +4985,13 @@ public sealed class MessagesEditMessageFunc : ITLMethod<IUpdates>
 
 public sealed class MessagesEditInlineBotMessageFunc : ITLMethod<bool>
 {
-    public uint ConstructorId => 0xa423bb51u;
+    public uint ConstructorId => 0x33908b3eu;
     public bool NoWebpage { get; set; }
     public bool InvertMedia { get; set; }
+    public bool Transcribed { get; set; }
     public IInputBotInlineMessageID Id { get; set; } = null!;
     public string? Message { get; set; }
+    public List<ITranscriptionTimestamp>? TranscriptionTimestamps { get; set; }
     public IInputMedia? Media { get; set; }
     public IReplyMarkup? ReplyMarkup { get; set; }
     public List<IMessageEntity>? Entities { get; set; }
@@ -4923,7 +5003,9 @@ public sealed class MessagesEditInlineBotMessageFunc : ITLMethod<bool>
         var flags = 0;
         if (NoWebpage) flags |= 1 << 1;
         if (InvertMedia) flags |= 1 << 16;
+        if (Transcribed) flags |= 1 << 24;
         if (Message is not null) flags |= 1 << 11;
+        if (TranscriptionTimestamps is not null) flags |= 1 << 25;
         if (Media is not null) flags |= 1 << 14;
         if (ReplyMarkup is not null) flags |= 1 << 2;
         if (Entities is not null) flags |= 1 << 3;
@@ -4933,6 +5015,15 @@ public sealed class MessagesEditInlineBotMessageFunc : ITLMethod<bool>
         if (Message is not null)
         {
             writer.WriteString(Message);
+        }
+        if (TranscriptionTimestamps is not null)
+        {
+            writer.WriteUInt32(0x1cb5c415u);
+            writer.WriteInt32(TranscriptionTimestamps.Count);
+            foreach (var item_0 in TranscriptionTimestamps)
+            {
+                item_0.Write(writer);
+            }
         }
         if (Media is not null)
         {
@@ -6872,12 +6963,13 @@ public sealed class MessagesSetDefaultReactionFunc : ITLMethod<bool>
 
 public sealed class MessagesTranslateTextFunc : ITLMethod<IMessagesTranslatedText>
 {
-    public uint ConstructorId => 0xa5eec345u;
+    public uint ConstructorId => 0xf635d2efu;
     public IInputPeer? Peer { get; set; }
     public List<int>? Id { get; set; }
     public List<ITextWithEntities>? Text { get; set; }
     public string ToLang { get; set; } = string.Empty;
     public string? Tone { get; set; }
+    public string? Ref { get; set; }
 
     public void Write(TLWriter writer)
     {
@@ -6887,6 +6979,7 @@ public sealed class MessagesTranslateTextFunc : ITLMethod<IMessagesTranslatedTex
         if (Id is not null) flags |= 1 << 0;
         if (Text is not null) flags |= 1 << 1;
         if (Tone is not null) flags |= 1 << 2;
+        if (Ref is not null) flags |= 1 << 3;
         writer.WriteInt32(flags);
         if (Peer is not null)
         {
@@ -6914,6 +7007,10 @@ public sealed class MessagesTranslateTextFunc : ITLMethod<IMessagesTranslatedTex
         if (Tone is not null)
         {
             writer.WriteString(Tone);
+        }
+        if (Ref is not null)
+        {
+            writer.WriteString(Ref);
         }
     }
 }
@@ -8912,12 +9009,13 @@ public sealed class MessagesGetRichMessageFunc : ITLMethod<IMessagesMessages>
 
 public sealed class MessagesTranslateRichMessageFunc : ITLMethod<IMessagesTranslatedRichMessage>
 {
-    public uint ConstructorId => 0x1a542004u;
+    public uint ConstructorId => 0x0fa72139u;
     public IInputPeer? Peer { get; set; }
     public List<int>? Id { get; set; }
     public List<IInputRichMessage>? Text { get; set; }
     public string ToLang { get; set; } = string.Empty;
     public string? Tone { get; set; }
+    public string? Ref { get; set; }
 
     public void Write(TLWriter writer)
     {
@@ -8927,6 +9025,7 @@ public sealed class MessagesTranslateRichMessageFunc : ITLMethod<IMessagesTransl
         if (Id is not null) flags |= 1 << 0;
         if (Text is not null) flags |= 1 << 1;
         if (Tone is not null) flags |= 1 << 2;
+        if (Ref is not null) flags |= 1 << 3;
         writer.WriteInt32(flags);
         if (Peer is not null)
         {
@@ -8954,6 +9053,10 @@ public sealed class MessagesTranslateRichMessageFunc : ITLMethod<IMessagesTransl
         if (Tone is not null)
         {
             writer.WriteString(Tone);
+        }
+        if (Ref is not null)
+        {
+            writer.WriteString(Ref);
         }
     }
 }
@@ -11050,12 +11153,14 @@ public sealed class BotsSetBotGroupDefaultAdminRightsFunc : ITLMethod<bool>
 
 public sealed class BotsSetBotInfoFunc : ITLMethod<bool>
 {
-    public uint ConstructorId => 0x10cf3123u;
+    public uint ConstructorId => 0xb8dc973eu;
     public IInputUser? Bot { get; set; }
     public string LangCode { get; set; } = string.Empty;
     public string? Name { get; set; }
     public string? About { get; set; }
     public string? Description { get; set; }
+    public IInputPhoto? DescriptionPhoto { get; set; }
+    public IInputDocument? DescriptionDocument { get; set; }
 
     public void Write(TLWriter writer)
     {
@@ -11065,6 +11170,8 @@ public sealed class BotsSetBotInfoFunc : ITLMethod<bool>
         if (Name is not null) flags |= 1 << 3;
         if (About is not null) flags |= 1 << 0;
         if (Description is not null) flags |= 1 << 1;
+        if (DescriptionPhoto is not null) flags |= 1 << 4;
+        if (DescriptionDocument is not null) flags |= 1 << 5;
         writer.WriteInt32(flags);
         if (Bot is not null)
         {
@@ -11082,6 +11189,14 @@ public sealed class BotsSetBotInfoFunc : ITLMethod<bool>
         if (Description is not null)
         {
             writer.WriteString(Description);
+        }
+        if (DescriptionPhoto is not null)
+        {
+            DescriptionPhoto.Write(writer);
+        }
+        if (DescriptionDocument is not null)
+        {
+            DescriptionDocument.Write(writer);
         }
     }
 }
@@ -13334,6 +13449,48 @@ public sealed class PaymentsGetResaleStarGiftsMergedFunc : ITLMethod<IPaymentsRe
         if (Query is not null)
         {
             writer.WriteString(Query);
+        }
+        writer.WriteString(Offset);
+        writer.WriteInt32(Limit);
+    }
+}
+
+public sealed class PaymentsGetUnlistedStarGiftsFunc : ITLMethod<IPaymentsUnlistedStarGifts>
+{
+    public uint ConstructorId => 0xfb9efc85u;
+    public bool Offerable { get; set; }
+    public List<long> GiftIds { get; set; } = [];
+    public List<IStarGiftAttributeId>? Attributes { get; set; }
+    public int? GiftNum { get; set; }
+    public string Offset { get; set; } = string.Empty;
+    public int Limit { get; set; }
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        var flags = 0;
+        if (Offerable) flags |= 1 << 0;
+        if (Attributes is not null) flags |= 1 << 1;
+        if (GiftNum is not null) flags |= 1 << 2;
+        writer.WriteInt32(flags);
+        writer.WriteUInt32(0x1cb5c415u);
+        writer.WriteInt32(GiftIds.Count);
+        foreach (var item_0 in GiftIds)
+        {
+            writer.WriteInt64(item_0);
+        }
+        if (Attributes is not null)
+        {
+            writer.WriteUInt32(0x1cb5c415u);
+            writer.WriteInt32(Attributes.Count);
+            foreach (var item_0 in Attributes)
+            {
+                item_0.Write(writer);
+            }
+        }
+        if (GiftNum is not null)
+        {
+            writer.WriteInt32(GiftNum.Value);
         }
         writer.WriteString(Offset);
         writer.WriteInt32(Limit);
@@ -15779,6 +15936,26 @@ public sealed class FragmentGetCollectibleInfoFunc : ITLMethod<IFragmentCollecti
     }
 }
 
+public sealed class FragmentAssignUsernameFunc : ITLMethod<IFragmentAssignUsernameResult>
+{
+    public uint ConstructorId => 0x62c97de4u;
+    public IInputPeer? Peer { get; set; }
+    public string Username { get; set; } = string.Empty;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        var flags = 0;
+        if (Peer is not null) flags |= 1 << 0;
+        writer.WriteInt32(flags);
+        if (Peer is not null)
+        {
+            Peer.Write(writer);
+        }
+        writer.WriteString(Username);
+    }
+}
+
 public sealed class AicomposeCreateToneFunc : ITLMethod<IAiComposeTone>
 {
     public uint ConstructorId => 0x4aa83913u;
@@ -16077,15 +16254,17 @@ public sealed class CommunitiesGetParticipantJoinedChatsFunc : ITLMethod<ICommun
 
 public sealed class EphemeralSendMessageFunc : ITLMethod<IUpdates>
 {
-    public uint ConstructorId => 0xba8d5f35u;
+    public uint ConstructorId => 0xf3d2c453u;
     public bool InvertMedia { get; set; }
     public bool Welcome { get; set; }
     public bool Anchor { get; set; }
     public bool Noforwards { get; set; }
+    public bool Transcribed { get; set; }
     public IInputPeer? Peer { get; set; }
     public IInputUser ReceiverId { get; set; } = null!;
     public long? QueryId { get; set; }
     public string Message { get; set; } = string.Empty;
+    public List<ITranscriptionTimestamp>? TranscriptionTimestamps { get; set; }
     public List<IMessageEntity>? Entities { get; set; }
     public IInputMedia? Media { get; set; }
     public IReplyMarkup? ReplyMarkup { get; set; }
@@ -16101,8 +16280,10 @@ public sealed class EphemeralSendMessageFunc : ITLMethod<IUpdates>
         if (Welcome) flags |= 1 << 7;
         if (Anchor) flags |= 1 << 9;
         if (Noforwards) flags |= 1 << 10;
+        if (Transcribed) flags |= 1 << 11;
         if (Peer is not null) flags |= 1 << 8;
         if (QueryId is not null) flags |= 1 << 0;
+        if (TranscriptionTimestamps is not null) flags |= 1 << 12;
         if (Entities is not null) flags |= 1 << 1;
         if (Media is not null) flags |= 1 << 2;
         if (ReplyMarkup is not null) flags |= 1 << 3;
@@ -16119,6 +16300,15 @@ public sealed class EphemeralSendMessageFunc : ITLMethod<IUpdates>
             writer.WriteInt64(QueryId.Value);
         }
         writer.WriteString(Message);
+        if (TranscriptionTimestamps is not null)
+        {
+            writer.WriteUInt32(0x1cb5c415u);
+            writer.WriteInt32(TranscriptionTimestamps.Count);
+            foreach (var item_0 in TranscriptionTimestamps)
+            {
+                item_0.Write(writer);
+            }
+        }
         if (Entities is not null)
         {
             writer.WriteUInt32(0x1cb5c415u);
@@ -16212,13 +16402,15 @@ public sealed class EphemeralGetCallbackAnswerFunc : ITLMethod<IMessagesBotCallb
 
 public sealed class EphemeralEditMessageFunc : ITLMethod<IUpdates>
 {
-    public uint ConstructorId => 0xcf9c725bu;
+    public uint ConstructorId => 0x22bae135u;
     public bool InvertMedia { get; set; }
     public bool Welcome { get; set; }
+    public bool Transcribed { get; set; }
     public IInputPeer? Peer { get; set; }
     public IInputUser ReceiverId { get; set; } = null!;
     public int Id { get; set; }
     public string? Message { get; set; }
+    public List<ITranscriptionTimestamp>? TranscriptionTimestamps { get; set; }
     public IInputMedia? Media { get; set; }
     public List<IMessageEntity>? Entities { get; set; }
     public IReplyMarkup? ReplyMarkup { get; set; }
@@ -16230,8 +16422,10 @@ public sealed class EphemeralEditMessageFunc : ITLMethod<IUpdates>
         var flags = 0;
         if (InvertMedia) flags |= 1 << 5;
         if (Welcome) flags |= 1 << 6;
+        if (Transcribed) flags |= 1 << 8;
         if (Peer is not null) flags |= 1 << 7;
         if (Message is not null) flags |= 1 << 0;
+        if (TranscriptionTimestamps is not null) flags |= 1 << 9;
         if (Media is not null) flags |= 1 << 3;
         if (Entities is not null) flags |= 1 << 1;
         if (ReplyMarkup is not null) flags |= 1 << 2;
@@ -16246,6 +16440,15 @@ public sealed class EphemeralEditMessageFunc : ITLMethod<IUpdates>
         if (Message is not null)
         {
             writer.WriteString(Message);
+        }
+        if (TranscriptionTimestamps is not null)
+        {
+            writer.WriteUInt32(0x1cb5c415u);
+            writer.WriteInt32(TranscriptionTimestamps.Count);
+            foreach (var item_0 in TranscriptionTimestamps)
+            {
+                item_0.Write(writer);
+            }
         }
         if (Media is not null)
         {
@@ -17137,5 +17340,117 @@ public sealed class FeedSetChannelHiddenFunc : ITLMethod<bool>
         writer.WriteUInt32(ConstructorId);
         Channel.Write(writer);
         writer.WriteBool(Hidden);
+    }
+}
+
+public sealed class AgentGetProvidersFunc : ITLMethod<IAgentProviders>
+{
+    public uint ConstructorId => 0xce0e7413u;
+    public long Hash { get; set; }
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        writer.WriteInt64(Hash);
+    }
+}
+
+public sealed class AgentGetSettingsFunc : ITLMethod<IAgentSettings>
+{
+    public uint ConstructorId => 0xfb0f9757u;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+    }
+}
+
+public sealed class AgentGetModelsFunc : ITLMethod<IAgentModels>
+{
+    public uint ConstructorId => 0xe8d52912u;
+    public string Provider { get; set; } = string.Empty;
+    public string? Query { get; set; }
+    public string? Offset { get; set; }
+    public int Limit { get; set; }
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        var flags = 0;
+        if (Query is not null) flags |= 1 << 0;
+        if (Offset is not null) flags |= 1 << 1;
+        writer.WriteInt32(flags);
+        writer.WriteString(Provider);
+        if (Query is not null)
+        {
+            writer.WriteString(Query);
+        }
+        if (Offset is not null)
+        {
+            writer.WriteString(Offset);
+        }
+        writer.WriteInt32(Limit);
+    }
+}
+
+public sealed class AgentSetModelFunc : ITLMethod<IAgentSettings>
+{
+    public uint ConstructorId => 0x217e5447u;
+    public string Model { get; set; } = string.Empty;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        writer.WriteString(Model);
+    }
+}
+
+public sealed class AgentSetEffortFunc : ITLMethod<IAgentSettings>
+{
+    public uint ConstructorId => 0x78f1d2c7u;
+    public string Effort { get; set; } = string.Empty;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        writer.WriteString(Effort);
+    }
+}
+
+public sealed class AgentConnectFunc : ITLMethod<IAgentSettings>
+{
+    public uint ConstructorId => 0xff2471ecu;
+    public string Provider { get; set; } = string.Empty;
+    public string Key { get; set; } = string.Empty;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        writer.WriteString(Provider);
+        writer.WriteString(Key);
+    }
+}
+
+public sealed class AgentDisconnectFunc : ITLMethod<IAgentSettings>
+{
+    public uint ConstructorId => 0x9abcf719u;
+    public string Provider { get; set; } = string.Empty;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        writer.WriteString(Provider);
+    }
+}
+
+public sealed class AgentSetActiveProviderFunc : ITLMethod<IAgentSettings>
+{
+    public uint ConstructorId => 0xbcb25188u;
+    public string Provider { get; set; } = string.Empty;
+
+    public void Write(TLWriter writer)
+    {
+        writer.WriteUInt32(ConstructorId);
+        writer.WriteString(Provider);
     }
 }

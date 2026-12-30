@@ -11,6 +11,7 @@ public sealed partial class PyroNetApi
     {
         _client = client;
         Account = new AccountApi(client);
+        Agent = new AgentApi(client);
         Aicompose = new AicomposeApi(client);
         Auth = new AuthApi(client);
         Bots = new BotsApi(client);
@@ -41,6 +42,7 @@ public sealed partial class PyroNetApi
     }
 
     public AccountApi Account { get; }
+    public AgentApi Agent { get; }
     public AicomposeApi Aicompose { get; }
     public AuthApi Auth { get; }
     public BotsApi Bots { get; }
@@ -74,6 +76,12 @@ public sealed partial class AccountApi
 {
     private readonly PyroNetClient _client;
     internal AccountApi(PyroNetClient client) => _client = client;
+}
+
+public sealed partial class AgentApi
+{
+    private readonly PyroNetClient _client;
+    internal AgentApi(PyroNetClient client) => _client = client;
 }
 
 public sealed partial class AicomposeApi

@@ -5,7 +5,7 @@ namespace PyroNet.TL.Schema;
 
 public sealed partial class MessagesApi
 {
-    public Task<IUpdates> EditMessageAsync(IInputPeer peer, int id, bool noWebpage = false, bool invertMedia = false, string? message = null, IInputMedia? media = null, IReplyMarkup? replyMarkup = null, List<IMessageEntity>? entities = null, int? scheduleDate = null, int? scheduleRepeatPeriod = null, int? quickReplyShortcutId = null, IInputRichMessage? richMessage = null, CancellationToken ct = default)
+    public Task<IUpdates> EditMessageAsync(IInputPeer peer, int id, bool noWebpage = false, bool invertMedia = false, bool transcribed = false, string? message = null, List<ITranscriptionTimestamp>? transcriptionTimestamps = null, IInputMedia? media = null, IReplyMarkup? replyMarkup = null, List<IMessageEntity>? entities = null, int? scheduleDate = null, int? scheduleRepeatPeriod = null, int? quickReplyShortcutId = null, IInputRichMessage? richMessage = null, CancellationToken ct = default)
     {
         var req = new MessagesEditMessageFunc
         {
@@ -13,7 +13,9 @@ public sealed partial class MessagesApi
             Id = id,
             NoWebpage = noWebpage,
             InvertMedia = invertMedia,
+            Transcribed = transcribed,
             Message = message,
+            TranscriptionTimestamps = transcriptionTimestamps,
             Media = media,
             ReplyMarkup = replyMarkup,
             Entities = entities,

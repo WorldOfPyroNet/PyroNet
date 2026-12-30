@@ -618,8 +618,44 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             case PyroNet.TL.Schema.UpdatePhoneCallSignalingData sig when OnPhoneCallSignaling is not null:
                 await OnPhoneCallSignaling(new PhoneCallSignalingUpdate(sig.PhoneCallId, sig.Data));
                 break;
+            case PyroNet.TL.Schema.UpdatePhoneCall upc:
+                await DispatchPhoneCallUpdateAsync(upc.PhoneCall);
+                break;
+            case PyroNet.TL.Schema.UpdateGroupCall ugc when OnGroupCallUpdate is not null:
+                var gcChatId = ugc.Peer is not null ? PeerToChatId(ugc.Peer) : 0L;
+                switch (ugc.Call)
+                {
+                    case PyroNet.TL.Schema.GroupCall gc:
+                        await OnGroupCallUpdate(new GroupCallUpdate(gcChatId, new InputGroupCall(gc.Id, gc.AccessHash), Discarded: false));
+                        break;
+                    case PyroNet.TL.Schema.GroupCallDiscarded gcd:
+                        await OnGroupCallUpdate(new GroupCallUpdate(gcChatId, new InputGroupCall(gcd.Id, gcd.AccessHash), Discarded: true));
+                        break;
+                }
+                break;
         }
     }
+
+    private async Task DispatchPhoneCallUpdateAsync(PyroNet.TL.Schema.IPhoneCall call)
+    {
+        switch (call)
+        {
+            case PyroNet.TL.Schema.PhoneCallRequested req when OnPhoneCallRequested is not null:
+                await OnPhoneCallRequested(new PhoneCallRequestedUpdate(req.Id, req.AccessHash, req.AdminId, req.GAHash, ToProtocol(req.Protocol)));
+                break;
+            case PyroNet.TL.Schema.PhoneCallAccepted acc when OnPhoneCallAccepted is not null:
+                await OnPhoneCallAccepted(new PhoneCallAcceptedUpdate(acc.Id, acc.AccessHash, acc.GB, ToProtocol(acc.Protocol)));
+                break;
+            case PyroNet.TL.Schema.PhoneCallDiscarded disc when OnPhoneCallDiscarded is not null:
+                await OnPhoneCallDiscarded(new PhoneCallDiscardedUpdate(disc.Id, disc.Reason?.GetType().Name ?? string.Empty));
+                break;
+        }
+    }
+
+    private static PyroNet.TL.PhoneCallProtocol ToProtocol(PyroNet.TL.Schema.IPhoneCallProtocol protocol)
+        => protocol is PyroNet.TL.Schema.PhoneCallProtocol p
+            ? new PyroNet.TL.PhoneCallProtocol(p.UdpP2p, p.UdpReflector, p.MinLayer, p.MaxLayer, p.LibraryVersions.ToArray())
+            : new PyroNet.TL.PhoneCallProtocol(true, true, 65, 92, []);
 
     private Task DispatchSchemaMessageAsync(PyroNet.TL.Schema.Message m)
     {
