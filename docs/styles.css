@@ -1,19 +1,19 @@
 :root {
   --bg: #ffffff;
-  --page-bg: #f8fafc;
+  --page-bg: #f1f5f9;
   --surface: #ffffff;
-  --surface-alt: #f6f8fa;
+  --surface-alt: #f1f5f9;
   --text: #111827;
-  --text-secondary: #4b5563;
-  --muted: #6b7280;
+  --text-secondary: #374151;
+  --muted: #4b5563;
   --accent: #2563eb;
-  --accent-soft: #eff6ff;
-  --accent-border: #bfdbfe;
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
-  --code-bg: #f8fafc;
-  --code-border: #e2e8f0;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --accent-soft: #dbeafe;
+  --accent-border: #93c5fd;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --code-bg: #f1f5f9;
+  --code-border: #cbd5e1;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 
   /* Syntax highlighting (light - classic VS/GitHub style) */
   --tok-kw: #0000ff;
@@ -514,8 +514,23 @@ pre code {
 }
 
 .api-row {
-  padding: 14px 0;
-  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.api-row:last-child {
+  margin-bottom: 0;
+}
+
+.api-row pre {
+  background: var(--surface);
+}
+
+.schema-table td {
+  background: var(--surface);
 }
 
 .api-row-head {
