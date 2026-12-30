@@ -118,6 +118,7 @@ const navTargets = navLinks
 
 navLinks.forEach((a) => {
   a.addEventListener("click", () => {
+    navTargets.forEach((item) => item.a.classList.toggle("active", item.a === a));
     if (window.innerWidth <= 900) setDrawer(false);
   });
 });
