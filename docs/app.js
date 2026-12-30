@@ -3,140 +3,120 @@ function escapeHtml(str) {
 }
 
 function highlightCSharp(raw) {
-  const tokenRe = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|\b(?:await|async|using|var|new|string|int|long|bool|byte|default|null|true|false|return|public|private|static|void|class|try|catch|when)\b|\b\d+\b|\b[A-Z][A-Za-z0-9_]*\b/g;
-  let out = "";
-  let last = 0;
-  for (const m of raw.matchAll(tokenRe)) {
-    const idx = m.index ?? 0;
-    if (idx > last) out += escapeHtml(raw.slice(last, idx));
-    const tok = m[0];
-    const esc = escapeHtml(tok);
-    if (tok.startsWith("//") || tok.startsWith("/*")) {
-      out += `<span class="tok-cmt">${esc}</span>`;
-    } else if (tok.startsWith('"')) {
-      out += `<span class="tok-str">${esc}</span>`;
-    } else if (/^\d+$/.test(tok)) {
-      out += `<span class="tok-num">${esc}</span>`;
-    } else if (/^(await|async|using|var|new|string|int|long|bool|byte|default|null|true|false|return|public|private|static|void|class|try|catch|when)$/.test(tok)) {
-      out += `<span class="tok-kw">${esc}</span>`;
-    } else {
-      out += `<span class="tok-type">${esc}</span>`;
-    }
-    last = idx + tok.length;
-  }
-  if (last < raw.length) out += escapeHtml(raw.slice(last));
-  return out;
-}
+  let code = escapeHtml(raw);
+  const tokens = [];
+  const stash = (html) => {
+    const id = `\u0000${tokens.length}\u0000`;
+    tokens.push(html);
+    return id;
+  };
 
-function highlightBash(raw) {
-  return raw
-    .split("\n")
-    .map((line) => {
-      const escaped = escapeHtml(line);
-      if (escaped.trim().startsWith("#")) {
-        return `<span class="tok-cmt">${escaped}</span>`;
-      }
-      return escaped
-        .replace(/^(dotnet)\b/, '<span class="tok-cmd">$1</span>')
-        .replace(/(\s--?[A-Za-z0-9-]+)/g, '<span class="tok-flag">$1</span>')
-        .replace(/\b(PyroNet|Release)\b/g, '<span class="tok-type">$1</span>');
-    })
-    .join("\n");
+  // Comments & strings first
+  code = code.replace(/\/\/[^\n]*/g, (m) => stash(`<span class="tok-cmt">${m}</span>`));
+  code = code.replace(/\/\*[\s\S]*?\*\//g, (m) => stash(`<span class="tok-cmt">${m}</span>`));
+  code = code.replace(/"(?:\\.|[^"\\])*"/g, (m) => stash(`<span class="tok-str">${m}</span>`));
+
+  // Keywords
+  code = code.replace(
+    /\b(await|async|using|var|new|string|int|long|bool|byte|default|null|true|false|return|public|private|static|void|class)\b/g,
+    '<span class="tok-kw">$1</span>'
+  );
+
+  // PascalCase types
+  code = code.replace(/\b([A-Z][A-Za-z0-9_]*)\b/g, '<span class="tok-type">$1</span>');
+
+  return code.replace(/\u0000(\d+)\u0000/g, (_, idx) => tokens[Number(idx)]);
 }
 
 function enhanceCodeBlocks(root = document) {
   root.querySelectorAll("pre").forEach((pre) => {
     const codeEl = pre.querySelector("code");
     if (codeEl && !codeEl.dataset.hl) {
-      const text = codeEl.textContent ?? "";
-      const isBash = codeEl.classList.contains("language-bash");
-      codeEl.innerHTML = isBash ? highlightBash(text) : highlightCSharp(text);
+      codeEl.innerHTML = highlightCSharp(codeEl.textContent ?? "");
       codeEl.dataset.hl = "1";
     }
-    let wrap = pre.parentElement;
-    if (!wrap || !wrap.classList.contains("code-wrap")) {
-      wrap = document.createElement("div");
-      wrap.className = "code-wrap";
-      pre.parentNode?.insertBefore(wrap, pre);
-      wrap.appendChild(pre);
-    }
-    if (!wrap.querySelector(".copy-btn")) {
+    if (!pre.querySelector(".copy-btn")) {
       const btn = document.createElement("button");
-      btn.type = "button";
       btn.className = "copy-btn";
-      btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>';
+      btn.textContent = "Copy";
       btn.addEventListener("click", async () => {
         const text = codeEl?.textContent ?? "";
         await navigator.clipboard.writeText(text);
-        const label = btn.querySelector("span");
-        if (label) label.textContent = "Copied";
-        setTimeout(() => {
-          if (label) label.textContent = "Copy";
-        }, 1200);
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = "Copy"), 1200);
       });
-      wrap.appendChild(btn);
+      pre.appendChild(btn);
     }
   });
 }
 
 enhanceCodeBlocks();
 
-// Theme toggle (light / dark)
-const themeToggle = document.getElementById("theme-toggle");
-themeToggle?.addEventListener("click", () => {
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  if (isDark) {
-    document.documentElement.removeAttribute("data-theme");
-    localStorage.setItem("pyronet-theme", "light");
-  } else {
-    document.documentElement.setAttribute("data-theme", "dark");
-    localStorage.setItem("pyronet-theme", "dark");
-  }
-});
+// Telegram Bot API style left TOC SVG rail + smooth active indicator
+const tocWrap = document.getElementById("toc-wrap");
+const tocLinks = Array.from(document.querySelectorAll("#toc-list a"));
+const tocRail = document.getElementById("toc-rail");
+const tocActive = document.getElementById("toc-active");
+const tocSvg = document.getElementById("toc-svg");
 
-// Mobile sidebar drawer
-const menuToggle = document.getElementById("menu-toggle");
-const sidebar = document.getElementById("sidebar");
-const backdrop = document.getElementById("sidebar-backdrop");
+let tocItems = [];
 
-function setDrawer(open) {
-  sidebar?.classList.toggle("open", open);
-  backdrop?.classList.toggle("open", open);
-  menuToggle?.setAttribute("aria-expanded", String(open));
-}
+function buildTocRail() {
+  if (!tocWrap || !tocRail || !tocSvg) return;
+  const wrapRect = tocWrap.getBoundingClientRect();
+  const points = [];
+  tocItems = [];
 
-menuToggle?.addEventListener("click", () => {
-  setDrawer(!sidebar?.classList.contains("open"));
-});
-backdrop?.addEventListener("click", () => setDrawer(false));
+  tocLinks.forEach((a) => {
+    const id = a.getAttribute("href")?.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
 
-// Active sidebar link tracking
-const navLinks = Array.from(document.querySelectorAll("#toc-list a[href^='#']"));
-const navTargets = navLinks
-  .map((a) => ({ a, target: document.getElementById(a.getAttribute("href").slice(1)) }))
-  .filter((x) => x.target);
-
-navLinks.forEach((a) => {
-  a.addEventListener("click", () => {
-    navTargets.forEach((item) => item.a.classList.toggle("active", item.a === a));
-    if (window.innerWidth <= 900) setDrawer(false);
+    const r = a.getBoundingClientRect();
+    const isNested = a.closest("ul")?.parentElement?.tagName === "LI";
+    const x = isNested ? 14 : 4;
+    const top = r.top - wrapRect.top + 3;
+    const bottom = r.bottom - wrapRect.top - 3;
+    points.push({ x, top, bottom, a, target });
+    tocItems.push({ x, top, bottom, a, target });
   });
-});
 
-function updateActiveNav() {
-  if (navTargets.length === 0) return;
-  const scrollY = window.scrollY + 110;
-  let current = navTargets[0];
-  for (const item of navTargets) {
-    const top = item.target.getBoundingClientRect().top + window.scrollY;
-    if (top <= scrollY) current = item;
+  if (points.length === 0) return;
+
+  let d = `M ${points[0].x} ${points[0].top}`;
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i];
+    if (i > 0 && points[i - 1].x !== p.x) {
+      d += ` L ${p.x} ${p.top}`;
+    }
+    d += ` L ${p.x} ${p.bottom}`;
   }
-  navTargets.forEach((item) => item.a.classList.toggle("active", item === current));
+
+  tocSvg.setAttribute("height", String(tocWrap.scrollHeight));
+  tocRail.setAttribute("d", d);
+  updateActiveToc();
 }
 
-window.addEventListener("scroll", updateActiveNav, { passive: true });
-window.addEventListener("load", updateActiveNav);
-updateActiveNav();
+function updateActiveToc() {
+  if (tocItems.length === 0 || !tocActive) return;
+  const scrollY = window.scrollY + 95;
+  let current = tocItems[0];
+
+  for (const item of tocItems) {
+    const top = item.target.getBoundingClientRect().top + window.scrollY;
+    if (top <= scrollY) {
+      current = item;
+    }
+  }
+
+  tocItems.forEach((item) => item.a.classList.toggle("active", item === current));
+  tocActive.setAttribute("d", `M ${current.x} ${current.top} L ${current.x} ${current.bottom}`);
+}
+
+window.addEventListener("scroll", updateActiveToc, { passive: true });
+window.addEventListener("resize", buildTocRail);
+window.addEventListener("load", buildTocRail);
+buildTocRail();
 
 // Live schema explorer for Available types & Available methods
 let schemaData = null;
@@ -156,7 +136,6 @@ const funcsList = document.getElementById("funcs-list");
 const funcsPageEl = document.getElementById("funcs-page");
 const funcsPrev = document.getElementById("funcs-prev");
 const funcsNext = document.getElementById("funcs-next");
-const schemaBadge = document.getElementById("schema-badge");
 
 function placeholderForType(type) {
   if (type === "string") return '""';
@@ -204,7 +183,7 @@ function renderTypes() {
         <span class="api-row-meta">${escapeHtml(t.iface)}</span>
       </div>
       ${table}
-      <pre><code class="language-csharp">${escapeHtml(codeBody)}</code></pre>
+      <pre><code>${escapeHtml(codeBody)}</code></pre>
     </div>`;
   }).join("");
 
@@ -248,7 +227,7 @@ function renderFuncs() {
         <span class="api-row-meta">Returns ${escapeHtml(f.ret)}</span>
       </div>
       ${table}
-      <pre><code class="language-csharp">${escapeHtml(codeBody)}</code></pre>
+      <pre><code>${escapeHtml(codeBody)}</code></pre>
     </div>`;
   }).join("");
 
@@ -268,9 +247,6 @@ fetch("data/schema.json")
   .then((r) => r.json())
   .then((data) => {
     schemaData = data;
-    if (schemaBadge && data.layer) {
-      schemaBadge.textContent = `Layer ${data.layer} · ${data.typeCount} types · ${data.functionCount} methods`;
-    }
 
     const namespaces = [...new Set(data.functions.map((f) => f.ns))].sort();
     namespaces.forEach((n) => {
@@ -282,4 +258,9 @@ fetch("data/schema.json")
 
     renderTypes();
     renderFuncs();
+    buildTocRail();
+  })
+  .catch(() => {
+    typesList.textContent = "Unable to load API reference.";
+    funcsList.textContent = "Unable to load API reference.";
   });

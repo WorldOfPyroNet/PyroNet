@@ -17,27 +17,15 @@
   <meta name="twitter:description" content="Telegram MTProto 2.0 client library for .NET 8 with bot &amp; user auth, 2FA SRP, composable filters, string sessions, and call signaling." />
   <meta name="twitter:image" content="https://worldofpyronet.github.io/PyroNet/logo.png" />
   <link rel="icon" type="image/png" href="logo.png" />
-  <script>
-    (function () {
-      var saved = localStorage.getItem("pyronet-theme");
-      if (saved !== "light") document.documentElement.setAttribute("data-theme", "dark");
-    })();
-  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="topbar-left">
-        <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation" aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-        <a class="brand" href="#overview">
-          <img src="logo.png" alt="PyroNet" />
-          <span class="brand-title">PyroNet</span>
-        </a>
-      </div>
-
+      <a class="brand" href="#overview">
+        <img src="logo.png" alt="PyroNet" />
+        <span class="brand-title">PyroNet</span>
+      </a>
       <nav class="topbar-links" aria-label="Top navigation">
         <a href="https://github.com/WorldOfPyroNet/PyroNet" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.nuget.org/packages/PyroNet" target="_blank" rel="noopener">NuGet</a>
@@ -45,86 +33,69 @@
         <a href="https://t.me/PyroNetBotDocsBot" target="_blank" rel="noopener">Bot</a>
         <a href="https://t.me/PyroNetUpdates" target="_blank" rel="noopener">Updates</a>
         <a href="https://t.me/PyroNetChat" target="_blank" rel="noopener">Chat</a>
-        <a class="license-pill" href="https://github.com/WorldOfPyroNet/PyroNet/blob/main/LICENSE" target="_blank" rel="noopener">LGPL-3.0</a>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
+        <a href="https://github.com/WorldOfPyroNet/PyroNet/blob/main/LICENSE" target="_blank" rel="noopener">LGPL-3.0</a>
       </nav>
     </div>
   </header>
 
-  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
-
   <div class="layout">
-    <aside id="sidebar" class="sidebar" aria-label="Documentation navigation">
-      <nav class="side-nav" id="toc-list">
-        <a class="nav-item active" href="#overview">Overview</a>
-        <a class="nav-item" href="#installation">Installation</a>
-        <a class="nav-item" href="#string-session">String session</a>
-        <a class="nav-item" href="#authorizing">Authorize your client</a>
-        <a class="nav-item" href="#logging">Logging</a>
-        <a class="nav-item" href="#filters">Filters &amp; handlers</a>
-
-        <div class="nav-group">
-          <a class="nav-item" href="#sample-bots">Sample bots</a>
-          <div class="nav-sub">
-            <a class="nav-sub-item" href="#echo-bot">Echo bot</a>
-            <a class="nav-sub-item" href="#command-bot">Command bot</a>
-            <a class="nav-sub-item" href="#callback-bot">Callback queries</a>
-            <a class="nav-sub-item" href="#media-bot">Media uploads</a>
-            <a class="nav-sub-item" href="#calls-bot">Group &amp; P2P calls</a>
-          </div>
-        </div>
-
-        <a class="nav-item" href="#available-types">Available types</a>
-        <a class="nav-item" href="#available-methods">Available methods</a>
-      </nav>
-
-      <div class="sidebar-card">
-        <div class="sidebar-card-title">PyroNet</div>
-        <p>A .NET 8 client library for Telegram's MTProto 2.0 API.</p>
-        <div class="sidebar-card-meta" id="schema-badge">Layer 239 &middot; .NET 8</div>
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-wrap" id="toc-wrap">
+        <svg class="toc-svg" id="toc-svg" aria-hidden="true">
+          <path class="toc-rail" id="toc-rail" d="" />
+          <path class="toc-active-bar" id="toc-active" d="" />
+        </svg>
+        <ul id="toc-list">
+          <li>
+            <a href="#overview">Overview</a>
+            <ul>
+              <li><a href="#installation">Installation</a></li>
+              <li><a href="#string-session">String session</a></li>
+            </ul>
+          </li>
+          <li><a href="#authorizing">Authorizing your client</a></li>
+          <li><a href="#logging">Logging</a></li>
+          <li><a href="#filters">Filters &amp; handlers</a></li>
+          <li>
+            <a href="#sample-bots">Sample bots</a>
+            <ul>
+              <li><a href="#echo-bot">Echo bot</a></li>
+              <li><a href="#command-bot">Command bot</a></li>
+              <li><a href="#callback-bot">Callback queries</a></li>
+              <li><a href="#media-bot">Media uploads</a></li>
+              <li><a href="#calls-bot">Group &amp; P2P calls</a></li>
+            </ul>
+          </li>
+          <li><a href="#available-types">Available types</a></li>
+          <li><a href="#available-methods">Available methods</a></li>
+        </ul>
       </div>
     </aside>
 
     <main class="content">
-      <section id="overview" class="hero-card">
-        <img class="hero-logo" src="logo.png" alt="PyroNet logo" />
-        <div class="hero-body">
-          <h1>PyroNet</h1>
-          <p>
-            PyroNet is a .NET 8 client library for Telegram's MTProto 2.0 API with no external runtime dependencies.
-            It supports bot and user accounts, 2FA SRP login, composable message filters, media uploads, string sessions,
-            opt-in structured logging, and call signaling.
-          </p>
-        </div>
-      </section>
+      <section id="overview" class="doc-section">
+        <h2>PyroNet</h2>
+        <p>
+          PyroNet is a .NET 8 client library for Telegram's MTProto 2.0 API with no external runtime dependencies.
+          It supports bot and user accounts, 2FA SRP login, composable message filters, media uploads, string sessions,
+          opt-in structured logging, and call signaling.
+        </p>
 
-      <section id="installation" class="doc-card">
-        <div class="section-head">
-          <h2>Installation</h2>
-        </div>
-
+        <h3 id="installation">Installation</h3>
         <p>Install from NuGet:</p>
-        <pre><code class="language-bash">dotnet add package PyroNet</code></pre>
-
+        <pre><code>dotnet add package PyroNet</code></pre>
         <p>Or pack and install locally from source:</p>
-        <pre><code class="language-bash">dotnet pack PyroNet/PyroNet.csproj -c Release -o nupkg
+        <pre><code>dotnet pack PyroNet/PyroNet.csproj -c Release -o nupkg
 dotnet add package PyroNet --source ./nupkg</code></pre>
-      </section>
 
-      <section id="string-session" class="doc-card">
-        <div class="section-head">
-          <h2>String session</h2>
-        </div>
-        <p class="section-lead">Export your session as a portable string instead of storing a session file on disk.</p>
-
+        <h3 id="string-session">String session</h3>
+        <p>
+          Export your session as a portable string instead of storing a session file on disk.
+        </p>
         <p>Run the CLI generator (supports OTP and 2FA passwords):</p>
-        <pre><code class="language-bash">dotnet run --project examples/StringSessionGenerator/StringSessionGenerator.csproj</code></pre>
-
+        <pre><code>dotnet run --project examples/StringSessionGenerator/StringSessionGenerator.csproj</code></pre>
         <p>Or export and reuse a session string in code:</p>
-        <pre><code class="language-csharp">string sessionString = client.ExportSessionString();
+        <pre><code>string sessionString = client.ExportSessionString();
 
 await using var client = new PyroNetClient(new PyroNetOptions(
     SessionName: "memory",
@@ -133,15 +104,13 @@ await using var client = new PyroNetClient(new PyroNetOptions(
     SessionString: sessionString));</code></pre>
       </section>
 
-      <section id="authorizing" class="doc-card">
-        <div class="section-head">
-          <h2>Authorizing your client</h2>
-        </div>
-        <p class="section-lead">
+      <section id="authorizing" class="doc-section">
+        <h2>Authorizing your client</h2>
+        <p>
           Get your <code>api_id</code> and <code>api_hash</code> from <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a>.
           Pass <code>BotToken</code> for a bot, or use <code>SendCodeAsync</code>, <code>SignInAsync</code>, and <code>CheckPasswordAsync</code> for a user account (including 2FA).
         </p>
-        <pre><code class="language-csharp">await using var client = new PyroNetClient(new PyroNetOptions(
+        <pre><code>await using var client = new PyroNetClient(new PyroNetOptions(
     SessionName: "my_user",
     ApiId: 123456,
     ApiHash: "your_api_hash",
@@ -161,15 +130,13 @@ catch (RpcException ex) when (ex.ErrorMessage == "SESSION_PASSWORD_NEEDED")
 }</code></pre>
       </section>
 
-      <section id="logging" class="doc-card">
-        <div class="section-head">
-          <h2>Logging</h2>
-        </div>
-        <p class="section-lead">
+      <section id="logging" class="doc-section">
+        <h2>Logging</h2>
+        <p>
           Internal MTProto, crypto, RPC, and handler logs are opt-in. Enable console logging globally, pass a custom
           <code>SetLogCallback</code> sink, or enable it per client via <code>PyroNetOptions</code>.
         </p>
-        <pre><code class="language-csharp">PyroNetClient.EnableConsoleLogging(PyroNetLogLevel.Debug);
+        <pre><code>PyroNetClient.EnableConsoleLogging(PyroNetLogLevel.Debug);
 
 // Or attach a custom callback:
 PyroNetClient.SetLogCallback(log =>
@@ -186,33 +153,31 @@ var options = new PyroNetOptions(
     LogLevel: PyroNetLogLevel.Debug);</code></pre>
       </section>
 
-      <section id="filters" class="doc-card">
-        <div class="section-head">
-          <h2>Filters &amp; handlers</h2>
-        </div>
-        <p class="section-lead">
+      <section id="filters" class="doc-section">
+        <h2>Filters &amp; handlers</h2>
+        <p>
           Use <code>AddMessageHandler</code> and combine filters with <code>&amp;</code>, <code>|</code>, and <code>!</code>.
         </p>
-        <pre><code class="language-csharp">client.AddMessageHandler(
+        <pre><code>client.AddMessageHandler(
     Filter.Command("ping") &amp; (Filter.Private | Filter.Group) &amp; !Filter.Outgoing,
     async (c, msg) => await msg.ReplyAsync(c, "Pong!"));</code></pre>
       </section>
 
-      <section id="sample-bots" class="doc-card">
-        <div class="section-head">
-          <h2>Sample bots</h2>
-        </div>
-        <p class="section-lead">Complete runnable projects are in <code>examples/</code>.</p>
+      <section id="sample-bots" class="doc-section">
+        <h2>Sample bots</h2>
+        <p>
+          Complete runnable projects are in <code>examples/</code>.
+        </p>
 
         <h3 id="echo-bot">Echo bot</h3>
         <p>Replies to private text messages with the same text.</p>
-        <pre><code class="language-csharp">client.AddMessageHandler(
+        <pre><code>client.AddMessageHandler(
     Filter.Text &amp; Filter.Private &amp; !Filter.Outgoing,
     async (c, msg) => await msg.ReplyAsync(c, msg.Text));</code></pre>
 
         <h3 id="command-bot">Command bot</h3>
         <p>Handles commands like <code>/start</code> and <code>/help</code>.</p>
-        <pre><code class="language-csharp">client.AddMessageHandler(Filter.Command(["start", "help"]), async (c, msg) =>
+        <pre><code>client.AddMessageHandler(Filter.Command(["start", "help"]), async (c, msg) =>
 {
     var me = await c.GetMeAsync();
     await msg.ReplyAsync(c, $"Ready: {me.GetType().Name}");
@@ -220,14 +185,14 @@ var options = new PyroNetOptions(
 
         <h3 id="callback-bot">Callback queries</h3>
         <p>Responds to inline keyboard button clicks.</p>
-        <pre><code class="language-csharp">client.OnCallbackQuery += async update =>
+        <pre><code>client.OnCallbackQuery += async update =>
 {
     await client.AnswerCallbackAsync(update.Query.Id, update.Query.Data, showAlert: true);
 };</code></pre>
 
         <h3 id="media-bot">Media uploads</h3>
         <p>Uploads photos and files from a stream.</p>
-        <pre><code class="language-csharp">await using var fs = File.OpenRead("sample.jpg");
+        <pre><code>await using var fs = File.OpenRead("sample.jpg");
 await client.SendPhotoAsync(chatId, fs, "sample.jpg", caption: "Uploaded via PyroNet");</code></pre>
 
         <h3 id="calls-bot">Group &amp; P2P calls</h3>
@@ -235,32 +200,28 @@ await client.SendPhotoAsync(chatId, fs, "sample.jpg", caption: "Uploaded via Pyr
           Creates and joins group calls, or pairs with <strong>NTgCalls</strong> .NET bindings in
           <code>examples/UserbotCalls</code> for YouTube audio and video streaming.
         </p>
-        <pre><code class="language-csharp">await client.CreateGroupCallAsync(chatId, title: "Voice Chat");
+        <pre><code>await client.CreateGroupCallAsync(chatId, title: "Voice Chat");
 await client.JoinGroupCallAsync(groupCall, joinAsChatId: myId, webrtcParamsJson, muted: false, videoStopped: true);
 await client.LeaveGroupCallAsync(groupCall);</code></pre>
       </section>
 
-      <section id="available-types" class="doc-card">
-        <div class="section-head">
-          <h2>Available types</h2>
-        </div>
-        <p class="section-lead">Data types in <code>PyroNet.TL.Schema</code>.</p>
+      <section id="available-types" class="doc-section">
+        <h2>Available types</h2>
+        <p>Data types in <code>PyroNet.TL.Schema</code>.</p>
         <div class="explorer-bar">
           <input id="types-search" type="search" placeholder="Search types..." autocomplete="off" />
         </div>
         <div id="types-list"></div>
         <div class="pager">
           <button id="types-prev" type="button">Previous</button>
-          <span id="types-page" class="meta-line"></span>
+          <span id="types-page" class="meta-line" style="margin:0;"></span>
           <button id="types-next" type="button">Next</button>
         </div>
       </section>
 
-      <section id="available-methods" class="doc-card">
-        <div class="section-head">
-          <h2>Available methods</h2>
-        </div>
-        <p class="section-lead">RPC methods under <code>client.Api</code>.</p>
+      <section id="available-methods" class="doc-section">
+        <h2>Available methods</h2>
+        <p>RPC methods under <code>client.Api</code>.</p>
         <div class="explorer-bar">
           <select id="ns-filter"><option value="">All namespaces</option></select>
           <input id="funcs-search" type="search" placeholder="Search methods..." autocomplete="off" />
@@ -268,7 +229,7 @@ await client.LeaveGroupCallAsync(groupCall);</code></pre>
         <div id="funcs-list"></div>
         <div class="pager">
           <button id="funcs-prev" type="button">Previous</button>
-          <span id="funcs-page" class="meta-line"></span>
+          <span id="funcs-page" class="meta-line" style="margin:0;"></span>
           <button id="funcs-next" type="button">Next</button>
         </div>
       </section>
