@@ -13,6 +13,7 @@ public sealed class MtProtoSession
     public byte[] AuthKey { get; set; } = [];
     public long AuthKeyId { get; set; }
     public long Salt { get; set; }
+    public long TimeOffset { get; set; }
     public int SeqNo { get; set; }
     public int Pts { get; set; }
     public int Qts { get; set; }
