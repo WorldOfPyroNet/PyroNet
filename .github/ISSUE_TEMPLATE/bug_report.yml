@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in PyroNet.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Briefly describe the bug or error you ran into.
+      placeholder: e.g., Client throws bad_msg_notification on reconnect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Share a minimal code snippet or steps to reproduce the issue.
+      placeholder: |
+        1. Create PyroNetClient with ...
+        2. Call StartAsync()
+        3. Observe error
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: PyroNet Version
+      description: Which NuGet version or branch are you using?
+      placeholder: e.g., 1.0.6 or dev (1.1.0-dev)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: account-type
+    attributes:
+      label: Account Type
+      options:
+        - Bot
+        - User
+        - Both
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: .NET SDK version and OS.
+      placeholder: e.g., .NET 8.0, Windows 11 / Ubuntu 24.04
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Stack Trace
+      description: Paste any relevant console logs (enable with PyroNetClient.EnableConsoleLogging(PyroNetLogLevel.Debug)). Remember to remove your BotToken, ApiHash, and SessionString.
+      render: text

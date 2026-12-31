@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support Chat (Telegram)
+    url: https://t.me/PyroNetChat
+    about: Ask questions or get help from the community.
+  - name: Updates Channel (Telegram)
+    url: https://t.me/PyroNetUpdates
+    about: Follow PyroNet releases and schema updates.
+  - name: Docs Bot (Telegram)
+    url: https://t.me/PyroNetBotDocsBot
+    about: Search TL types, RPC methods, and examples in Telegram.
