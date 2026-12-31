@@ -180,6 +180,7 @@ dotnet pack PyroNet/PyroNet.csproj -c Release -o nupkg
 
 - **Author:** [Podili Santhosh](https://github.com/PODILI-SANTHOSH)
 - **Inspiration:** [Pyrogram](https://github.com/pyrogram/pyrogram) (Python MTProto client design)
+- **Ecosystem Pioneer:** [WTelegramClient](https://github.com/wiz0u/WTelegramClient) (pioneering .NET MTProto client library)
 
 ## Contributing
 
