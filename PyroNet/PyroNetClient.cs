@@ -190,7 +190,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         _session.Salt = 0;
         _session.SeqNo = 0;
         _connectionInitialized = false;
-        _pendingRpcs.Clear();
+        FailAllPendingRpcs(new IOException("DC migration in progress."));
 
         await _transport.ConnectAsync(_session.ServerAddress, _session.Port, ct);
         var dh = await AuthKeyGenerator.GenerateAsync(_transport, ct: ct);
@@ -212,11 +212,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             if (_stopping || ct.IsCancellationRequested || !ReferenceEquals(_transport, failedTransport))
                 return;
 
-            foreach (var kv in _pendingRpcs)
-            {
-                if (_pendingRpcs.TryRemove(kv.Key, out var pending))
-                    pending.TrySetException(new IOException("Transport disconnected; reconnecting."));
-            }
+            FailAllPendingRpcs(new IOException("Transport disconnected; reconnecting."));
 
             if (_recvCts is not null)
             {
@@ -472,9 +468,14 @@ public sealed partial class PyroNetClient : IAsyncDisposable
                 _ = reader.ReadInt64(); // salt
                 _ = reader.ReadInt64(); // session_id
                 var msgId = reader.ReadInt64();
-                _ = reader.ReadInt32(); // seq_no
+                var seqNo = reader.ReadInt32();
                 var len = reader.ReadInt32();
                 var payload = reader.ReadRaw(len);
+
+                if ((seqNo & 1) != 0)
+                {
+                    _ = Task.Run(() => SendAckAsync(msgId, ct), ct);
+                }
 
                 if (_pendingRpcs.TryRemove(msgId, out var tcs))
                 {
@@ -531,6 +532,15 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             var r = new TLReader(payload);
             _ = r.ReadUInt32();
             await DispatchPayloadAsync(Gunzip(r.ReadBytes()), serverMsgId);
+            return;
+        }
+
+        if (constructor == 0x9ec20908u) // new_session_created
+        {
+            var r = new TLReader(payload);
+            var nsc = PyroNet.TL.Schema.NewSessionCreated.Read(r);
+            _session.Salt = nsc.ServerSalt;
+            Log(PyroNetLogLevel.Debug, "Session", $"New session created (salt=0x{_session.Salt:x16})");
             return;
         }
 
@@ -608,6 +618,37 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         }
 
         await DispatchUpdateAsync(payload);
+    }
+
+    private void FailAllPendingRpcs(Exception ex)
+    {
+        foreach (var kv in _pendingRpcs)
+        {
+            if (_pendingRpcs.TryRemove(kv.Key, out var pending))
+                pending.TrySetException(ex);
+        }
+    }
+
+    private async Task SendAckAsync(long msgId, CancellationToken ct)
+    {
+        try
+        {
+            var ack = new PyroNet.TL.Schema.MsgsAck { MsgIds = [msgId] };
+            var w = new TLWriter();
+            ack.Write(w);
+            await _sendLock.WaitAsync(ct);
+            try
+            {
+                await SendEncryptedCoreAsync(NextMessageId(), w.ToArray(), contentRelated: false, ct);
+            }
+            finally
+            {
+                _sendLock.Release();
+            }
+        }
+        catch
+        {
+        }
     }
 
     private async Task PingLoopAsync(CancellationToken ct)

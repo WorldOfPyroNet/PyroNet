@@ -28,6 +28,7 @@ public sealed class MtProtoSession
 public sealed class FileSessionStore
 {
     private readonly string _path;
+    private readonly SemaphoreSlim _ioLock = new(1, 1);
 
     public FileSessionStore(string sessionName)
     {
@@ -36,16 +37,36 @@ public sealed class FileSessionStore
 
     public async Task<MtProtoSession> LoadAsync(CancellationToken ct = default)
     {
-        if (!File.Exists(_path)) return new MtProtoSession();
-        await using var fs = File.OpenRead(_path);
-        return await JsonSerializer.DeserializeAsync(fs, MtProtoSessionJsonContext.Default.MtProtoSession, ct)
-               ?? new MtProtoSession();
+        await _ioLock.WaitAsync(ct);
+        try
+        {
+            if (!File.Exists(_path)) return new MtProtoSession();
+            await using var fs = File.OpenRead(_path);
+            return await JsonSerializer.DeserializeAsync(fs, MtProtoSessionJsonContext.Default.MtProtoSession, ct)
+                   ?? new MtProtoSession();
+        }
+        finally
+        {
+            _ioLock.Release();
+        }
     }
 
     public async Task SaveAsync(MtProtoSession session, CancellationToken ct = default)
     {
-        await using var fs = File.Create(_path);
-        await JsonSerializer.SerializeAsync(fs, session, MtProtoSessionJsonContext.Default.MtProtoSession, ct);
+        await _ioLock.WaitAsync(ct);
+        try
+        {
+            var tmpPath = $"{_path}.{Environment.ProcessId}.tmp";
+            await using (var fs = File.Create(tmpPath))
+            {
+                await JsonSerializer.SerializeAsync(fs, session, MtProtoSessionJsonContext.Default.MtProtoSession, ct);
+            }
+            File.Move(tmpPath, _path, overwrite: true);
+        }
+        finally
+        {
+            _ioLock.Release();
+        }
     }
 }
 
