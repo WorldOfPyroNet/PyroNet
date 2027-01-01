@@ -264,3 +264,105 @@ fetch("data/schema.json")
     typesList.textContent = "Unable to load API reference.";
     funcsList.textContent = "Unable to load API reference.";
   });
+
+// Global quick search across sections, TL types, and RPC methods
+const docSearch = document.getElementById("doc-search");
+const docSearchResults = document.getElementById("doc-search-results");
+
+const sectionEntries = Array.from(document.querySelectorAll(".content h2[id], .content h3[id], .content section[id]"))
+  .map((el) => {
+    const id = el.id;
+    const heading = el.matches("h2, h3") ? el.textContent?.trim() : el.querySelector("h2, h3")?.textContent?.trim();
+    const snippet = (el.matches("section") ? el.textContent : el.nextElementSibling?.textContent ?? "")
+      ?.replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+    return { id, title: heading || id, snippet: snippet || "" };
+  })
+  .filter((item, idx, arr) => item.id && arr.findIndex((x) => x.id === item.id) === idx);
+
+function closeDocSearch() {
+  if (docSearchResults) docSearchResults.hidden = true;
+}
+
+function runDocSearch() {
+  if (!docSearch || !docSearchResults) return;
+  const q = docSearch.value.trim().toLowerCase();
+  if (!q) {
+    closeDocSearch();
+    return;
+  }
+
+  const hits = [];
+  for (const s of sectionEntries) {
+    if (s.title.toLowerCase().includes(q) || s.snippet.includes(q)) {
+      hits.push({ kind: "Section", label: s.title, action: () => { window.location.hash = "#" + s.id; } });
+    }
+    if (hits.length >= 5) break;
+  }
+
+  if (schemaData) {
+    let typeCount = 0;
+    for (const t of schemaData.types) {
+      if (t.name.toLowerCase().includes(q) || t.rawName.toLowerCase().includes(q)) {
+        hits.push({
+          kind: "Type",
+          label: t.name,
+          action: () => {
+            if (typesSearch) { typesSearch.value = t.name; typesPage = 1; renderTypes(); }
+            document.getElementById("available-types")?.scrollIntoView();
+          },
+        });
+        if (++typeCount >= 5) break;
+      }
+    }
+
+    let funcCount = 0;
+    for (const f of schemaData.functions) {
+      const full = `${f.ns}.${f.method}`;
+      if (full.toLowerCase().includes(q) || f.rawName.toLowerCase().includes(q)) {
+        hits.push({
+          kind: "Method",
+          label: full,
+          action: () => {
+            if (nsFilter) nsFilter.value = "";
+            if (funcsSearch) { funcsSearch.value = f.method; funcsPage = 1; renderFuncs(); }
+            document.getElementById("available-methods")?.scrollIntoView();
+          },
+        });
+        if (++funcCount >= 5) break;
+      }
+    }
+  }
+
+  if (hits.length === 0) {
+    docSearchResults.innerHTML = '<div class="doc-search-empty">No matching results.</div>';
+  } else {
+    docSearchResults.innerHTML = hits
+      .map((h, i) => `<button type="button" class="doc-search-item" data-idx="${i}"><span class="doc-search-kind">${h.kind}</span>${escapeHtml(h.label)}</button>`)
+      .join("");
+    docSearchResults.querySelectorAll(".doc-search-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hit = hits[Number(btn.getAttribute("data-idx"))];
+        hit?.action();
+        closeDocSearch();
+      });
+    });
+  }
+  docSearchResults.hidden = false;
+}
+
+docSearch?.addEventListener("input", runDocSearch);
+docSearch?.addEventListener("focus", runDocSearch);
+document.addEventListener("keydown", (e) => {
+  if ((e.key === "/" || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) && document.activeElement !== docSearch && document.activeElement?.tagName !== "INPUT") {
+    e.preventDefault();
+    docSearch?.focus();
+  } else if (e.key === "Escape") {
+    closeDocSearch();
+    docSearch?.blur();
+  }
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".doc-search-box")) closeDocSearch();
+});
