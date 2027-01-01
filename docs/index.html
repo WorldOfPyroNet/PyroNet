@@ -27,6 +27,7 @@
         <span class="brand-title">PyroNet</span>
       </a>
       <nav class="topbar-links" aria-label="Top navigation">
+        <a href="changelog.html">Changelog</a>
         <a href="https://github.com/WorldOfPyroNet/PyroNet" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.nuget.org/packages/PyroNet" target="_blank" rel="noopener">NuGet</a>
         <a href="https://github.com/WorldOfPyroNet/PyroNet/tree/main/examples" target="_blank" rel="noopener">Examples</a>
@@ -76,9 +77,9 @@
       <section id="overview" class="doc-section">
         <h2>PyroNet</h2>
         <p>
-          PyroNet is a .NET 8 client library for Telegram's MTProto 2.0 API with no external runtime dependencies.
+          PyroNet is a NativeAOT-compatible .NET 8 client library for Telegram's MTProto 2.0 API with no external runtime dependencies.
           It supports bot and user accounts, 2FA SRP login, composable message filters, media uploads, string sessions,
-          opt-in structured logging, and call signaling.
+          opt-in structured logging, automatic reconnect, and call signaling.
         </p>
 
         <h3 id="installation">Installation</h3>
@@ -92,7 +93,7 @@ dotnet add package PyroNet --source ./nupkg</code></pre>
         <p>
           Export your session as a portable string instead of storing a session file on disk.
         </p>
-        <p>Run the CLI generator (supports OTP and 2FA passwords):</p>
+        <p>Run the CLI generator (supports OTP, 2FA passwords, and optional <code>--save</code> to Saved Messages):</p>
         <pre><code>dotnet run --project examples/StringSessionGenerator/StringSessionGenerator.csproj</code></pre>
         <p>Or export and reuse a session string in code:</p>
         <pre><code>string sessionString = client.ExportSessionString();

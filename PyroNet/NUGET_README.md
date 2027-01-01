@@ -14,7 +14,7 @@ Telegram MTProto 2.0 client library for .NET 8.
 
 PyroNet implements Telegram's MTProto 2.0 protocol in C# (.NET 8) with no external runtime dependencies. It supports both bot accounts and user accounts, composable message filters, media uploads, string sessions, and call signaling.
 
-Full documentation: https://worldofpyronet.github.io/PyroNet/
+Full documentation: https://worldofpyronet.github.io/PyroNet/ · Changelog: https://worldofpyronet.github.io/PyroNet/changelog.html
 
 ## Features
 
@@ -24,6 +24,7 @@ Full documentation: https://worldofpyronet.github.io/PyroNet/
 - Portable `StringSession` export/import and local JSON session storage
 - Opt-in structured logging (`EnableConsoleLogging` / `SetLogCallback`)
 - Composable message filters (`&`, `|`, `!`)
+- NativeAOT-compatible (`IsAotCompatible`) with automatic reconnect and `bad_msg_notification` recovery
 - Strongly typed Telegram TL types and RPC methods
 
 ## Requirements
@@ -110,7 +111,7 @@ PyroNetClient.SetLogCallback(log =>
 
 ### String Session
 
-To generate a portable string session from the CLI:
+To generate a portable string session from the CLI (pass `--save` to also send it to Saved Messages):
 
 ```bash
 dotnet run --project examples/StringSessionGenerator/StringSessionGenerator.csproj
