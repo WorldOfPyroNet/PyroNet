@@ -245,29 +245,113 @@ public static class AuthKeyGenerator
         return (key, iv);
     }
 
-    private static (BigInteger P, BigInteger Q) FactorizePQ(BigInteger n)
+    internal static (BigInteger P, BigInteger Q) FactorizePQ(BigInteger n)
     {
-        if (n.IsEven) return (2, n / 2);
+        if (n <= 1)
+            throw new ArgumentOutOfRangeException(nameof(n), "PQ must be greater than 1.");
+        if (n.IsEven)
+            return (2, n / 2);
+
+        if (n <= ulong.MaxValue)
+        {
+            var (p64, q64) = FactorizePQ64((ulong)n);
+            return (p64, q64);
+        }
+
+        const int maxAttempts = 64;
+        const int maxIterations = 1_000_000;
         var rng = Random.Shared;
-        while (true)
+        for (var attempt = 0; attempt < maxAttempts; attempt++)
         {
             var x = new BigInteger(rng.Next(2, 1_000_000));
             var y = x;
             var c = new BigInteger(rng.Next(1, 100));
             var d = BigInteger.One;
-            while (d == BigInteger.One)
+            for (var iter = 0; iter < maxIterations && d == BigInteger.One; iter++)
             {
                 x = (x * x + c) % n;
                 y = (y * y + c) % n;
                 y = (y * y + c) % n;
                 d = BigInteger.GreatestCommonDivisor(BigInteger.Abs(x - y), n);
             }
-            if (d != n)
+            if (d > BigInteger.One && d < n)
             {
                 var other = n / d;
                 return d < other ? (d, other) : (other, d);
             }
         }
+
+        throw new InvalidOperationException("Failed to factorize PQ within iteration limit.");
+    }
+
+    private static (ulong P, ulong Q) FactorizePQ64(ulong n)
+    {
+        const int maxAttempts = 64;
+        const int maxIterations = 1_000_000;
+        var rng = Random.Shared;
+
+        for (var attempt = 0; attempt < maxAttempts; attempt++)
+        {
+            var y = (ulong)rng.NextInt64(1, (long)Math.Min(n - 1, int.MaxValue)) + 1;
+            var c = (ulong)rng.Next(1, 100);
+            var m = 128;
+            ulong g = 1, r = 1, q = 1;
+            ulong x = 0, ys = 0;
+
+            var totalIters = 0;
+            while (g == 1 && totalIters < maxIterations)
+            {
+                x = y;
+                for (ulong i = 0; i < r; i++)
+                    y = (ulong)(((UInt128)y * y + c) % n);
+
+                ulong k = 0;
+                while (k < r && g == 1 && totalIters < maxIterations)
+                {
+                    ys = y;
+                    var batch = Math.Min((ulong)m, r - k);
+                    for (ulong i = 0; i < batch; i++)
+                    {
+                        y = (ulong)(((UInt128)y * y + c) % n);
+                        var diff = x > y ? x - y : y - x;
+                        q = (ulong)(((UInt128)q * diff) % n);
+                    }
+                    g = Gcd64(q, n);
+                    k += (ulong)m;
+                    totalIters += (int)batch;
+                }
+                r <<= 1;
+            }
+
+            if (g == n)
+            {
+                do
+                {
+                    ys = (ulong)(((UInt128)ys * ys + c) % n);
+                    var diff = x > ys ? x - ys : ys - x;
+                    g = Gcd64(diff, n);
+                } while (g == 1);
+            }
+
+            if (g > 1 && g < n)
+            {
+                var other = n / g;
+                return g < other ? (g, other) : (other, g);
+            }
+        }
+
+        throw new InvalidOperationException("Failed to factorize 64-bit PQ within iteration limit.");
+    }
+
+    private static ulong Gcd64(ulong a, ulong b)
+    {
+        while (b != 0)
+        {
+            var t = a % b;
+            a = b;
+            b = t;
+        }
+        return a;
     }
 
     private static byte[] ToFixedBigEndian(BigInteger value, int length)

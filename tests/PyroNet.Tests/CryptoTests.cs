@@ -64,4 +64,17 @@ public class CryptoTests
         Assert.Equal(256, srp.A.Length);
         Assert.Equal(32, srp.M1.Length);
     }
+
+    [Fact]
+    public void FactorizePQ_SplitsSemiprimesCorrectly()
+    {
+        // Typical 63-bit Telegram resPQ semiprime (2147483647 * 2147483659)
+        var pExpected = new System.Numerics.BigInteger(2147483647);
+        var qExpected = new System.Numerics.BigInteger(2147483659);
+        var (p, q) = AuthKeyGenerator.FactorizePQ(pExpected * qExpected);
+
+        Assert.Equal(pExpected, p);
+        Assert.Equal(qExpected, q);
+        Assert.Throws<ArgumentOutOfRangeException>(() => AuthKeyGenerator.FactorizePQ(1));
+    }
 }
