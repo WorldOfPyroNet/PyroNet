@@ -15,8 +15,7 @@
 
 PyroNet implements Telegram's MTProto 2.0 protocol in C# (.NET 8) with no external runtime dependencies. It supports both bot accounts and user accounts, composable message filters, media uploads, string sessions, and call signaling.
 
-Full documentation: https://worldofpyronet.github.io/PyroNet/ · Changelog: https://worldofpyronet.github.io/PyroNet/changelog.html
-
+Full documentation: [Docs](https://worldofpyronet.github.io/PyroNet/)
 ## Features
 
 - TCP Abridged transport with AES-256-IGE encryption and Diffie-Hellman key exchange
@@ -174,9 +173,8 @@ dotnet pack PyroNet/PyroNet.csproj -c Release -o nupkg
 
 ## Community
 
-- **Docs Bot:** [@PyroNetBotDocsBot](https://t.me/PyroNetBotDocsBot)
-- **Updates:** [t.me/PyroNetUpdates](https://t.me/PyroNetUpdates)
-- **Support Chat:** [t.me/PyroNetChat](https://t.me/PyroNetChat)
+- **Updates:** [@PyroNetUpdates](https://t.me/PyroNetUpdates)
+- **Support Chat:** [@PyroNetChat](https://t.me/PyroNetChat)
 
 ## Credits
 
