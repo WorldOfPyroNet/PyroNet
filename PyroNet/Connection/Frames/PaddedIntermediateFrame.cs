@@ -17,11 +17,8 @@ public sealed class PaddedIntermediateFrame(ITransport transport) : IFrame
 
     public async Task SendPacketAsync(ReadOnlyMemory<byte> payload, CancellationToken ct = default)
     {
-        var plain = BinaryPrimitives.ReadInt64LittleEndian(payload.Span) is 0L;
-        
-        var paddingLength = plain
-            ? RandomNumberGenerator.GetInt32(int.MaxValue) % 257
-            : RandomNumberGenerator.GetInt32(int.MaxValue) % 16;
+        var plain         = BinaryPrimitives.ReadInt64LittleEndian(payload.Span) is 0L;
+        var paddingLength = RandomNumberGenerator.GetInt32(plain ? 257 : 16);
         
         var totalLength = new byte[4];
         BinaryPrimitives.WriteInt32LittleEndian(totalLength, payload.Length + paddingLength);
