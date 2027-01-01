@@ -12,10 +12,6 @@
 
 * { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, Verdana, sans-serif;
@@ -121,7 +117,6 @@ body {
   stroke: var(--link);
   stroke-width: 3;
   stroke-linecap: round;
-  transition: d 0.18s ease-out, stroke-dashoffset 0.18s ease-out;
 }
 
 .toc ul {

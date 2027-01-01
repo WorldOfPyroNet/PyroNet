@@ -97,15 +97,21 @@ function buildTocRail() {
   updateActiveToc();
 }
 
-function updateActiveToc() {
-  if (tocItems.length === 0 || !tocActive) return;
-  const scrollY = window.scrollY + 95;
-  let current = tocItems[0];
+let activeRaf = 0;
 
-  for (const item of tocItems) {
-    const top = item.target.getBoundingClientRect().top + window.scrollY;
-    if (top <= scrollY) {
-      current = item;
+function updateActiveToc() {
+  activeRaf = 0;
+  if (tocItems.length === 0 || !tocActive) return;
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  let current = atBottom ? tocItems[tocItems.length - 1] : tocItems[0];
+
+  if (!atBottom) {
+    const scrollY = window.scrollY + 95;
+    for (const item of tocItems) {
+      const top = item.target.getBoundingClientRect().top + window.scrollY;
+      if (top <= scrollY) {
+        current = item;
+      }
     }
   }
 
@@ -113,7 +119,12 @@ function updateActiveToc() {
   tocActive.setAttribute("d", `M ${current.x} ${current.top} L ${current.x} ${current.bottom}`);
 }
 
-window.addEventListener("scroll", updateActiveToc, { passive: true });
+function scheduleActiveToc() {
+  if (!activeRaf) activeRaf = requestAnimationFrame(updateActiveToc);
+}
+
+window.addEventListener("scroll", scheduleActiveToc, { passive: true });
+window.addEventListener("hashchange", updateActiveToc);
 window.addEventListener("resize", buildTocRail);
 window.addEventListener("load", buildTocRail);
 buildTocRail();
