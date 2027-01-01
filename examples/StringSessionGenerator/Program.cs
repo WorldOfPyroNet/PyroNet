@@ -6,6 +6,8 @@ int apiId;
 string apiHash;
 string phone;
 
+var saveToSaved = args.Contains("--save");
+
 if (args.Length >= 4 && args[0] == "--send-code")
 {
     apiId = int.Parse(args[1]);
@@ -34,7 +36,7 @@ if (args.Length >= 6 && args[0] == "--sign-in")
     phone = args[3];
     var phoneCodeHash = args[4];
     var code = args[5];
-    var password = args.Length >= 7 ? args[6] : null;
+    var password = args.Length >= 7 && args[6] != "--save" ? args[6] : null;
 
     await using var client = new PyroNetClient(new PyroNetOptions(
         SessionName: "string_session_temp",
@@ -57,9 +59,7 @@ if (args.Length >= 6 && args[0] == "--sign-in")
         await client.CheckPasswordAsync(password);
     }
 
-    var sessionString = client.ExportSessionString();
-    Console.WriteLine("\nYour PyroNet String Session:\n");
-    Console.WriteLine(sessionString);
+    await OutputSessionAsync(client, saveToSaved);
     return;
 }
 
@@ -79,9 +79,7 @@ if (args.Length >= 5 && args[0] == "--password")
     await client.StartAsync();
     await client.CheckPasswordAsync(password);
 
-    var sessionString = client.ExportSessionString();
-    Console.WriteLine("\nYour PyroNet String Session:\n");
-    Console.WriteLine(sessionString);
+    await OutputSessionAsync(client, saveToSaved);
     return;
 }
 
@@ -119,5 +117,24 @@ catch (RpcException ex) when (ex.ErrorCode == 401 && ex.ErrorMessage == "SESSION
     await interactiveClient.CheckPasswordAsync(pwd);
 }
 
-Console.WriteLine("\nYour PyroNet String Session:\n");
-Console.WriteLine(interactiveClient.ExportSessionString());
+if (!saveToSaved)
+{
+    Console.Write("\nSave string session to Saved Messages? [y/N]: ");
+    saveToSaved = string.Equals(Console.ReadLine()?.Trim(), "y", StringComparison.OrdinalIgnoreCase);
+}
+await OutputSessionAsync(interactiveClient, saveToSaved);
+
+static async Task OutputSessionAsync(PyroNetClient client, bool saveToSavedMessages)
+{
+    var sessionString = client.ExportSessionString();
+    Console.WriteLine("\nYour PyroNet String Session:\n");
+    Console.WriteLine(sessionString);
+
+    if (saveToSavedMessages)
+    {
+        await client.SendMessageAsync(
+            new PyroNet.TL.InputPeerSelf(),
+            $"PyroNet String Session (keep this private, do not share):\n\n{sessionString}");
+        Console.WriteLine("\nSaved string session to your Saved Messages.");
+    }
+}
