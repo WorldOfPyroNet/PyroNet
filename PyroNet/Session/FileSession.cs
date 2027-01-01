@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace PyroNet.Session;
 
@@ -13,6 +14,7 @@ public sealed class MtProtoSession
     public byte[] AuthKey { get; set; } = [];
     public long AuthKeyId { get; set; }
     public long Salt { get; set; }
+    public long TimeOffset { get; set; }
     public int SeqNo { get; set; }
     public int Pts { get; set; }
     public int Qts { get; set; }
@@ -36,13 +38,19 @@ public sealed class FileSessionStore
     {
         if (!File.Exists(_path)) return new MtProtoSession();
         await using var fs = File.OpenRead(_path);
-        return await JsonSerializer.DeserializeAsync<MtProtoSession>(fs, cancellationToken: ct)
+        return await JsonSerializer.DeserializeAsync(fs, MtProtoSessionJsonContext.Default.MtProtoSession, ct)
                ?? new MtProtoSession();
     }
 
     public async Task SaveAsync(MtProtoSession session, CancellationToken ct = default)
     {
         await using var fs = File.Create(_path);
-        await JsonSerializer.SerializeAsync(fs, session, new JsonSerializerOptions { WriteIndented = true }, ct);
+        await JsonSerializer.SerializeAsync(fs, session, MtProtoSessionJsonContext.Default.MtProtoSession, ct);
     }
+}
+
+[JsonSourceGenerationOptions(WriteIndented = true)]
+[JsonSerializable(typeof(MtProtoSession))]
+internal partial class MtProtoSessionJsonContext : JsonSerializerContext
+{
 }

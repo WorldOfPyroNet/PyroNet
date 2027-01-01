@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.Collections.Concurrent;
 using System.IO.Compression;
+using System.Net.Sockets;
 using System.Security.Cryptography;
 using PyroNet.Crypto;
 using PyroNet.Filters;
@@ -50,13 +51,16 @@ public sealed partial class PyroNetClient : IAsyncDisposable
     private readonly ConcurrentDictionary<long, TaskCompletionSource<byte[]>> _pendingRpcs = new();
     private readonly List<(Filter Filter, Func<PyroNetClient, PyroNet.TL.Message, Task> Handler)> _messageHandlers = [];
     private readonly SemaphoreSlim _sendLock = new(1, 1);
+    private readonly SemaphoreSlim _reconnectLock = new(1, 1);
     private MtProtoSession _session = new();
-    private CancellationTokenSource? _cts;
+    private CancellationTokenSource? _lifecycleCts;
+    private CancellationTokenSource? _recvCts;
     private Task? _recvLoop;
     private Task? _pingLoop;
     private long _sessionId;
     private long _lastMsgId;
     private bool _connectionInitialized;
+    private volatile bool _stopping;
 
     public PyroNet.TL.Schema.PyroNetApi Api { get; }
 
@@ -98,6 +102,8 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         _session = !string.IsNullOrWhiteSpace(_options.SessionString)
             ? StringSession.Import(_options.SessionString)
             : await _sessionStore.LoadAsync(ct);
+        _session.SeqNo = 0;
+        _connectionInitialized = false;
         Log(PyroNetLogLevel.Info, "Transport", $"Connecting to DC {_session.DcId} ({_session.ServerAddress}:{_session.Port})");
         await _transport.ConnectAsync(_session.ServerAddress, _session.Port, ct);
 
@@ -108,6 +114,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             _session.AuthKey = dh.AuthKey;
             _session.AuthKeyId = dh.AuthKeyId;
             _session.Salt = dh.ServerSalt;
+            _session.TimeOffset = dh.TimeOffset;
             await _sessionStore.SaveAsync(_session, ct);
             Log(PyroNetLogLevel.Info, "Crypto", $"Auth key generated (id=0x{_session.AuthKeyId:x16})");
         }
@@ -116,8 +123,10 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             Log(PyroNetLogLevel.Debug, "Crypto", $"Reusing session auth key (id=0x{_session.AuthKeyId:x16})");
         }
 
-        _cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        _recvLoop = Task.Run(() => ReceiveLoopAsync(_cts.Token), _cts.Token);
+        _stopping = false;
+        _lifecycleCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        _recvCts = CancellationTokenSource.CreateLinkedTokenSource(_lifecycleCts.Token);
+        _recvLoop = Task.Run(() => ReceiveLoopAsync(_recvCts.Token), _recvCts.Token);
 
         if (!string.IsNullOrEmpty(_options.BotToken))
         {
@@ -133,7 +142,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         }
 
         await _sessionStore.SaveAsync(_session, ct);
-        _pingLoop = Task.Run(() => PingLoopAsync(_cts.Token), _cts.Token);
+        _pingLoop = Task.Run(() => PingLoopAsync(_lifecycleCts.Token), _lifecycleCts.Token);
 
         try
         {
@@ -161,14 +170,14 @@ public sealed partial class PyroNetClient : IAsyncDisposable
 
         Log(PyroNetLogLevel.Info, "Transport", $"Migrating from DC {_session.DcId} to DC {dcId} ({addr}:443)");
 
-        if (_cts is not null)
+        if (_recvCts is not null)
         {
-            await _cts.CancelAsync();
+            await _recvCts.CancelAsync();
             if (_recvLoop is not null)
             {
                 try { await _recvLoop; } catch (OperationCanceledException) { }
             }
-            _cts.Dispose();
+            _recvCts.Dispose();
         }
         await _transport.DisposeAsync();
         _transport = new TcpAbridgedTransport();
@@ -188,10 +197,53 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         _session.AuthKey = dh.AuthKey;
         _session.AuthKeyId = dh.AuthKeyId;
         _session.Salt = dh.ServerSalt;
+        _session.TimeOffset = dh.TimeOffset;
         await _sessionStore.SaveAsync(_session, ct);
 
-        _cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-        _recvLoop = Task.Run(() => ReceiveLoopAsync(_cts.Token), _cts.Token);
+        _recvCts = CancellationTokenSource.CreateLinkedTokenSource(_lifecycleCts?.Token ?? ct);
+        _recvLoop = Task.Run(() => ReceiveLoopAsync(_recvCts.Token), _recvCts.Token);
+    }
+
+    private async Task ReconnectTransportAsync(TcpAbridgedTransport failedTransport, bool fromReceiveLoop, CancellationToken ct)
+    {
+        await _reconnectLock.WaitAsync(ct);
+        try
+        {
+            if (_stopping || ct.IsCancellationRequested || !ReferenceEquals(_transport, failedTransport))
+                return;
+
+            foreach (var kv in _pendingRpcs)
+            {
+                if (_pendingRpcs.TryRemove(kv.Key, out var pending))
+                    pending.TrySetException(new IOException("Transport disconnected; reconnecting."));
+            }
+
+            if (_recvCts is not null)
+            {
+                await _recvCts.CancelAsync();
+                if (!fromReceiveLoop && _recvLoop is not null)
+                {
+                    try { await _recvLoop; } catch (OperationCanceledException) { }
+                }
+                _recvCts.Dispose();
+            }
+
+            await _transport.DisposeAsync();
+            _transport = new TcpAbridgedTransport();
+            await _transport.ConnectAsync(_session.ServerAddress, _session.Port, ct);
+
+            _sessionId = RandomInt64();
+            _session.SeqNo = 0;
+            _connectionInitialized = false;
+
+            _recvCts = CancellationTokenSource.CreateLinkedTokenSource(_lifecycleCts?.Token ?? ct);
+            _recvLoop = Task.Run(() => ReceiveLoopAsync(_recvCts.Token), _recvCts.Token);
+            Log(PyroNetLogLevel.Info, "Transport", $"Reconnected to DC {_session.DcId} (sessionId=0x{_sessionId:x16})");
+        }
+        finally
+        {
+            _reconnectLock.Release();
+        }
     }
 
     /// <summary>
@@ -257,57 +309,72 @@ public sealed partial class PyroNetClient : IAsyncDisposable
 
     public async Task<byte[]> InvokeAsync<TResponse>(ITLMethod<TResponse> method, CancellationToken ct = default)
     {
-        var writer = new TLWriter();
-        if (!_connectionInitialized)
-        {
-            _connectionInitialized = true;
-            var init = new PyroNet.TL.Schema.InitConnectionFunc
-            {
-                ApiId = _options.ApiId,
-                DeviceModel = _options.DeviceModel,
-                SystemVersion = _options.SystemVersion,
-                AppVersion = _options.AppVersion,
-                SystemLangCode = "en",
-                LangPack = "",
-                LangCode = "en",
-                Query = method,
-            };
-            writer.WriteUInt32(0xda9b0d0du);
-            writer.WriteInt32(PyroNet.TL.Schema.SchemaLayer.Current);
-            init.Write(writer);
-        }
-        else
-        {
-            method.Write(writer);
-        }
-        var body = writer.ToArray();
-
-        const int maxSaltRetries = 3;
+        const int maxRetries = 3;
         for (var attempt = 0; ; attempt++)
         {
-            var msgId = NextMessageId();
-            var tcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
-            _pendingRpcs[msgId] = tcs;
+            var writer = new TLWriter();
+            var sentInit = false;
+            if (!_connectionInitialized)
+            {
+                _connectionInitialized = true;
+                sentInit = true;
+                var init = new PyroNet.TL.Schema.InitConnectionFunc
+                {
+                    ApiId = _options.ApiId,
+                    DeviceModel = _options.DeviceModel,
+                    SystemVersion = _options.SystemVersion,
+                    AppVersion = _options.AppVersion,
+                    SystemLangCode = "en",
+                    LangPack = "",
+                    LangCode = "en",
+                    Query = method,
+                };
+                writer.WriteUInt32(0xda9b0d0du);
+                writer.WriteInt32(PyroNet.TL.Schema.SchemaLayer.Current);
+                init.Write(writer);
+            }
+            else
+            {
+                method.Write(writer);
+            }
+            var body = writer.ToArray();
 
+            var transport = _transport;
+            var tcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
             using var reg = ct.Register(() => tcs.TrySetCanceled(ct));
-            Log(PyroNetLogLevel.Debug, "RPC", $"-> {method.GetType().Name} (msgId={msgId})");
             try
             {
-                await SendEncryptedAsync(msgId, body, contentRelated: true, ct);
+                var msgId = await SendEncryptedRpcAsync(body, tcs, ct);
+                Log(PyroNetLogLevel.Debug, "RPC", $"-> {method.GetType().Name} (msgId={msgId})");
                 return await tcs.Task;
             }
-            catch (MtProtoBadServerSaltException ex) when (attempt < maxSaltRetries)
+            catch (MtProtoBadMsgException ex) when (attempt < maxRetries && IsRetryableBadMsg(ex.ErrorCode))
             {
-                Log(PyroNetLogLevel.Debug, "MTProto", $"Server salt updated (code {ex.ErrorCode}); retrying {method.GetType().Name} ({attempt + 1}/{maxSaltRetries}).");
+                if (sentInit) _connectionInitialized = false;
+                if (ex.ErrorCode is 32 or 33)
+                {
+                    _sessionId = RandomInt64();
+                    _session.SeqNo = 0;
+                    _connectionInitialized = false;
+                }
+                Log(PyroNetLogLevel.Debug, "MTProto", $"Recovered from bad_msg_notification (code {ex.ErrorCode}); retrying {method.GetType().Name} ({attempt + 1}/{maxRetries}).");
             }
-            catch (MtProtoBadServerSaltException ex)
+            catch (MtProtoBadMsgException ex)
             {
                 throw new InvalidOperationException($"MTProto bad_msg_notification (code {ex.ErrorCode})", ex);
+            }
+            catch (Exception ex) when (attempt < maxRetries && !_stopping && ex is IOException or SocketException or ObjectDisposedException)
+            {
+                if (sentInit) _connectionInitialized = false;
+                Log(PyroNetLogLevel.Info, "Transport", $"Connection lost ({ex.Message}); reconnecting and retrying {method.GetType().Name} ({attempt + 1}/{maxRetries})...");
+                await ReconnectTransportAsync(transport, fromReceiveLoop: false, ct);
             }
         }
     }
 
-    private sealed class MtProtoBadServerSaltException(int errorCode) : Exception($"MTProto bad_server_salt (code {errorCode})")
+    private static bool IsRetryableBadMsg(int code) => code is 16 or 17 or 32 or 33 or 48;
+
+    private sealed class MtProtoBadMsgException(int errorCode) : Exception($"MTProto bad_msg_notification (code {errorCode})")
     {
         public int ErrorCode { get; } = errorCode;
     }
@@ -339,7 +406,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         return BinaryPrimitives.ReadInt64LittleEndian(buf) & long.MaxValue;
     }
 
-    private async Task SendEncryptedAsync(long msgId, byte[] body, bool contentRelated, CancellationToken ct)
+    private async Task<long> SendEncryptedRpcAsync(byte[] body, TaskCompletionSource<byte[]> tcs, CancellationToken ct)
     {
         if (_session.AuthKey.Length != 256)
             throw new InvalidOperationException("MTProto auth_key is not initialized. Complete DH key exchange or load a valid .pyronet.json session.");
@@ -347,34 +414,10 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         await _sendLock.WaitAsync(ct);
         try
         {
-            var seqNo = _session.SeqNo * 2 + (contentRelated ? 1 : 0);
-            if (contentRelated) _session.SeqNo++;
-
-            var inner = new TLWriter();
-            inner.WriteInt64(_session.Salt);
-            inner.WriteInt64(_sessionId);
-            inner.WriteInt64(msgId);
-            inner.WriteInt32(seqNo);
-            inner.WriteInt32(body.Length);
-            inner.WriteRaw(body);
-
-            var raw = inner.ToArray();
-            var padLen = (16 - (raw.Length % 16)) % 16;
-            if (padLen < 12) padLen += 16;
-            var padded = new byte[raw.Length + padLen];
-            raw.CopyTo(padded, 0);
-            RandomNumberGenerator.Fill(padded.AsSpan(raw.Length));
-
-            var msgKey = MtProtoCrypto.ComputeMsgKey(_session.AuthKey, padded, x: 0);
-            var (aesKey, aesIv) = MtProtoCrypto.DeriveKeys(_session.AuthKey, msgKey, x: 0);
-            var encrypted = MtProtoCrypto.AesIgeEncrypt(padded, aesKey, aesIv);
-
-            var packet = new byte[8 + 16 + encrypted.Length];
-            BinaryPrimitives.WriteInt64LittleEndian(packet.AsSpan(0, 8), _session.AuthKeyId);
-            msgKey.CopyTo(packet.AsSpan(8, 16));
-            encrypted.CopyTo(packet.AsSpan(24));
-
-            await _transport.SendPacketAsync(packet, ct);
+            var msgId = NextMessageId();
+            _pendingRpcs[msgId] = tcs;
+            await SendEncryptedCoreAsync(msgId, body, contentRelated: true, ct);
+            return msgId;
         }
         finally
         {
@@ -382,29 +425,82 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         }
     }
 
+    private async Task SendEncryptedCoreAsync(long msgId, byte[] body, bool contentRelated, CancellationToken ct)
+    {
+        var seqNo = _session.SeqNo * 2 + (contentRelated ? 1 : 0);
+        if (contentRelated) _session.SeqNo++;
+
+        var inner = new TLWriter();
+        inner.WriteInt64(_session.Salt);
+        inner.WriteInt64(_sessionId);
+        inner.WriteInt64(msgId);
+        inner.WriteInt32(seqNo);
+        inner.WriteInt32(body.Length);
+        inner.WriteRaw(body);
+
+        var raw = inner.ToArray();
+        var padLen = (16 - (raw.Length % 16)) % 16;
+        if (padLen < 12) padLen += 16;
+        var padded = new byte[raw.Length + padLen];
+        raw.CopyTo(padded, 0);
+        RandomNumberGenerator.Fill(padded.AsSpan(raw.Length));
+
+        var msgKey = MtProtoCrypto.ComputeMsgKey(_session.AuthKey, padded, x: 0);
+        var (aesKey, aesIv) = MtProtoCrypto.DeriveKeys(_session.AuthKey, msgKey, x: 0);
+        var encrypted = MtProtoCrypto.AesIgeEncrypt(padded, aesKey, aesIv);
+
+        var packet = new byte[8 + 16 + encrypted.Length];
+        BinaryPrimitives.WriteInt64LittleEndian(packet.AsSpan(0, 8), _session.AuthKeyId);
+        msgKey.CopyTo(packet.AsSpan(8, 16));
+        encrypted.CopyTo(packet.AsSpan(24));
+
+        await _transport.SendPacketAsync(packet, ct);
+    }
+
     private async Task ReceiveLoopAsync(CancellationToken ct)
     {
+        var transport = _transport;
         while (!ct.IsCancellationRequested)
         {
-            var packet = await _transport.ReceivePacketAsync(ct);
-            if (packet.Length < 24 || _session.AuthKey.Length != 256) continue;
-
-            var plaintext = DecryptPacket(packet);
-            var reader = new TLReader(plaintext);
-            _ = reader.ReadInt64(); // salt
-            _ = reader.ReadInt64(); // session_id
-            var msgId = reader.ReadInt64();
-            _ = reader.ReadInt32(); // seq_no
-            var len = reader.ReadInt32();
-            var payload = reader.ReadRaw(len);
-
-            if (_pendingRpcs.TryRemove(msgId, out var tcs))
+            try
             {
-                tcs.TrySetResult(payload);
+                var packet = await transport.ReceivePacketAsync(ct);
+                if (packet.Length < 24 || _session.AuthKey.Length != 256) continue;
+
+                var plaintext = DecryptPacket(packet);
+                var reader = new TLReader(plaintext);
+                _ = reader.ReadInt64(); // salt
+                _ = reader.ReadInt64(); // session_id
+                var msgId = reader.ReadInt64();
+                _ = reader.ReadInt32(); // seq_no
+                var len = reader.ReadInt32();
+                var payload = reader.ReadRaw(len);
+
+                if (_pendingRpcs.TryRemove(msgId, out var tcs))
+                {
+                    tcs.TrySetResult(payload);
+                }
+                else
+                {
+                    _ = Task.Run(() => DispatchPayloadAsync(payload, msgId), ct);
+                }
             }
-            else
+            catch (OperationCanceledException)
             {
-                _ = Task.Run(() => DispatchPayloadAsync(payload), ct);
+                break;
+            }
+            catch (Exception ex) when (!_stopping && !ct.IsCancellationRequested)
+            {
+                Log(PyroNetLogLevel.Info, "Transport", $"Receive loop disconnected ({ex.Message}); reconnecting...");
+                try
+                {
+                    await Task.Delay(500, _lifecycleCts?.Token ?? CancellationToken.None);
+                    await ReconnectTransportAsync(transport, fromReceiveLoop: true, _lifecycleCts?.Token ?? CancellationToken.None);
+                }
+                catch
+                {
+                }
+                break;
             }
         }
     }
@@ -425,7 +521,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         return output.ToArray();
     }
 
-    private async Task DispatchPayloadAsync(byte[] payload)
+    private async Task DispatchPayloadAsync(byte[] payload, long serverMsgId = 0)
     {
         if (payload.Length < 4) return;
         var constructor = BinaryPrimitives.ReadUInt32LittleEndian(payload.AsSpan(0, 4));
@@ -434,7 +530,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         {
             var r = new TLReader(payload);
             _ = r.ReadUInt32();
-            await DispatchPayloadAsync(Gunzip(r.ReadBytes()));
+            await DispatchPayloadAsync(Gunzip(r.ReadBytes()), serverMsgId);
             return;
         }
 
@@ -445,10 +541,10 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             var count = r.ReadInt32();
             for (var i = 0; i < count; i++)
             {
-                _ = r.ReadInt64(); // msg_id
+                var innerMsgId = r.ReadInt64();
                 _ = r.ReadInt32(); // seqno
                 var bytes = r.ReadInt32();
-                await DispatchPayloadAsync(r.ReadRaw(bytes));
+                await DispatchPayloadAsync(r.ReadRaw(bytes), innerMsgId);
             }
             return;
         }
@@ -464,10 +560,15 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             {
                 _session.Salt = r.ReadInt64();
             }
+            else if (errorCode is 16 or 17 && serverMsgId != 0)
+            {
+                _session.TimeOffset = (serverMsgId >> 32) - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                _lastMsgId = 0;
+            }
             if (_pendingRpcs.TryRemove(badMsgId, out var tcs))
             {
-                if (constructor == 0xedab447bu || errorCode == 48)
-                    tcs.TrySetException(new MtProtoBadServerSaltException(errorCode));
+                if (IsRetryableBadMsg(errorCode) || constructor == 0xedab447bu)
+                    tcs.TrySetException(new MtProtoBadMsgException(errorCode));
                 else
                     tcs.TrySetException(new InvalidOperationException($"MTProto bad_msg_notification (code {errorCode})"));
             }
@@ -516,7 +617,11 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         {
             try
             {
-                await InvokeAsync(new PyroNet.TL.Schema.PingFunc { PingId = RandomInt64() }, ct);
+                await InvokeAsync(new PyroNet.TL.Schema.PingDelayDisconnectFunc
+                {
+                    PingId = RandomInt64(),
+                    DisconnectDelay = 75,
+                }, ct);
             }
             catch (OperationCanceledException)
             {
@@ -735,7 +840,8 @@ public sealed partial class PyroNetClient : IAsyncDisposable
 
     private long NextMessageId()
     {
-        var msgId = (DateTimeOffset.UtcNow.ToUnixTimeSeconds() << 32) | ((long)DateTimeOffset.UtcNow.Millisecond << 22);
+        var unixSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds() + _session.TimeOffset;
+        var msgId = (unixSeconds << 32) | ((long)DateTimeOffset.UtcNow.Millisecond << 22);
         msgId &= ~3L;
         if (msgId <= _lastMsgId) msgId = _lastMsgId + 4;
         _lastMsgId = msgId;
@@ -744,12 +850,17 @@ public sealed partial class PyroNetClient : IAsyncDisposable
 
     public async Task StopAsync()
     {
-        if (_cts is not null)
+        _stopping = true;
+        if (_lifecycleCts is not null)
         {
-            await _cts.CancelAsync();
+            await _lifecycleCts.CancelAsync();
             if (_recvLoop is not null)
             {
                 try { await _recvLoop; } catch (OperationCanceledException) { }
+            }
+            if (_pingLoop is not null)
+            {
+                try { await _pingLoop; } catch (OperationCanceledException) { }
             }
         }
         await _sessionStore.SaveAsync(_session);
@@ -759,6 +870,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
     {
         await StopAsync();
         await _transport.DisposeAsync();
-        _cts?.Dispose();
+        _recvCts?.Dispose();
+        _lifecycleCts?.Dispose();
     }
 }
