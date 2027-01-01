@@ -33,4 +33,8 @@
     <None Include="..\assets\logo.png" Pack="true" PackagePath="\" Condition="Exists('..\assets\logo.png')" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Connection\Frames\" />
+  </ItemGroup>
+
 </Project>

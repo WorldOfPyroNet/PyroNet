@@ -1,6 +1,6 @@
 using System.Net.Sockets;
 
-namespace PyroNet.Transport;
+namespace PyroNet.Connection.Transports;
 
 /// <summary>
 /// MTProto TCP Abridged transport (0xef header byte).

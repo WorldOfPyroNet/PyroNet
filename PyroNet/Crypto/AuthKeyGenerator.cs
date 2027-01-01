@@ -1,8 +1,8 @@
 using System.Buffers.Binary;
 using System.Numerics;
 using System.Security.Cryptography;
+using PyroNet.Connection.Transports;
 using PyroNet.TL;
-using PyroNet.Transport;
 
 namespace PyroNet.Crypto;
 

@@ -3,11 +3,11 @@ using System.Collections.Concurrent;
 using System.IO.Compression;
 using System.Net.Sockets;
 using System.Security.Cryptography;
+using PyroNet.Connection.Transports;
 using PyroNet.Crypto;
 using PyroNet.Filters;
 using PyroNet.Session;
 using PyroNet.TL;
-using PyroNet.Transport;
 
 namespace PyroNet;
 
