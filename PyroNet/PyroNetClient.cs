@@ -511,7 +511,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
     {
         var msgKey = packet.AsSpan(8, 16);
         var (aesKey, aesIv) = MtProtoCrypto.DeriveKeys(_session.AuthKey, msgKey, x: 8);
-        return MtProtoCrypto.AesIgeDecrypt(packet.AsSpan(24), aesKey, aesIv);
+        return MtProtoCrypto.AesIgeDecrypt(packet.AsSpan(24, (packet.Length - 24) & ~0xF), aesKey, aesIv);
     }
 
     private static byte[] Gunzip(byte[] compressed)
