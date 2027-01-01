@@ -156,14 +156,14 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         Console.WriteLine($"PyroNet installed successfully (DC {_session.DcId}).");
     }
 
-    private static bool TryParseMigrateDc(string errorMessage, out int dcId)
+    private static bool TryParseMigrateDc(string errorMessage, out ushort dcId)
     {
         dcId = 0;
         var idx = errorMessage.LastIndexOf('_');
-        return idx >= 0 && int.TryParse(errorMessage[(idx + 1)..], out dcId);
+        return idx >= 0 && ushort.TryParse(errorMessage[(idx + 1)..], out dcId);
     }
 
-    public async Task SwitchDcAsync(int dcId, CancellationToken ct = default)
+    public async Task SwitchDcAsync(ushort dcId, CancellationToken ct = default)
     {
         if (!DcAddresses.TryGetValue(dcId, out var addr))
             throw new NotSupportedException($"Unknown Telegram DC: {dcId}");

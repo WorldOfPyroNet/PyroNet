@@ -8,7 +8,7 @@ namespace PyroNet.Session;
 /// </summary>
 public sealed class MtProtoSession
 {
-    public int DcId { get; set; } = 2;
+    public ushort DcId { get; set; } = 2;
     public string ServerAddress { get; set; } = "149.154.167.50";
     public int Port { get; set; } = 443;
     public byte[] AuthKey { get; set; } = [];

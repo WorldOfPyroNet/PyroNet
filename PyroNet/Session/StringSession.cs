@@ -55,7 +55,7 @@ public static class StringSession
         if (version != CurrentVersion)
             throw new NotSupportedException($"Unsupported StringSession version: {version}");
 
-        var dcId = br.ReadInt32();
+        var dcId = br.ReadUInt16();
         var port = br.ReadUInt16();
         var addrLen = br.ReadByte();
         var addr = Encoding.UTF8.GetString(br.ReadBytes(addrLen));
