@@ -1,13 +1,16 @@
 using System.Buffers.Binary;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using PyroNet.Crypto;
 using PyroNet.Session;
 
+[assembly: InternalsVisibleTo("PyroNet.Tests")]
+
 namespace PyroNet.Connection.Transports;
 
-public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSession mtProtoSession, Action<byte[]>? fillRandom = null) : ITransport
+public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSession mtProtoSession) : ITransport
 {
-    private readonly Action<byte[]> _fillRandom = fillRandom ?? (bytes => RandomNumberGenerator.Fill(bytes));
+    internal Action<byte[]> FillRandom { private get; init; } = bytes => RandomNumberGenerator.Fill(bytes);
     
     private AesCtr? _encryptionCypher;
     private AesCtr? _decryptionCypher;
@@ -81,7 +84,7 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
 
         while (true)
         {
-            _fillRandom(ivPrimary);
+            FillRandom(ivPrimary);
 
             if (InvalidPreambles.Any(p => p.SequenceEqual(ivPrimary.Take(p.Length)))) continue;
             if (BinaryPrimitives.ReadInt32LittleEndian(ivPrimary.AsSpan(4, 4)) is 0) continue;
