@@ -3,11 +3,12 @@ using System.Collections.Concurrent;
 using System.IO.Compression;
 using System.Net.Sockets;
 using System.Security.Cryptography;
+using PyroNet.Connection.Frames;
+using PyroNet.Connection.Transports;
 using PyroNet.Crypto;
 using PyroNet.Filters;
 using PyroNet.Session;
 using PyroNet.TL;
-using PyroNet.Transport;
 
 namespace PyroNet;
 
@@ -29,7 +30,9 @@ public sealed record PyroNetOptions(
     string SystemVersion = "1.0",
     string AppVersion = "1.0.0",
     bool EnableLogging = false,
-    PyroNetLogLevel LogLevel = PyroNetLogLevel.Info);
+    PyroNetLogLevel LogLevel = PyroNetLogLevel.Info,
+    Func<MtProtoSession, IFrame>? FrameFactory = null
+);
 
 /// <summary>
 /// Pyrogram-style Telegram MTProto 2.0 client for .NET (supports Bot &amp; User sessions and real-time updates).
@@ -47,7 +50,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
 
     private readonly PyroNetOptions _options;
     private readonly FileSessionStore _sessionStore;
-    private TcpAbridgedTransport _transport = new();
+    private IFrame _frame;
     private readonly ConcurrentDictionary<long, TaskCompletionSource<byte[]>> _pendingRpcs = new();
     private readonly List<(Filter Filter, Func<PyroNetClient, PyroNet.TL.Message, Task> Handler)> _messageHandlers = [];
     private readonly SemaphoreSlim _sendLock = new(1, 1);
@@ -78,6 +81,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         _options = options;
         _sessionStore = new FileSessionStore(options.SessionName);
         _sessionId = RandomInt64();
+        _frame = options.FrameFactory?.Invoke(_session) ?? new AbridgedFrame(new TcpTransport());
         Api = new PyroNet.TL.Schema.PyroNetApi(this);
         if (options.EnableLogging && _logCallback is null)
         {
@@ -105,12 +109,12 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         _session.SeqNo = 0;
         _connectionInitialized = false;
         Log(PyroNetLogLevel.Info, "Transport", $"Connecting to DC {_session.DcId} ({_session.ServerAddress}:{_session.Port})");
-        await _transport.ConnectAsync(_session.ServerAddress, _session.Port, ct);
+        await _frame.ConnectAsync(_session.ServerAddress, _session.Port, ct);
 
         if (_session.AuthKey.Length != 256)
         {
             Log(PyroNetLogLevel.Info, "Crypto", $"Generating new DH auth key for DC {_session.DcId}...");
-            var dh = await AuthKeyGenerator.GenerateAsync(_transport, ct: ct);
+            var dh = await AuthKeyGenerator.GenerateAsync(_frame, ct: ct);
             _session.AuthKey = dh.AuthKey;
             _session.AuthKeyId = dh.AuthKeyId;
             _session.Salt = dh.ServerSalt;
@@ -156,14 +160,14 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         Console.WriteLine($"PyroNet installed successfully (DC {_session.DcId}).");
     }
 
-    private static bool TryParseMigrateDc(string errorMessage, out int dcId)
+    private static bool TryParseMigrateDc(string errorMessage, out ushort dcId)
     {
         dcId = 0;
         var idx = errorMessage.LastIndexOf('_');
-        return idx >= 0 && int.TryParse(errorMessage[(idx + 1)..], out dcId);
+        return idx >= 0 && ushort.TryParse(errorMessage[(idx + 1)..], out dcId);
     }
 
-    public async Task SwitchDcAsync(int dcId, CancellationToken ct = default)
+    public async Task SwitchDcAsync(ushort dcId, CancellationToken ct = default)
     {
         if (!DcAddresses.TryGetValue(dcId, out var addr))
             throw new NotSupportedException($"Unknown Telegram DC: {dcId}");
@@ -179,8 +183,6 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             }
             _recvCts.Dispose();
         }
-        await _transport.DisposeAsync();
-        _transport = new TcpAbridgedTransport();
 
         _session.DcId = dcId;
         _session.ServerAddress = addr;
@@ -192,8 +194,8 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         _connectionInitialized = false;
         FailAllPendingRpcs(new IOException("DC migration in progress."));
 
-        await _transport.ConnectAsync(_session.ServerAddress, _session.Port, ct);
-        var dh = await AuthKeyGenerator.GenerateAsync(_transport, ct: ct);
+        await _frame.ConnectAsync(_session.ServerAddress, _session.Port, ct);
+        var dh = await AuthKeyGenerator.GenerateAsync(_frame, ct: ct);
         _session.AuthKey = dh.AuthKey;
         _session.AuthKeyId = dh.AuthKeyId;
         _session.Salt = dh.ServerSalt;
@@ -204,12 +206,12 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         _recvLoop = Task.Run(() => ReceiveLoopAsync(_recvCts.Token), _recvCts.Token);
     }
 
-    private async Task ReconnectTransportAsync(TcpAbridgedTransport failedTransport, bool fromReceiveLoop, CancellationToken ct)
+    private async Task ReconnectTransportAsync(IFrame failedTransport, bool fromReceiveLoop, CancellationToken ct)
     {
         await _reconnectLock.WaitAsync(ct);
         try
         {
-            if (_stopping || ct.IsCancellationRequested || !ReferenceEquals(_transport, failedTransport))
+            if (_stopping || ct.IsCancellationRequested || !ReferenceEquals(_frame, failedTransport))
                 return;
 
             FailAllPendingRpcs(new IOException("Transport disconnected; reconnecting."));
@@ -224,9 +226,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
                 _recvCts.Dispose();
             }
 
-            await _transport.DisposeAsync();
-            _transport = new TcpAbridgedTransport();
-            await _transport.ConnectAsync(_session.ServerAddress, _session.Port, ct);
+            await _frame.ConnectAsync(_session.ServerAddress, _session.Port, ct);
 
             _sessionId = RandomInt64();
             _session.SeqNo = 0;
@@ -335,7 +335,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             }
             var body = writer.ToArray();
 
-            var transport = _transport;
+            var frame = _frame;
             var tcs = new TaskCompletionSource<byte[]>(TaskCreationOptions.RunContinuationsAsynchronously);
             using var reg = ct.Register(() => tcs.TrySetCanceled(ct));
             try
@@ -363,7 +363,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             {
                 if (sentInit) _connectionInitialized = false;
                 Log(PyroNetLogLevel.Info, "Transport", $"Connection lost ({ex.Message}); reconnecting and retrying {method.GetType().Name} ({attempt + 1}/{maxRetries})...");
-                await ReconnectTransportAsync(transport, fromReceiveLoop: false, ct);
+                await ReconnectTransportAsync(frame, fromReceiveLoop: false, ct);
             }
         }
     }
@@ -450,17 +450,17 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         msgKey.CopyTo(packet.AsSpan(8, 16));
         encrypted.CopyTo(packet.AsSpan(24));
 
-        await _transport.SendPacketAsync(packet, ct);
+        await _frame.SendPacketAsync(packet, ct);
     }
 
     private async Task ReceiveLoopAsync(CancellationToken ct)
     {
-        var transport = _transport;
+        var frame = _frame;
         while (!ct.IsCancellationRequested)
         {
             try
             {
-                var packet = await transport.ReceivePacketAsync(ct);
+                var packet = await frame.ReceivePacketAsync(ct);
                 if (packet.Length < 24 || _session.AuthKey.Length != 256) continue;
 
                 var plaintext = DecryptPacket(packet);
@@ -496,7 +496,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
                 try
                 {
                     await Task.Delay(500, _lifecycleCts?.Token ?? CancellationToken.None);
-                    await ReconnectTransportAsync(transport, fromReceiveLoop: true, _lifecycleCts?.Token ?? CancellationToken.None);
+                    await ReconnectTransportAsync(frame, fromReceiveLoop: true, _lifecycleCts?.Token ?? CancellationToken.None);
                 }
                 catch
                 {
@@ -508,9 +508,14 @@ public sealed partial class PyroNetClient : IAsyncDisposable
 
     private byte[] DecryptPacket(byte[] packet)
     {
+        if (packet.Length < 24 + 16)
+        {
+            throw new InvalidDataException($"Encrypted packet too short: {packet.Length} bytes.");
+        }
+        
         var msgKey = packet.AsSpan(8, 16);
         var (aesKey, aesIv) = MtProtoCrypto.DeriveKeys(_session.AuthKey, msgKey, x: 8);
-        return MtProtoCrypto.AesIgeDecrypt(packet.AsSpan(24), aesKey, aesIv);
+        return MtProtoCrypto.AesIgeDecrypt(packet.AsSpan(24, (packet.Length - 24) & ~0xF), aesKey, aesIv);
     }
 
     private static byte[] Gunzip(byte[] compressed)
@@ -910,7 +915,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         await StopAsync();
-        await _transport.DisposeAsync();
+        await _frame.DisposeAsync();
         _recvCts?.Dispose();
         _lifecycleCts?.Dispose();
     }

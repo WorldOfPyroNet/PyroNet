@@ -1,5 +1,7 @@
 using System.Text;
 using PyroNet;
+using PyroNet.Connection.Frames;
+using PyroNet.Connection.Transports;
 using PyroNet.Filters;
 using PyroNet.TL.Schema;
 
@@ -11,7 +13,11 @@ await using var client = new PyroNetClient(new PyroNetOptions(
     SessionName: "basic_bot",
     ApiId: apiId,
     ApiHash: apiHash,
-    BotToken: botToken));
+    BotToken: botToken,
+    // Optionally use the padded intermediate framing with obfuscation over tcp.
+    FrameFactory: session => new PaddedIntermediateFrame(new ObfuscationTransport(new TcpTransport(), session)),
+    EnableLogging: true
+));
 
 client.AddMessageHandler(
     Filter.Command("start") & (Filter.Private | Filter.Group),

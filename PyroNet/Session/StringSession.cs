@@ -8,7 +8,7 @@ namespace PyroNet.Session;
 /// </summary>
 public static class StringSession
 {
-    private const byte CurrentVersion = 1;
+    private const byte CurrentVersion = 2;
 
     public static string Export(MtProtoSession session)
     {
@@ -55,7 +55,7 @@ public static class StringSession
         if (version != CurrentVersion)
             throw new NotSupportedException($"Unsupported StringSession version: {version}");
 
-        var dcId = br.ReadInt32();
+        var dcId = br.ReadUInt16();
         var port = br.ReadUInt16();
         var addrLen = br.ReadByte();
         var addr = Encoding.UTF8.GetString(br.ReadBytes(addrLen));

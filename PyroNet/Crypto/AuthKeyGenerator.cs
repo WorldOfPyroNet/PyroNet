@@ -1,8 +1,8 @@
 using System.Buffers.Binary;
 using System.Numerics;
 using System.Security.Cryptography;
+using PyroNet.Connection.Frames;
 using PyroNet.TL;
-using PyroNet.Transport;
 
 namespace PyroNet.Crypto;
 
@@ -66,7 +66,7 @@ public static class AuthKeyGenerator
     }
 
     public static async Task<AuthKeyResult> GenerateAsync(
-        TcpAbridgedTransport transport,
+        IFrame frame,
         Dictionary<long, (BigInteger Modulus, BigInteger Exponent)>? customRsaKeys = null,
         CancellationToken ct = default)
     {
@@ -78,9 +78,9 @@ public static class AuthKeyGenerator
         var reqPq = new TLWriter();
         reqPq.WriteUInt32(0xbe7e8ef1u);
         reqPq.WriteRaw(nonce);
-        await SendUnencryptedAsync(transport, reqPq.ToArray(), ct);
+        await SendUnencryptedAsync(frame, reqPq.ToArray(), ct);
 
-        var resPqBytes = await ReceiveUnencryptedAsync(transport, ct);
+        var resPqBytes = await ReceiveUnencryptedAsync(frame, ct);
         var r = new TLReader(resPqBytes);
         var resPqCtor = r.ReadUInt32();
         if (resPqCtor != 0x05162463u) // resPQ
@@ -143,9 +143,9 @@ public static class AuthKeyGenerator
         reqDh.WriteBytes(q.ToByteArray(isUnsigned: true, isBigEndian: true));
         reqDh.WriteInt64(selectedFp);
         reqDh.WriteBytes(encryptedData);
-        await SendUnencryptedAsync(transport, reqDh.ToArray(), ct);
+        await SendUnencryptedAsync(frame, reqDh.ToArray(), ct);
 
-        var dhResBytes = await ReceiveUnencryptedAsync(transport, ct);
+        var dhResBytes = await ReceiveUnencryptedAsync(frame, ct);
         var dhReader = new TLReader(dhResBytes);
         var dhCtor = dhReader.ReadUInt32();
         if (dhCtor != 0xd0e8075cu) // server_DH_params_ok
@@ -207,9 +207,9 @@ public static class AuthKeyGenerator
         setClientDh.WriteRaw(nonce);
         setClientDh.WriteRaw(serverNonce);
         setClientDh.WriteBytes(encryptedClientDh);
-        await SendUnencryptedAsync(transport, setClientDh.ToArray(), ct);
+        await SendUnencryptedAsync(frame, setClientDh.ToArray(), ct);
 
-        var genRes = await ReceiveUnencryptedAsync(transport, ct);
+        var genRes = await ReceiveUnencryptedAsync(frame, ct);
         var genReader = new TLReader(genRes);
         var genCtor = genReader.ReadUInt32();
         if (genCtor != 0x3bcbf734u) // dh_gen_ok
@@ -364,19 +364,19 @@ public static class AuthKeyGenerator
         return padded;
     }
 
-    private static async Task SendUnencryptedAsync(TcpAbridgedTransport transport, byte[] body, CancellationToken ct)
+    private static async Task SendUnencryptedAsync(IFrame frame, byte[] body, CancellationToken ct)
     {
         var w = new TLWriter();
         w.WriteInt64(0); // auth_key_id = 0
         w.WriteInt64(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() << 20);
         w.WriteInt32(body.Length);
         w.WriteRaw(body);
-        await transport.SendPacketAsync(w.ToArray(), ct);
+        await frame.SendPacketAsync(w.ToArray(), ct);
     }
 
-    private static async Task<byte[]> ReceiveUnencryptedAsync(TcpAbridgedTransport transport, CancellationToken ct)
+    private static async Task<byte[]> ReceiveUnencryptedAsync(IFrame frame, CancellationToken ct)
     {
-        var packet = await transport.ReceivePacketAsync(ct);
+        var packet = await frame.ReceivePacketAsync(ct);
         var r = new TLReader(packet);
         _ = r.ReadInt64(); // auth_key_id == 0
         _ = r.ReadInt64(); // message_id
