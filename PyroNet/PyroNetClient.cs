@@ -30,7 +30,9 @@ public sealed record PyroNetOptions(
     string SystemVersion = "1.0",
     string AppVersion = "1.0.0",
     bool EnableLogging = false,
-    PyroNetLogLevel LogLevel = PyroNetLogLevel.Info);
+    PyroNetLogLevel LogLevel = PyroNetLogLevel.Info,
+    Func<MtProtoSession, IFrame>? FrameFactory = null
+);
 
 /// <summary>
 /// Pyrogram-style Telegram MTProto 2.0 client for .NET (supports Bot &amp; User sessions and real-time updates).
@@ -48,7 +50,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
 
     private readonly PyroNetOptions _options;
     private readonly FileSessionStore _sessionStore;
-    private IFrame _frame = new AbridgedFrame(new TcpTransport());
+    private IFrame _frame;
     private readonly ConcurrentDictionary<long, TaskCompletionSource<byte[]>> _pendingRpcs = new();
     private readonly List<(Filter Filter, Func<PyroNetClient, PyroNet.TL.Message, Task> Handler)> _messageHandlers = [];
     private readonly SemaphoreSlim _sendLock = new(1, 1);
@@ -79,6 +81,7 @@ public sealed partial class PyroNetClient : IAsyncDisposable
         _options = options;
         _sessionStore = new FileSessionStore(options.SessionName);
         _sessionId = RandomInt64();
+        _frame = options.FrameFactory?.Invoke(_session) ?? new AbridgedFrame(new TcpTransport());
         Api = new PyroNet.TL.Schema.PyroNetApi(this);
         if (options.EnableLogging && _logCallback is null)
         {
@@ -180,8 +183,6 @@ public sealed partial class PyroNetClient : IAsyncDisposable
             }
             _recvCts.Dispose();
         }
-        await _frame.DisposeAsync();
-        _frame = new AbridgedFrame(new TcpTransport());
 
         _session.DcId = dcId;
         _session.ServerAddress = addr;
@@ -225,8 +226,6 @@ public sealed partial class PyroNetClient : IAsyncDisposable
                 _recvCts.Dispose();
             }
 
-            await _frame.DisposeAsync();
-            _frame = new AbridgedFrame(new TcpTransport());
             await _frame.ConnectAsync(_session.ServerAddress, _session.Port, ct);
 
             _sessionId = RandomInt64();
