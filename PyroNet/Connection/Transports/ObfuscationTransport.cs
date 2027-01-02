@@ -114,6 +114,8 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
     
     public ValueTask DisposeAsync()
     {
+        DisposeCyphers();
+        _encryptionReady.Dispose();
         return backingTransport.DisposeAsync();
     }
 }
