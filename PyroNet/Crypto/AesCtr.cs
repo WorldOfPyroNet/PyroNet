@@ -17,17 +17,19 @@ public class AesCtr(byte[] key, byte[] iv) : IDisposable
         AesCypher.Padding = PaddingMode.Zeros;
     }
     
+    private readonly byte[] _counter = (byte[])iv.Clone();
+    
     public void EncryptDecrypt(Span<byte> input)
     {
         for (var i = 0; i < input.Length; i++)
         {
             if (_keystreamOffset == 0)
             {
-                _encryptor.TransformBlock(iv, 0, 16, _keystreamBlock, 0);
+                _encryptor.TransformBlock(_counter, 0, 16, _keystreamBlock, 0);
                 
                 for (var n = 15; n >= 0; n--)
                 {
-                    if (++iv[n] == 0) continue;
+                    if (++_counter[n] == 0) continue;
                     break;
                 }
             }
