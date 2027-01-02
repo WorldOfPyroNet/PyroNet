@@ -26,6 +26,8 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
     public ulong DataSent => backingTransport.DataSent;
     public ulong DataReceived => backingTransport.DataReceived;
 
+    public bool RequiresFramePreamble => true;
+    
     public async Task ConnectAsync(string host, int port, CancellationToken ct = default)
     {
         DisposeCyphers();
@@ -67,7 +69,7 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
     private async ValueTask InitConnection(byte[] preamble, CancellationToken ct = default)
     {
         if (preamble.Length is 1) preamble = [ preamble[0], preamble[0], preamble[0], preamble[0] ];
-        if (preamble.Length is not (0 or 4)) throw new NotImplementedException("Framing preambles must be 0, 1, or 4 bytes.");
+        if (preamble.Length is not 4) throw new NotImplementedException("Framing preambles must be 0, 1, or 4 bytes.");
         
         var dc = mtProtoSession.DcId;
         if (mtProtoSession.IsTestServer) dc += 10_000;

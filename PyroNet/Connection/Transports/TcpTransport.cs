@@ -15,7 +15,9 @@ public sealed class TcpTransport : ITransport
     
     public ulong DataSent     => _sentBytes;
     public ulong DataReceived => _receivedBytes;
-    
+
+    public bool RequiresFramePreamble => false;
+
     public async Task ConnectAsync(string host, int port, CancellationToken ct = default)
     {
         await DisposeAsync();
