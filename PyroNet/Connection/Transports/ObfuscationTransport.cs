@@ -10,7 +10,7 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
     private AesCtr? _encryptionCypher;
     private AesCtr? _decryptionCypher;
     
-    private readonly ManualResetEventSlim _encryptionReady = new();
+    private readonly SemaphoreSlim _sendLock = new(1, 1);
     
     private static readonly byte[][] InvalidPreambles = [
         [0xef],                   // Abridged
@@ -28,36 +28,40 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
 
     public async Task ConnectAsync(string host, int port, CancellationToken ct = default)
     {
-        _encryptionReady.Reset();
         DisposeCyphers();
         await backingTransport.ConnectAsync(host, port, ct);
     }
 
     public async Task SendPayloadAsync(ReadOnlyMemory<byte> payload, CancellationToken ct = default)
     {
-        if (_encryptionCypher is null)
+        await _sendLock.WaitAsync(ct);
+        
+        try
         {
-            await InitConnection(payload.ToArray(), ct);
-            return;
-        }
-        
-        _encryptionReady.Wait(ct);
+            if (_encryptionCypher is null)
+            {
+                await InitConnection(payload.ToArray(), ct);
+                return;
+            }
 
-        var encrypted = payload.ToArray();
-        _encryptionCypher.EncryptDecrypt(encrypted);
-        
-        await backingTransport.SendPayloadAsync(encrypted, ct);
+            var encrypted = payload.ToArray();
+            _encryptionCypher.EncryptDecrypt(encrypted);
+            await backingTransport.SendPayloadAsync(encrypted, ct);
+        }
+        finally
+        {
+            _sendLock.Release();
+        }
     }
 
     public async Task<byte[]> ReceivePayloadAsync(int length, CancellationToken ct = default)
     {
-        var cypherText = await backingTransport.ReceivePayloadAsync(length, ct);
+        var cipherText = await backingTransport.ReceivePayloadAsync(length, ct);
+        var cipher     = _decryptionCypher ?? throw new InvalidOperationException("Data received before obfuscation was initialized.");
         
-        _encryptionReady.Wait(ct);
-        
-        _decryptionCypher!.EncryptDecrypt(cypherText);
-        
-        return cypherText;
+        cipher.EncryptDecrypt(cipherText);
+
+        return cipherText;
     }
     
     private async ValueTask InitConnection(byte[] preamble, CancellationToken ct = default)
@@ -99,8 +103,6 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
         encrypted.AsSpan(56).CopyTo(ivPrimary.AsSpan(56));
         
         await backingTransport.SendPayloadAsync(ivPrimary, ct);
-        
-        _encryptionReady.Set();
     }
     
     private void DisposeCyphers()
@@ -115,7 +117,7 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
     public ValueTask DisposeAsync()
     {
         DisposeCyphers();
-        _encryptionReady.Dispose();
+        _sendLock.Dispose();
         return backingTransport.DisposeAsync();
     }
 }
