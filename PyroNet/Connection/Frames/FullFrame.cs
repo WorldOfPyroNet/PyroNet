@@ -14,6 +14,7 @@ public sealed class FullFrame(ITransport transport) : IFrame
     
     public async Task ConnectAsync(string host, int port, CancellationToken ct = default)
     {
+        _sendSequenceNumber = _receiveSequenceNumber = -1;
         await transport.ConnectAsync(host, port, ct);
     }
 
