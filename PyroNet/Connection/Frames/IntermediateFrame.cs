@@ -16,6 +16,8 @@ public sealed class IntermediateFrame(ITransport transport) : IFrame
 
     public async Task SendPacketAsync(ReadOnlyMemory<byte> payload, CancellationToken ct = default)
     {
+        if (payload.Length < 8) throw new ArgumentException("MTProto payload must be at least 8 bytes.", nameof(payload));
+        
         var length = new byte[4];
         BinaryPrimitives.WriteInt32LittleEndian(length, payload.Length);
         

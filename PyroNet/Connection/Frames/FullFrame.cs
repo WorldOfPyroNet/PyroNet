@@ -19,6 +19,8 @@ public sealed class FullFrame(ITransport transport) : IFrame
 
     public async Task SendPacketAsync(ReadOnlyMemory<byte> payload, CancellationToken ct = default)
     {
+        if (payload.Length < 8) throw new ArgumentException("MTProto payload must be at least 8 bytes.", nameof(payload));
+        
         var length = payload.Length + 12;
         var sequenceNumber = Interlocked.Increment(ref _sendSequenceNumber);
 
