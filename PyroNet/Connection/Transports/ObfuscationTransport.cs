@@ -63,8 +63,8 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
 
     public async Task<byte[]> ReceivePayloadAsync(int length, CancellationToken ct = default)
     {
-        var cipherText = await backingTransport.ReceivePayloadAsync(length, ct);
         var cipher     = _decryptionCypher ?? throw new InvalidOperationException("Data received before obfuscation was initialized.");
+        var cipherText = await backingTransport.ReceivePayloadAsync(length, ct);
         
         cipher.EncryptDecrypt(cipherText);
 
