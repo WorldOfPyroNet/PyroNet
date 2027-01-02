@@ -37,7 +37,7 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
     {
         if (_encryptionCypher is null)
         {
-            await InitConnection(payload.ToArray());
+            await InitConnection(payload.ToArray(), ct);
             return;
         }
         
@@ -60,7 +60,7 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
         return cypherText;
     }
     
-    private async ValueTask InitConnection(byte[] preamble)
+    private async ValueTask InitConnection(byte[] preamble, CancellationToken ct = default)
     {
         if (preamble.Length is 1) preamble = [ preamble[0], preamble[0], preamble[0], preamble[0] ];
         if (preamble.Length is not (0 or 4)) throw new NotImplementedException("Framing preambles must be 0, 1, or 4 bytes.");
@@ -98,7 +98,7 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
         
         encrypted.AsSpan(56).CopyTo(ivPrimary.AsSpan(56));
         
-        await backingTransport.SendPayloadAsync(ivPrimary);
+        await backingTransport.SendPayloadAsync(ivPrimary, ct);
         
         _encryptionReady.Set();
     }
