@@ -18,7 +18,15 @@ PyroNet implements Telegram's MTProto 2.0 protocol in C# (.NET 8) with no extern
 Full documentation: [Docs](https://worldofpyronet.github.io/PyroNet/)
 ## Features
 
-- TCP Abridged transport with AES-256-IGE encryption and Diffie-Hellman key exchange
+- Available Transports:
+  - Tcp transport
+  - Obfuscation Transport
+- Available Framing:
+  - Full
+  - Abridged
+  - Intermediate
+  - Padded Intermediate
+- AES-256-IGE encryption and Diffie-Hellman key exchange
 - Automatic data center migration (`USER_MIGRATE_X`, `PHONE_MIGRATE_X`)
 - Bot token sign-in, user phone code sign-in, and Two-Step Verification (2FA SRP)
 - Portable `StringSession` export/import and local JSON session storage
@@ -107,6 +115,31 @@ PyroNetClient.EnableConsoleLogging(PyroNetLogLevel.Debug);
 // Or attach a custom callback:
 PyroNetClient.SetLogCallback(log =>
     Console.WriteLine($"[{log.Level}] {log.Category}: {log.Message}"));
+```
+
+### Transports and Framing
+
+MTProto supports various [Framing](https://core.telegram.org/mtproto/mtproto-transports) (defined in official documentation as "MTProto Transports") sent over various [Transports](https://core.telegram.org/mtproto#transport).  By default, PyroNet uses Abridged framing over the Tcp transport.  You can use a different frame or transport by providing a new framing in the options.
+
+Both the IFrame and ITransport interfaces may be implemented by you and provided if a frame/transport is not officially supported.
+
+```csharp
+await using var client = new PyroNetClient(new PyroNetOptions(
+    SessionName: "example",
+    ApiId:       apiId,
+    ApiHash:     apiHash,
+    
+    /* Choose ONE of the follow or provide your own as long as it implements IFrame */
+    
+    // Intermediate framing over Tcp
+    FrameFactory: session => new IntermediateFrame(new TcpTransport())),
+    // Padded Intermediate framing over Tcp
+    FrameFactory: session => new PaddedIntermediateFrame(new TcpTransport())),
+    // Padded Intermediate framing first obfuscated and then sent over Tcp
+    FrameFactory: session => new PaddedIntermediateFrame(new ObfuscationTransport(new TcpTransport(), session)),
+    // Full framing over Tcp (note that, in practice, Telegram does not support obfuscation of the full frame)
+    FrameFactory: session => new FullFrame(new TcpTransport())),
+));
 ```
 
 ### String Session
