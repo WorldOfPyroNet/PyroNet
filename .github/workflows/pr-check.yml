@@ -28,3 +28,20 @@ jobs:
 
       - name: Run Tests
         run: dotnet test PyroNet.sln -c Release --no-build
+
+  build-docs:
+    name: PR Build Docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build & verify docs schema
+        run: |
+          python3 tools/tlgen.py
+          python3 -c "import json, pathlib; data = json.loads(pathlib.Path('docs/data/schema.json').read_text(encoding='utf-8')); assert data['layer'] > 0 and len(data['types']) > 0 and len(data['functions']) > 0; print(f'Docs OK: Layer {data[\"layer\"]} ({len(data[\"types\"])} types, {len(data[\"functions\"])} methods)')"
+          test -f docs/index.html && test -f docs/changelog.html && test -f docs/styles.css && test -f docs/app.js && test -f docs/logo.png
