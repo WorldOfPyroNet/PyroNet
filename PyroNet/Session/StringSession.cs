@@ -8,7 +8,7 @@ namespace PyroNet.Session;
 /// </summary>
 public static class StringSession
 {
-    private const byte CurrentVersion = 1;
+    private const byte CurrentVersion = 2;
 
     public static string Export(MtProtoSession session)
     {
