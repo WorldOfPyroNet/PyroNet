@@ -40,6 +40,9 @@ public sealed class FullFrame(ITransport transport) : IFrame
     {
         var lengthBytes    = await transport.ReceivePayloadAsync(4, ct);
         var length         = BinaryPrimitives.ReadInt32LittleEndian(lengthBytes);
+        
+        if (length < 16) throw new InvalidDataException($"Invalid full frame length: {length}");
+        
         var sequenceBytes  = await transport.ReceivePayloadAsync(4, ct);
         var sequenceNumber = BinaryPrimitives.ReadInt32LittleEndian(sequenceBytes);
         var buffer         = await transport.ReceivePayloadAsync(length - 12, ct);
