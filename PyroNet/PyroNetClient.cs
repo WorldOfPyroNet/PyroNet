@@ -509,6 +509,11 @@ public sealed partial class PyroNetClient : IAsyncDisposable
 
     private byte[] DecryptPacket(byte[] packet)
     {
+        if (packet.Length < 24 + 16)
+        {
+            throw new InvalidDataException($"Encrypted packet too short: {packet.Length} bytes.");
+        }
+        
         var msgKey = packet.AsSpan(8, 16);
         var (aesKey, aesIv) = MtProtoCrypto.DeriveKeys(_session.AuthKey, msgKey, x: 8);
         return MtProtoCrypto.AesIgeDecrypt(packet.AsSpan(24, (packet.Length - 24) & ~0xF), aesKey, aesIv);
