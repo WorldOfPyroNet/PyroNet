@@ -5,8 +5,10 @@ using PyroNet.Session;
 
 namespace PyroNet.Connection.Transports;
 
-public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSession mtProtoSession) : ITransport
+public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSession mtProtoSession, Action<byte[]>? fillRandom = null) : ITransport
 {
+    private readonly Action<byte[]> _fillRandom = fillRandom ?? (bytes => RandomNumberGenerator.Fill(bytes));
+    
     private AesCtr? _encryptionCypher;
     private AesCtr? _decryptionCypher;
     
@@ -79,7 +81,7 @@ public sealed class ObfuscationTransport(ITransport backingTransport, MtProtoSes
 
         while (true)
         {
-            RandomNumberGenerator.Fill(ivPrimary);
+            _fillRandom(ivPrimary);
 
             if (InvalidPreambles.Any(p => p.SequenceEqual(ivPrimary.Take(p.Length)))) continue;
             if (BinaryPrimitives.ReadInt32LittleEndian(ivPrimary.AsSpan(4, 4)) is 0) continue;
