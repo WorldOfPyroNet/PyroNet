@@ -48,11 +48,11 @@ public sealed class FullFrame(ITransport transport) : IFrame
         var buffer         = await transport.ReceivePayloadAsync(length - 12, ct);
         var crcRead        = BinaryPrimitives.ReadUInt32LittleEndian(await transport.ReceivePayloadAsync(4, ct));
         
-        var crcComputed    = Crc32.Compute([
-            ..lengthBytes,
-            ..sequenceBytes,
-            ..buffer
-        ]);
+        var state = Crc32.Append(0xffffffffu, lengthBytes);
+        state     = Crc32.Append(state, sequenceBytes);
+        state     = Crc32.Append(state, buffer);
+        
+        var crcComputed = ~state;
 
         if (crcRead != crcComputed) throw new InvalidDataException("Full frame received does not match expected crc32 value");
         if (sequenceNumber != Interlocked.Increment(ref _receiveSequenceNumber)) throw new InvalidDataException("Full frame received does not match expected sequence number");

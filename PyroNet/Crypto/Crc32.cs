@@ -29,6 +29,15 @@ public static class Crc32
 
     public static uint Compute(string text) => Compute(Encoding.UTF8.GetBytes(text));
     
-    public static uint Compute(byte[] bytes) => ~bytes.Aggregate(0xffffffffu, (current, b) => Table[(current ^ b) & 0xff] ^ (current >> 8));
-    public static uint Compute(Span<byte> bytes) => Compute(bytes.ToArray());
+    public static uint Compute(ReadOnlySpan<byte> bytes) => ~Append(0xffffffffu, bytes);
+
+    public static uint Append(uint state, ReadOnlySpan<byte> bytes)
+    {
+        foreach (var b in bytes)
+        {
+            state = Table[(state ^ b) & 0xff] ^ (state >> 8);
+        }
+
+        return state;
+    }
 }
