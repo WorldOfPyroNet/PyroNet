@@ -7,7 +7,7 @@ namespace PyroNet.Connection.Transports;
 /// </summary>
 public sealed class TcpTransport : ITransport
 {
-    private readonly TcpClient _tcp = new();
+    private TcpClient? _tcp;
     private NetworkStream? _stream;
 
     private ulong _sentBytes;
@@ -18,6 +18,10 @@ public sealed class TcpTransport : ITransport
     
     public async Task ConnectAsync(string host, int port, CancellationToken ct = default)
     {
+        await DisposeAsync();
+        
+        _tcp = new TcpClient();
+        
         await _tcp.ConnectAsync(host, port, ct);
         _stream = _tcp.GetStream();
     }
@@ -44,7 +48,7 @@ public sealed class TcpTransport : ITransport
     public ValueTask DisposeAsync()
     {
         _stream?.Dispose();
-        _tcp.Dispose();
+        _tcp?.Dispose();
         return ValueTask.CompletedTask;
     }
 }
