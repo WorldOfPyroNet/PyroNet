@@ -51,9 +51,8 @@ public sealed class FullFrame(ITransport transport) : IFrame
             ..buffer
         ]);
 
-        // ToDo: What should the lib do in these cases?
-        if (crcRead != crcComputed) throw new Exception("Full frame received does not match expected crc32 value");
-        if (sequenceNumber != Interlocked.Increment(ref _receiveSequenceNumber)) throw new Exception("Full frame received does not match expected sequence number");
+        if (crcRead != crcComputed) throw new InvalidDataException("Full frame received does not match expected crc32 value");
+        if (sequenceNumber != Interlocked.Increment(ref _receiveSequenceNumber)) throw new InvalidDataException("Full frame received does not match expected sequence number");
 
         return buffer;
     }
